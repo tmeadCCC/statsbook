@@ -150,6 +150,7 @@ table.ct{width:100%;margin-top:8px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .nz{stroke:#ff8f84}:root:not([data-theme="light"]) .nzt{fill:#ff8f84}}:root[data-theme="dark"] .nz{stroke:#ff8f84}:root[data-theme="dark"] .nzt{fill:#ff8f84}
 .fcap{margin-top:4px}
 table.ct.grpt td:first-child,table.ct.grpt th:first-child{text-align:left!important}
+.sec[id^="t-"] table.ct thead th{text-align:center!important;vertical-align:middle}
 .ckwrap{align-items:flex-start}.cklab{min-width:150px;color:var(--mute);font-size:13px;padding-top:4px}.ckrow{display:flex;flex-wrap:wrap;gap:4px 16px}.ckrow label{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}.ckrow input{accent-color:var(--acc);width:16px;height:16px}
 /* estimation screens: the counts and summary statistics are already in the results table */
 #t-ci [id$="-cinfo"],#t-ci2 [id$="-cinfo"],#t-mc1 [id$="-cinfo"],#t-mc2 [id$="-cinfo"],#t-mcp [id$="-cinfo"],#t-vc1 [id$="-cinfo"],#t-vc2 [id$="-cinfo"]{display:none}
@@ -1020,6 +1021,8 @@ function update(){
 
 /* ---------- duplicate column ---------- */
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* keep short equations in table headings on one line: p̂₁ − p̂₂, x̄₁ − x̄₂, s₁ / s₂ */
+const hj=s=>String(s).replace(/ ([−+=<>≤≥×/]) /g,'\u00a0$1\u00a0');
 const hasData=c=>data.some(r=>String(r[c]).trim()!=='');
 const dataIdx=()=>{const h=[];for(let c=0;c<COLS;c++)if(hasData(c))h.push(c);return h;};
 const optsData=pre=>(pre||'')+dataIdx().map(i=>`<option value="${i}">${E(names[i])}</option>`).join('');
@@ -1365,7 +1368,7 @@ async function pngCanvas(g){
   else if(g.math){g._ml=mathLayout(m,g.math,W-40);fw=Math.max(W,g._ml.width+40);fh=g._ml.height+16;}
   else if(g.lines){m.font='15px Menlo,Consolas,monospace';fw=Math.max(W,Math.max(...g.lines.map(l=>m.measureText(l).width))+40);fh=g.lines.length*24+16;}
   else{m.font='600 14px Arial,sans-serif';const T0=g.table;
-    if(T0.wrap){const cmw=T0.head.map((h,j)=>Math.max(...T0.rows.map(r=>m.measureText(r[j]).width))+28);g.hl=T0.head.map((h,j)=>wrapText(m,h,Math.max(cmw[j],100)-24));g.cw=T0.head.map((h,j)=>Math.max(cmw[j],Math.max(...g.hl[j].map(l=>m.measureText(l).width))+28));g.hh=Math.max(28,Math.max(...g.hl.map(a=>a.length))*17+12);}
+    if(T0.wrap){const cmw=T0.head.map((h,j)=>Math.max(...T0.rows.map(r=>m.measureText(r[j]).width))+28);g.hl=T0.head.map((h,j)=>wrapText(m,hj(h),Math.max(cmw[j],100)-24));g.cw=T0.head.map((h,j)=>Math.max(cmw[j],Math.max(...g.hl[j].map(l=>m.measureText(l).width))+28));g.hh=Math.max(28,Math.max(...g.hl.map(a=>a.length))*17+12);}
     else{g.cw=T0.head.map((h,j)=>Math.max(m.measureText(h).width,...T0.rows.map(r=>m.measureText(r[j]).width))+28);g.hh=28;g.hl=null;}
     fw=Math.max(W,g.cw.reduce((a,b)=>a+b,0)+32);fh=T0.rows.length*28+g.hh+(T0.top?28:0)+16;
     if(g.table2){const T2=g.table2;g.cw2=T2.head.map((h,j)=>Math.max(m.measureText(h).width,...T2.rows.map(r=>m.measureText(r[j]).width))+28);fw=Math.max(fw,g.cw2.reduce((a,b)=>a+b,0)+32);fh+=16+26+28+T2.rows.length*28;}}
@@ -1396,8 +1399,8 @@ async function pngCanvas(g){
       x.strokeStyle='#d3c9e6';x.lineWidth=1;x.beginPath();x.moveTo(16,top+rh);x.lineTo(16+tw,top+rh);x.stroke();
       x.fillStyle='#241a3a';x.font=(bold?'600 ':'')+'14px Arial,sans-serif';
       let cx=16;
-      if(i===0&&g.hl){g.hl.forEach((ls,j)=>{x.textAlign=j===0?'left':'right';ls.forEach((l,q)=>x.fillText(l,j===0?cx+14:cx+g.cw[j]-14,top+rh-9-(ls.length-1-q)*17));cx+=g.cw[j];});return;}
-      row.forEach((t,j)=>{if(T.fill&&i>0&&T.fill[i-1]&&T.fill[i-1][j]){x.fillStyle=T.fill[i-1][j];x.fillRect(cx,top,g.cw[j],28);x.fillStyle='#241a3a';}const al=(T.al&&T.al[j])||(j===0?'l':'r');x.textAlign=al==='l'?'left':al==='c'?'center':'right';x.fillText(t,al==='l'?cx+14:al==='c'?cx+g.cw[j]/2:cx+g.cw[j]-14,top+19);cx+=g.cw[j];});
+      if(i===0&&g.hl){g.hl.forEach((ls,j)=>{x.textAlign='center';const y0=top+(rh-ls.length*17)/2+13;ls.forEach((l,q)=>x.fillText(l,cx+g.cw[j]/2,y0+q*17));cx+=g.cw[j];});x.textAlign='left';return;}
+      row.forEach((t,j)=>{if(T.fill&&i>0&&T.fill[i-1]&&T.fill[i-1][j]){x.fillStyle=T.fill[i-1][j];x.fillRect(cx,top,g.cw[j],28);x.fillStyle='#241a3a';}const al=i===0?'c':(T.al&&T.al[j])||(j===0?'l':'r');x.textAlign=al==='l'?'left':al==='c'?'center':'right';x.fillText(t,al==='l'?cx+14:al==='c'?cx+g.cw[j]/2:cx+g.cw[j]-14,top+19);cx+=g.cw[j];});
     });
     if(g.table2){const T2=g.table2,tw2=g.cw2.reduce((a,b)=>a+b,0);let top=44+(T.top?28:0)+g.hh+T.rows.length*28+16;
       x.textAlign='left';x.fillStyle='#241a3a';x.font='600 15px Arial,sans-serif';x.fillText(T2.title||'',16,top+17);top+=26;
@@ -3030,7 +3033,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const interps=out.map(([g,r])=>{const c=ciSplit(r.note);if(c.caut&&!cauts.includes(c.caut))cauts.push(c.caut);if(r.warn)warns.push(g.cat+': '+r.warn);return g.cat+': '+c.interp;});
     return {grouped:true,head:['Category'].concat(labs),rows:out.map(([g,r])=>[g.cat].concat(r.rows.map(x=>x[1]))),plots:out.map(([g,r])=>Object.assign({cat:g.cat},r.plot)),interps,caut:cauts.join(' '),warn:warns.join(' '),note:interps.join(' ')+(cauts.length?' '+cauts.join(' '):'')};
   }
-  const grpTable=(title,r)=>`<div class="hscroll"><table class="ct grpt"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${r.head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((v,i)=>`<td${i===0?' style="text-align:left;font-weight:600"':''}>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
+  const grpTable=(title,r)=>`<div class="hscroll"><table class="ct grpt"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${r.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((v,i)=>`<td${i===0?' style="text-align:left;font-weight:600"':''}>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
   /* stacked confidence interval plot: one interval per category on a shared axis */
   function ciStackSvg(P,d){
     const L=150,R=GW-24,RH=64,top=30,n=P.length,ya=top+n*RH+6,H=ya+52;
@@ -3233,13 +3236,13 @@ function discCustomCalc(pairs,mode,a,b,d){
           sm.innerHTML=`<div class="tsum"><h4>Test summary</h4>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
           fg.innerHTML=`<div>${normSvg(res,d,rrOn(k,res))}</div>`;$(k+'-cap').innerHTML=pvCap(k,res);
           $(k+'-gctl').hidden=false;
-          $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
+          $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
           db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
         }
       }else if(res.grouped){$(k+'-out').innerHTML=grpTable(title,res);
       }else if(H&&!res.err){
         const t=tbl(res);
-        $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
+        $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
       }else render($(k+'-out'),res,title);
       $(k+'-note').textContent=res.err?'':(res.note||'');
       if(upd)upd(res,d);
@@ -3309,21 +3312,25 @@ function discCustomCalc(pairs,mode,a,b,d){
 
   /* two-sample test */
   buildProp('tw','t-prop2',
-    `<div class="cl"><label for="tw-side">Type of test</label><select id="tw-side"><option value="left">Left-tailed (H_A: p₁ &lt; p₂)</option><option value="right">Right-tailed (H_A: p₁ &gt; p₂)</option><option value="two" selected>Two-tailed (H_A: p₁ ≠ p₂)</option></select></div>`
+    `<div class="cl"><label for="tw-pd">Hypothesized difference p₁ − p₂</label><input type="text" id="tw-pd" value="0" inputmode="decimal"></div>`
+    +`<div class="cl"><label for="tw-side">Type of test</label><select id="tw-side"><option value="left">Left-tailed (H_A: p₁ − p₂ &lt; 0)</option><option value="right">Right-tailed (H_A: p₁ − p₂ &gt; 0)</option><option value="two" selected>Two-tailed (H_A: p₁ − p₂ ≠ 0)</option></select></div>`
     +`<div class="cl"><label for="tw-a">Significance level α</label><input type="text" id="tw-a" value="0.05" inputmode="decimal"></div>`
-    +`<p class="small" style="margin:0 0 6px">Null hypothesis H₀: p₁ = p₂. The test uses the pooled sample proportion.</p>`,
+    +`<p class="small" style="margin:0 0 6px">Null hypothesis H₀: p₁ − p₂ = 0 unless you type another hypothesized difference. With a difference of 0 the test uses the pooled sample proportion; with any other difference it uses each sample’s own proportion.</p>`,
     ([a,b],d)=>{
-      const al=lvl($('tw-a').value),side=$('tw-side').value;
+      const al=lvl($('tw-a').value),side=$('tw-side').value,pdt=String($('tw-pd').value).trim(),pd=pdt===''?0:parseVal(pdt);
+      if(!(pd>-1&&pd<1)) return {err:'Enter the hypothesized difference p₁ − p₂ as a number between −1 and 1, such as 0 or 0.05.'};
+      const pds=cfx(+pd.toPrecision(10));
+      [...$('tw-side').options].forEach(o=>{o.textContent={left:'Left-tailed',right:'Right-tailed',two:'Two-tailed'}[o.value]+' (H_A: p₁ − p₂ '+{left:'<',right:'>',two:'≠'}[o.value]+' '+pds+')';});
       if(!(al>0&&al<1)) return {err:'Enter the significance level α between 0 and 1, such as 0.05.'};
-      const p1=a.x/a.n,p2=b.x/b.n,pp=(a.x+b.x)/(a.n+b.n),se=Math.sqrt(pp*(1-pp)*(1/a.n+1/b.n));
-      if(!(se>0)) return {err:'The pooled proportion is 0 or 1, so the test statistic cannot be found. Check the counts.'};
-      const z=(p1-p2)/se,pv=side==='left'?normCDF(z):side==='right'?normSF(z):Math.min(1,2*normSF(Math.abs(z)));
+      const p1=a.x/a.n,p2=b.x/b.n,pp=(a.x+b.x)/(a.n+b.n),pool=pd===0,se=pool?Math.sqrt(pp*(1-pp)*(1/a.n+1/b.n)):Math.sqrt(p1*(1-p1)/a.n+p2*(1-p2)/b.n);
+      if(!(se>0)) return {err:pool?'The pooled proportion is 0 or 1, so the test statistic cannot be found. Check the counts.':'Both sample proportions are 0 or 1, so the standard error is 0 and the test statistic cannot be found. Check the counts.'};
+      const z=(p1-p2-pd)/se,pv=side==='left'?normCDF(z):side==='right'?normSF(z):Math.min(1,2*normSF(Math.abs(z)));
       const zc=zq(side==='two'?1-al/2:1-al),crit=side==='left'?'−'+fmtX(zc,d):side==='right'?fmtX(zc,d):'±'+fmtX(zc,d);
       const rej=pv<=al,sym={left:'<',right:'>',two:'≠'}[side];
-      const summary=[['Null hypothesis H₀','p₁ = p₂'],['Alternative hypothesis H_A','p₁ '+sym+' p₂'],['Type of test',SIDES[side][2]],['Significance level α',cfx(al)]];
-      const rows=[['Successes x₁',String(a.x)],['Trials n₁',String(a.n)],['Sample proportion p̂₁',fmtP(p1,d)],['Successes x₂',String(b.x)],['Trials n₂',String(b.n)],['Sample proportion p̂₂',fmtP(p2,d)],['Test statistic z',fmtX(z,d)],['P-value',fmtP(pv,d)]];
-      const claim={left:'the proportion in population 1 is less than the proportion in population 2',right:'the proportion in population 1 is greater than the proportion in population 2',two:'the two population proportions are different'}[side];
-      const c1=a.n*pp*(1-pp),c2=b.n*pp*(1-pp),warn=Math.min(c1,c2)<10?`The normal approximation may be unreliable: n·p̂·(1 − p̂), using the pooled proportion, should be at least 10 in each sample. Here it is ${+c1.toFixed(2)} for sample 1 and ${+c2.toFixed(2)} for sample 2.`:'';
+      const summary=[['Null hypothesis H₀','p₁ − p₂ = '+pds],['Alternative hypothesis H_A','p₁ − p₂ '+sym+' '+pds],['Type of test',SIDES[side][2]],['Significance level α',cfx(al)]];
+      const rows=[['Successes x₁',String(a.x)],['Trials n₁',String(a.n)],['Sample proportion p̂₁',fmtP(p1,d)],['Successes x₂',String(b.x)],['Trials n₂',String(b.n)],['Sample proportion p̂₂',fmtP(p2,d)],['Difference p̂₁ − p̂₂',fmtX(p1-p2,d)]].concat(pool?[['Pooled proportion p̄',fmtP(pp,d)]]:[]).concat([['Test statistic z',fmtX(z,d)],['P-value',fmtP(pv,d)]]);
+      const claim=pool?{left:'the proportion in population 1 is less than the proportion in population 2',right:'the proportion in population 1 is greater than the proportion in population 2',two:'the two population proportions are different'}[side]:'the difference p₁ − p₂ is '+{left:'less than ',right:'greater than ',two:'different from '}[side]+pds;
+      const q1=pool?pp:p1,q2=pool?pp:p2,c1=a.n*q1*(1-q1),c2=b.n*q2*(1-q2),warn=Math.min(c1,c2)<10?`The normal approximation may be unreliable: n·p̂·(1 − p̂), using ${pool?'the pooled proportion':'each sample’s proportion'}, should be at least 10 in each sample. Here it is ${+c1.toFixed(2)} for sample 1 and ${+c2.toFixed(2)} for sample 2.`:'';
       return {summary,rows,warn,z,pv,side,decision:mkDec(rej,pv,al,z,zc,side,d,claim)};
     },'Proportion Test Results',{test:true,srcs:['tw1','tw2'],labels:['Sample 1','Sample 2'],dx:[56,45],dn:[100,100],subs:['₁','₂']});
 
@@ -3417,13 +3424,28 @@ function discCustomCalc(pairs,mode,a,b,d){
       +`<label><input type="radio" name="${k}-src" value="sum" checked>${pair?'Summarized data: type the mean and standard deviation of the differences':sp.nomean?'Summarized data: type the standard deviation and sample size':'Summarized data: type the mean, standard deviation and sample size'}</label>`
       +`<label><input type="radio" name="${k}-src" value="col">${pair?'Two columns from the main spreadsheet (paired row by row)':'Column data from the main spreadsheet'}</label>${sp.grp?grpRadio(k,sp.nomean?'sd':'mean'):''}</fieldset>`+(sp.grp?grpDiv(k,sp.nomean?'sd':'mean'):'')
       +`<div id="${k}-sum">${sp.nomean?'':fld(k+'-mean',pair?'Mean difference d̄':'Sample mean x̄'+sb,`step="any" value="${df[0]}"`)}${fld(k+'-sd',pair?'Standard deviation of differences s_d':'Sample standard deviation s'+sb,`step="any" min="0" value="${df[1]}"`)}${fld(k+'-n',pair?'Number of pairs n':'Sample size n'+sb,`step="1" min="2" value="${df[2]}"`)}</div>`
-      +`<div id="${k}-col" hidden><div class="cl"${sp.grp?' hidden':''}><label for="${k}-c">${pair?'First column (x₁)':'Column'}</label><select id="${k}-c"></select></div>${pair?`<div class="cl"><label for="${k}-c2">Second column (x₂)</label><select id="${k}-c2"></select></div><p class="small" style="margin:0 0 4px">Each pair is one row. The difference is d = x₁ − x₂. Rows missing either value are skipped.</p>`:''}${sp.grp?moreHtml(k,false):''}<p class="small" id="${k}-cinfo"></p></div>`;};
+      +`<div id="${k}-col" hidden><div class="cl"${sp.grp?' hidden':''}><label for="${k}-c">${pair?'First column (x₁)':'Column'}</label><select id="${k}-c"></select></div>${pair?`<div class="cl"><label for="${k}-c2">Second column (x₂)</label><select id="${k}-c2"></select></div><p class="small" style="margin:0 0 4px">Each pair is one row. The difference is d = x₁ − x₂. Rows missing either value are skipped.</p><div class="row" style="margin:2px 0 4px"><button type="button" data-savediff="${k}">Save the differences in a new column</button></div><p class="small" id="${k}-savemsg" aria-live="polite"></p>`:''}${sp.grp?moreHtml(k,false):''}<p class="small" id="${k}-cinfo"></p></div>`;};
   function msync(sp){
     const has=[];for(let c=0;c<COLS;c++)if(data.some(r=>String(r[c]).trim()!==''))has.push(c);
     const fill=(id,pref)=>{const sel=$(id),old=sel.value;sel.innerHTML=has.map(c=>`<option value="${c}">${E(names[c])}</option>`).join('');if(old&&has.map(String).includes(old))sel.value=old;else if(pref!=null&&has[pref]!=null)sel.value=has[pref];};
     if(sp.grp){grpSync(sp.k,sp.nomean?'sd':'mean');moreSync(sp.k,false);}
     fill(sp.k+'-c',0);if(sp.kind==='pair'){fill(sp.k+'-c2',1);const c1=$(sp.k+'-c'),c2=$(sp.k+'-c2');if(c1.value===c2.value&&has.length>1){const o=has.find(x=>String(x)!==c1.value);c2.value=String(o);}}
   }
+  /* paired samples: write d = x₁ − x₂ into the first empty column (rows missing either value stay blank) */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-savediff]');if(!b)return;
+    const k=b.dataset.savediff,c1=+$(k+'-c').value,c2=+$(k+'-c2').value,st=$(k+'-savemsg');
+    if($(k+'-c').value===''||$(k+'-c2').value===''){st.textContent='Choose the two columns first.';return;}
+    if(c1===c2){st.textContent='Choose two different columns.';return;}
+    let col=-1;for(let c=0;c<COLS;c++)if(data.every(r=>String(r[c]).trim()==='')){col=c;break;}
+    if(col<0){st.textContent='Every column already has data. Clear a column first, then save the differences again.';return;}
+    let n=0,last=-1;const out=data.map((r,i)=>{const x=String(r[c1]).trim(),y=String(r[c2]).trim();if(isNum(x)&&isNum(y)){n++;last=i;return String(+(Number(x)-Number(y)).toPrecision(12));}return '';});
+    if(!n){st.textContent='The two columns have no rows where both have numbers.';return;}
+    ensureRows(last+1);out.forEach((v,i)=>{if(v!=='')setCell(i,col,v);});
+    const nm=`d = ${names[c1]} − ${names[c2]}`;names[col]=nm;const h=grid.querySelector(`[data-h="${col}"]`);if(h)h.value=nm;
+    colSel[col]=false;colManual[col]=true;fillSortMenu();update();
+    const L=String.fromCharCode(65+col);st.textContent=`Saved ${n} difference${n===1?'':'s'} in column ${L} (${nm}).`;msg.textContent=`Saved the paired differences in column ${L}.`;
+  });
   const msd=a=>{const n=a.length,m=a.reduce((p,q)=>p+q,0)/n;return {n,mean:m,sd:Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/(n-1))};};
   function mdata(sp){
     const k=sp.k,pair=sp.kind==='pair',mode=document.querySelector(`input[name="${k}-src"]:checked`).value,col=mode==='col';
@@ -3461,7 +3483,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const upd=o.test?null:ciUI(k,title);
     const figs={},tbl=r=>r.grouped?{head:r.head,rows:r.rows,wrap:true}:({head:r.rows.map(x=>x[0]),rows:[r.rows.map(x=>x[1])],wrap:true});
     const decLines=r=>r.decision?['Decision: '+r.decision.title,'Reasoning: '+r.decision.reason,'Interpretation: '+r.decision.interp]:[];
-    const hTable=(t,r)=>`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
+    const hTable=(t,r)=>`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
     const run=()=>{
       if(o.pre)o.pre();
       const d=+$(k+'-dec').value,ds=srcs.map(mdata),bad=ds.find(c=>c.err),res=bad?bad:ds[0].groups?grpRun(ds[0].groups,g=>runner([g],d)):runner(ds,d);
@@ -3758,7 +3780,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   const fPdfOf=(d1,d2)=>{const lc=lgamma((d1+d2)/2)-lgamma(d1/2)-lgamma(d2/2)+(d1/2)*Math.log(d1/d2);return x=>x<=0?(d1<2?Infinity:d1===2?Math.exp(lc):0):Math.exp(lc+(d1/2-1)*Math.log(x)-((d1+d2)/2)*Math.log(1+d1*x/d2));};
   const chiPdfOf=df=>{const lc=-(df/2)*Math.log(2)-lgamma(df/2);return x=>x<=0?0:Math.exp(lc+(df/2-1)*Math.log(x)-x/2);};
   const SUBD='₀₁₂₃₄₅₆₇₈₉',subN=n=>String(n).split('').map(c=>SUBD[+c]).join('');
-  const gtab=(cap,head,rows,o)=>{o=o||{};return `<div class="gtab"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(cap)}</caption><thead><tr>${head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr${o.tot&&i===rows.length-1?' class="tot"':''}>${r.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;};
+  const gtab=(cap,head,rows,o)=>{o=o||{};return `<div class="gtab"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(cap)}</caption><thead><tr>${head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr${o.tot&&i===rows.length-1?' class="tot"':''}>${r.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;};
   const colsWithData=()=>{const h=[];for(let c=0;c<COLS;c++)if(hasData(c))h.push(c);return h;};
   const fillColSel=(id,pref)=>{const sel=$(id),old=sel.value,has=colsWithData();const sig=has.join(',')+'|'+has.map(c=>names[c]).join('|');if(sel.dataset.sig===sig)return;sel.dataset.sig=sig;sel.innerHTML=has.map(c=>`<option value="${c}">${E(names[c])}</option>`).join('');if(old&&has.map(String).includes(old))sel.value=old;else if(pref!=null&&has[pref]!=null)sel.value=has[pref];};
   const tallyCol=c=>{const seen=[],cnt=new Map();data.forEach(r=>{const k=String(r[c]).trim();if(k==='')return;if(!cnt.has(k)){cnt.set(k,0);seen.push(k);}cnt.set(k,cnt.get(k)+1);});
