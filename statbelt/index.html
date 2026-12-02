@@ -3017,8 +3017,8 @@ function discCustomCalc(pairs,mode,a,b,d){
       if(vals.some(v=>!isFinite(v))){skipped++;continue;}
       const nm=cat||'Row '+(data.indexOf(r)+1);
       if(kind==='prop'){const [x,n]=vals;if(!(Number.isInteger(n)&&n>=1&&Number.isInteger(x)&&x>=0&&x<=n))return {err:`${nm}: successes must be a whole number from 0 to the number of trials, and trials must be a whole number of at least 1.`};groups.push({cat:nm,x,n});}
-      else if(kind==='mean'){const [m,sd,n]=vals;if(!(sd>=0))return {err:`${nm}: the standard deviation must be 0 or more.`};if(!(Number.isInteger(n)&&n>=2))return {err:`${nm}: the sample size must be a whole number of at least 2.`};groups.push({cat:nm,mean:m,sd,n});}
-      else{const [sd,n]=vals;if(!(sd>=0))return {err:`${nm}: the standard deviation must be 0 or more.`};if(!(Number.isInteger(n)&&n>=2))return {err:`${nm}: the sample size must be a whole number of at least 2.`};groups.push({cat:nm,sd,n});}
+      else if(kind==='mean'){const [m,sd,n]=vals;if(!(sd>=0))return {err:`${nm}: the standard deviation must be 0 or more.`};if(!(Number.isInteger(n)&&n>=2))return {err:`${nm}: the sample size must be a whole number of at least 2.`};groups.push({cat:nm,mean:m,sd,n,mt:String(r[ids[1]]).trim(),st:String(r[ids[2]]).trim()});}
+      else{const [sd,n]=vals;if(!(sd>=0))return {err:`${nm}: the standard deviation must be 0 or more.`};if(!(Number.isInteger(n)&&n>=2))return {err:`${nm}: the sample size must be a whole number of at least 2.`};groups.push({cat:nm,sd,n,st:String(r[ids[1]]).trim()});}
     }
     if(!groups.length)return {err:'No complete rows were found. Each row needs a category and a number in each of the other chosen columns.'};
     if(groups.length>20)return {err:'Use 20 categories or fewer.'};
@@ -3199,6 +3199,16 @@ function discCustomCalc(pairs,mode,a,b,d){
   const ciSplit=note=>{note=note||'';const m=note.search(/ ?(With a small sample|These procedures assume|The pooled method assumes)/);return m<0?{interp:note,caut:''}:{interp:note.slice(0,m).trim(),caut:note.slice(m).trim()};};
   const grpCap=r=>`Each bar is the ${r.head.find(h=>/onfidence level/.test(h))?r.rows[0][r.head.findIndex(h=>/onfidence level/.test(h))]+' ':''}confidence interval for one category. The dot is the sample statistic.`;
   const ciNoteTxt=(k,r)=>{if(!r||r.err)return '';if(r.grouped)return [$(k+'-interp').checked?r.interps.join(' '):'',r.caut].filter(Boolean).join(' ');const c=ciSplit(r.note);return [$(k+'-interp').checked?c.interp:'',c.caut].filter(Boolean).join(' ');};
+  /* confidence intervals: the level goes in the title; confidence level, standard error and critical values only in the expanded table */
+  const CIEXP=/^(Confidence level|Standard error|Critical value|Left χ² value|Right χ² value|Left F value|Right F value)/;
+  function ciShape(k,res,title){
+    if(!res||res.err)return res;
+    const ex=!!($(k+'-exp')&&$(k+'-exp').checked);let lv='';
+    if(res.grouped){const j=res.head.indexOf('Confidence level');if(j>=0&&res.rows[0])lv=res.rows[0][j];
+      const keep=res.head.map(h=>ex||!CIEXP.test(h));res=Object.assign({},res,{head:res.head.filter((h,j)=>keep[j]),rows:res.rows.map(r=>r.filter((v,j)=>keep[j]))});}
+    else{const c=res.rows.find(x=>x[0]==='Confidence level');if(c)lv=c[1];if(!ex)res=Object.assign({},res,{rows:res.rows.filter(x=>!CIEXP.test(x[0]))});}
+    res.ttl=lv?lv+' '+title:title;return res;
+  }
   function ciUI(k,title){
     const upd=(res,d)=>{const on=$(k+'-plot').checked,pf=$(k+'-pf'),bw=$(k+'-pwin');
       {const ok=res&&!res.err,c=ok&&res.grouped?{interp:'',caut:res.caut}:ciSplit(ok?res.note:''),ib=$(k+'-ibox'),show=$(k+'-interp').checked;$(k+'-note').textContent=c.caut;
@@ -3208,14 +3218,14 @@ function discCustomCalc(pairs,mode,a,b,d){
       pf.innerHTML=`<div>${ciSvg(res.plot,d)}</div><p class="small" style="margin:2px 0 0">${E(ciCap(res.plot,d))}</p>`;bw.hidden=false;};
     $(k+'-pwin').onclick=async()=>{
       const r=last[k],st=$(k+'-st');if(!r||r.err||!(r.plot||r.grouped)){st.textContent='Fix the entries above first.';return;}
-      const d=+$(k+'-dec').value,S=r.grouped?ciStackSvg(r.plots,d):null,g=r.grouped?{title:'Confidence interval plot: '+title,svg:S.svg,gh:S.h,cap:grpCap(r)}:{title:'Confidence interval plot: '+title,svg:ciSvg(r.plot,d),cap:ciCap(r.plot,d)},prev=GS;
+      const d=+$(k+'-dec').value,S=r.grouped?ciStackSvg(r.plots,d):null,g=r.grouped?{title:'Confidence interval plot: '+(r.ttl||title),svg:S.svg,gh:S.h,cap:grpCap(r)}:{title:'Confidence interval plot: '+(r.ttl||title),svg:ciSvg(r.plot,d),cap:ciCap(r.plot,d)},prev=GS;
       GS=SCHEMES.purple;
       try{const cv=await pngCanvas(g);GS=prev;makePop(g,cv);st.textContent='Opened in a new window. Use Copy image or Save PNG there.';}
       catch(e){GS=prev;st.textContent='The plot could not be drawn. Please try again.';}
     };
     return upd;
   }
-  const withPlot=(html,k)=>html.replace(`<div id="${k}-out" aria-live="polite"></div>`,`<div id="${k}-out" aria-live="polite"></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${k}-plot">Show confidence interval plot</label></div><div class="checks"><label><input type="checkbox" id="${k}-interp">Show interpretation</label></div><div id="${k}-pf"></div><div class="row" style="margin-top:6px"><button id="${k}-pwin" hidden>Open plot in a new window</button></div><div id="${k}-ibox" aria-live="polite"></div>`);
+  const withPlot=(html,k)=>html.replace(`<div id="${k}-out" aria-live="polite"></div>`,`<div id="${k}-out" aria-live="polite"></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${k}-exp">Show expanded results table</label></div><div class="checks"><label><input type="checkbox" id="${k}-plot">Show confidence interval plot</label></div><div class="checks"><label><input type="checkbox" id="${k}-interp">Show interpretation</label></div><div id="${k}-pf"></div><div class="row" style="margin-top:6px"><button id="${k}-pwin" hidden>Open plot in a new window</button></div><div id="${k}-ibox" aria-live="polite"></div>`);
   function buildProp(k,sec,body,runner,title,o){
     o=o||{};const srcs=o.srcs||[k];
     const el=addSec(sec,srcs.map((s,i)=>srcBlock(s,o.labels&&o.labels[i],o.dx&&o.dx[i],o.dn&&o.dn[i],o.subs&&o.subs[i],o.grp)).join('')+body
@@ -3226,7 +3236,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const decLines=r=>r.decision?['Decision: '+r.decision.title,'Reasoning: '+r.decision.reason,'Interpretation: '+r.decision.interp]:[];
     const run=()=>{
       const d=+$(k+'-dec').value,cn=srcs.map(counts),bad=cn.find(c=>c.err);
-      const res=bad?bad:cn[0].groups?grpRun(cn[0].groups,g=>runner([g],d)):runner(cn,d);
+      let res=bad?bad:cn[0].groups?grpRun(cn[0].groups,g=>runner([g],d)):runner(cn,d);if(upd)res=ciShape(k,res,title);
       last[k]=res;
       if(o.test){
         const sm=$(k+'-tsum'),fg=$(k+'-fig'),db=$(k+'-decbox');
@@ -3239,10 +3249,10 @@ function discCustomCalc(pairs,mode,a,b,d){
           $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
           db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
         }
-      }else if(res.grouped){$(k+'-out').innerHTML=grpTable(title,res);
+      }else if(res.grouped){$(k+'-out').innerHTML=grpTable(res.ttl||title,res);
       }else if(H&&!res.err){
         const t=tbl(res);
-        $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
+        $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(res.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
       }else render($(k+'-out'),res,title);
       $(k+'-note').textContent=res.err?'':(res.note||'');
       if(upd)upd(res,d);
@@ -3267,7 +3277,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       try{const cv=await pngCanvas(g);GS=prev;makePop(g,cv);st.textContent='Opened in a new window. Use Copy image or Save PNG there.';}
       catch(e){GS=prev;st.textContent='The graph could not be drawn. Please try again.';}
     };
-    if(!o.test) $(k+'-win').onclick=()=>{const r=last[k];openWin(r&&!r.err?tbl(r):null,title,upd?ciNoteTxt(k,r):(r&&r.note),$(k+'-st'));};
+    if(!o.test) $(k+'-win').onclick=()=>{const r=last[k];openWin(r&&!r.err?tbl(r):null,r&&r.ttl||title,upd?ciNoteTxt(k,r):(r&&r.note),$(k+'-st'));};
     srcs.forEach(s=>syncCols(s,false));run();
   }
   /* test */
@@ -3446,6 +3456,8 @@ function discCustomCalc(pairs,mode,a,b,d){
     colSel[col]=false;colManual[col]=true;fillSortMenu();update();
     const L=String.fromCharCode(65+col);st.textContent=`Saved ${n} difference${n===1?'':'s'} in column ${L} (${nm}).`;msg.textContent=`Saved the paired differences in column ${L}.`;
   });
+  /* typed summary statistics are repeated exactly as typed; computed ones use the chosen decimals */
+  const tyM=(r,dd)=>r.mt?r.mt:fmtX(r.mean,dd),tyS=(r,dd)=>r.st&&!r.vm?r.st:fmtX(r.sd,dd),tyV=(r,dd)=>r.st&&r.vm?r.st:fmtX(r.sd*r.sd,dd);
   const msd=a=>{const n=a.length,m=a.reduce((p,q)=>p+q,0)/n;return {n,mean:m,sd:Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/(n-1))};};
   function mdata(sp){
     const k=sp.k,pair=sp.kind==='pair',mode=document.querySelector(`input[name="${k}-src"]:checked`).value,col=mode==='col';
@@ -3453,10 +3465,11 @@ function discCustomCalc(pairs,mode,a,b,d){
     if(mode==='grp')return grpRead(k,sp.nomean?'sd':'mean');
     if(!col){
       const vm=sp.varMode&&sp.varMode(),m=sp.nomean?0:nv(k+'-mean'),sd0=nv(k+'-sd'),n=nv(k+'-n'),sd=vm?Math.sqrt(sd0):sd0;
+      const sdFree=!pair&&!sp.nomean&&!!$(k+'-proc')&&$(k+'-proc').value==='z';if($(k+'-sd-row'))$(k+'-sd-row').hidden=sdFree;
       if(!isFinite(m)) return {err:pair?'Enter the mean difference d̄.':'Enter the sample mean x̄.'};
-      if(!(sd>=0)) return {err:pair?'Enter the standard deviation of the differences as 0 or more.':vm?'Enter the sample variance s² as 0 or more.':'Enter the sample standard deviation s as 0 or more.'};
+      if(!sdFree&&!(sd>=0)) return {err:pair?'Enter the standard deviation of the differences as 0 or more.':vm?'Enter the sample variance s² as 0 or more.':'Enter the sample standard deviation s as 0 or more.'};
       if(!(Number.isInteger(n)&&n>=2)) return {err:'Enter the sample size n as a whole number of at least 2.'};
-      return {n,mean:m,sd};
+      return {n,mean:m,sd:sdFree&&!(sd>=0)?NaN:sd,mt:sp.nomean?'':$(k+'-mean').value.trim(),st:sdFree?'':$(k+'-sd').value.trim(),vm:!!vm};
     }
     let a;
     if(pair){
@@ -3483,10 +3496,10 @@ function discCustomCalc(pairs,mode,a,b,d){
     const upd=o.test?null:ciUI(k,title);
     const figs={},tbl=r=>r.grouped?{head:r.head,rows:r.rows,wrap:true}:({head:r.rows.map(x=>x[0]),rows:[r.rows.map(x=>x[1])],wrap:true});
     const decLines=r=>r.decision?['Decision: '+r.decision.title,'Reasoning: '+r.decision.reason,'Interpretation: '+r.decision.interp]:[];
-    const hTable=(t,r)=>`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
+    const hTable=(t,r)=>`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
     const run=()=>{
       if(o.pre)o.pre();
-      const d=+$(k+'-dec').value,ds=srcs.map(mdata),bad=ds.find(c=>c.err),res=bad?bad:ds[0].groups?grpRun(ds[0].groups,g=>runner([g],d)):runner(ds,d);
+      const d=+$(k+'-dec').value,ds=srcs.map(mdata),bad=ds.find(c=>c.err);let res=bad?bad:ds[0].groups?grpRun(ds[0].groups,g=>runner([g],d)):runner(ds,d);if(upd)res=ciShape(k,res,title);
       last[k]=res;
       if(o.test){
         const sm=$(k+'-tsum'),fg=$(k+'-fig'),db=$(k+'-decbox');
@@ -3499,7 +3512,7 @@ function discCustomCalc(pairs,mode,a,b,d){
           $(k+'-gctl').hidden=false;$(k+'-out').innerHTML=hTable(t,res);
           db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
         }
-      }else if(res.grouped){$(k+'-out').innerHTML=grpTable(title,res);}
+      }else if(res.grouped){$(k+'-out').innerHTML=grpTable(res.ttl||title,res);}
       else if(!res.err){$(k+'-out').innerHTML=hTable(tbl(res),res);}
       else render($(k+'-out'),res,title);
       $(k+'-note').textContent=res.err?'':(res.note||'');
@@ -3523,7 +3536,7 @@ function discCustomCalc(pairs,mode,a,b,d){
         try{const cv=await pngCanvas(g);GS=prev;makePop(g,cv);st.textContent='Opened in a new window. Use Copy image or Save PNG there.';}
         catch(e){GS=prev;st.textContent='The graph could not be drawn. Please try again.';}
       };
-    }else $(k+'-win').onclick=()=>{const r=last[k];openWin(r&&!r.err?tbl(r):null,title,ciNoteTxt(k,r),$(k+'-st'));};
+    }else $(k+'-win').onclick=()=>{const r=last[k];openWin(r&&!r.err?tbl(r):null,r&&r.ttl||title,ciNoteTxt(k,r),$(k+'-st'));};
     srcs.forEach(msync);run();
   }
   const SIDEOPT=(sym,h0)=>`<option value="left">Left-tailed (H_A: ${sym} &lt; ${h0})</option><option value="right">Right-tailed (H_A: ${sym} &gt; ${h0})</option><option value="two" selected>Two-tailed (H_A: ${sym} ≠ ${h0})</option>`;
@@ -3553,7 +3566,7 @@ function discCustomCalc(pairs,mode,a,b,d){
         const st=(r.mean-m0)/se,df=n-1,pv=isz?zPV(st,side):tPV(st,df,side),nm=isz?'z':'t';
         const cr=isz?zq(side==='two'?1-al/2:1-al):tq(side==='two'?1-al/2:1-al,df),rej=pv<=al,sym={left:'<',right:'>',two:'≠'}[side],m0s=cfx(m0);
         const summary=[['Null hypothesis H₀',`${o.sym} = ${m0s}`],['Alternative hypothesis H_A',`${o.sym} ${sym} ${m0s}`],['Type of test',{left:'Left-tailed test',right:'Right-tailed test',two:'Two-tailed test'}[side]],['Significance level α',cfx(al)],['Procedure',isz?'z test, σ known':'t test, σ unknown']];
-        const rows=[['Sample size n',String(n)],[o.xlab,fmtX(r.mean,Math.max(d,4))],...(isz?[['Population σ',cfx(sig)]]:[[o.slab,fmtX(r.sd,Math.max(d,4))]]),['Standard error',fmtX(se,Math.max(d,4))],['Test statistic '+nm,fmtX(st,d)],...(isz?[]:[['Degrees of freedom',String(df)]]),['P-value',fmtP(pv,d)]];
+        const rows=[['Sample size n',String(n)],[o.xlab,tyM(r,Math.max(d,4))],...(isz?[['Population σ',cfx(sig)]]:[[o.slab,tyS(r,Math.max(d,4))]]),['Standard error',fmtX(se,Math.max(d,4))],['Test statistic '+nm,fmtX(st,d)],...(isz?[]:[['Degrees of freedom',String(df)]]),['P-value',fmtP(pv,d)]];
         return {summary,rows,stat:st,df:isz?null:df,pv,side,note:(!isz&&n<30)?SMALLN:'',decision:mkDecT(rej,pv,al,st,cr,side,d,`the ${o.pw} ${claimS[side]} ${m0s}`,nm)};
       },title,{test:true,srcs:[sp]});
   }
@@ -3567,7 +3580,7 @@ function discCustomCalc(pairs,mode,a,b,d){
         if(!(cl>0&&cl<1)) return {err:'Enter the confidence level between 0 and 100 percent, such as 95%.'};
         let sig=NaN;if(isz){sig=nv(k+'-sig');if(!(sig>0))return {err:'Enter the population standard deviation σ as a number greater than 0.'};}
         const n=r.n,df=n-1,se=(isz?sig:r.sd)/Math.sqrt(n),cv=isz?zq(1-(1-cl)/2):tq(1-(1-cl)/2,df),moe=cv*se,lo=r.mean-moe,hi=r.mean+moe,lv=lvlTxt(cl),dd=Math.max(d,4);
-        const rows=[['Sample size n',String(n)],[o.xlab,fmtX(r.mean,dd)],...(isz?[['Population σ',cfx(sig)]]:[[o.slab,fmtX(r.sd,dd)]]),['Standard error',fmtX(se,dd)],['Confidence level',lv],[isz?'Critical value z*':'Critical value t*',fmtX(cv,d)],...(isz?[]:[['Degrees of freedom',String(df)]]),['Margin of error E',fmtX(moe,d)],['Lower limit',fmtX(lo,d)],['Upper limit',fmtX(hi,d)]];
+        const rows=[['Sample size n',String(n)],[o.xlab,tyM(r,dd)],...(isz?[['Population σ',cfx(sig)]]:[[o.slab,tyS(r,dd)]]),['Standard error',fmtX(se,dd)],['Confidence level',lv],[isz?'Critical value z*':'Critical value t*',fmtX(cv,d)],...(isz?[]:[['Degrees of freedom',String(df)]]),['Margin of error E',fmtX(moe,d)],['Lower limit',fmtX(lo,d)],['Upper limit',fmtX(hi,d)]];
         return {rows,plot:{sym:o.csym,val:r.mean,E:moe,lo,hi,rawLo:lo,rawHi:hi,mode:'sym'},note:`We are ${lv} confident that the true ${o.pw} is between ${fmtX(lo,d)} and ${fmtX(hi,d)}.`+((!isz&&n<30)?' '+SMALLN:'')};
       },title,{srcs:[sp]});
   }
@@ -3593,7 +3606,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const w=pl?pooled(a,b):welch(a,b);if(!(w.se>0)) return {err:'The standard error is 0, so the test statistic cannot be found.'};
       const df=w.df,df0=a.mean-b.mean,st=(df0-m0)/w.se,pv=tPV(st,df,side),cr=tq(side==='two'?1-al/2:1-al,df),rej=pv<=al,sym={left:'<',right:'>',two:'≠'}[side],m0s=cfx(m0),dd=Math.max(d,4);
       const summary=[['Null hypothesis H₀','μ₁ − μ₂ = '+m0s],['Alternative hypothesis H_A','μ₁ − μ₂ '+sym+' '+m0s],['Type of test',{left:'Left-tailed test',right:'Right-tailed test',two:'Two-tailed test'}[side]],['Significance level α',cfx(al)],['Method',pl?'Pooled t test':'Welch t test']];
-      const rows=[['Sample size n₁',String(a.n)],['Mean x̄₁',fmtX(a.mean,dd)],['Standard deviation s₁',fmtX(a.sd,dd)],['Sample size n₂',String(b.n)],['Mean x̄₂',fmtX(b.mean,dd)],['Standard deviation s₂',fmtX(b.sd,dd)],['Difference x̄₁ − x̄₂',fmtX(df0,dd)],...(pl?[['Pooled s',fmtX(w.sp,dd)]]:[]),['Standard error',fmtX(w.se,dd)],['Test statistic t',fmtX(st,d)],['Degrees of freedom',pl?String(df):fmtX(df,2)],['P-value',fmtP(pv,d)]];
+      const rows=[['Sample size n₁',String(a.n)],['Mean x̄₁',tyM(a,dd)],['Standard deviation s₁',tyS(a,dd)],['Sample size n₂',String(b.n)],['Mean x̄₂',tyM(b,dd)],['Standard deviation s₂',tyS(b,dd)],['Difference x̄₁ − x̄₂',fmtX(df0,dd)],...(pl?[['Pooled s',fmtX(w.sp,dd)]]:[]),['Standard error',fmtX(w.se,dd)],['Test statistic t',fmtX(st,d)],['Degrees of freedom',pl?String(df):fmtX(df,2)],['P-value',fmtP(pv,d)]];
       const claim='the difference between the population means (μ₁ − μ₂) '+claimS[side]+' '+m0s;
       return {summary,rows,stat:st,df,pv,side,note:(Math.min(a.n,b.n)<30?SMALLN:'')+(pl?' The pooled method assumes the two populations have equal standard deviations.':''),decision:mkDecT(rej,pv,al,st,cr,side,d,claim,'t')};
     },'Two-Sample Mean Test Results',{test:true,srcs:[sp21,sp22]});
@@ -3603,7 +3616,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const cl=lvl($('mc2-lev').value),pl=$('mc2-meth').value==='pool';
       if(!(cl>0&&cl<1)) return {err:'Enter the confidence level between 0 and 100 percent, such as 95%.'};
       const w=pl?pooled(a,b):welch(a,b),cv=tq(1-(1-cl)/2,w.df),moe=cv*w.se,df0=a.mean-b.mean,lo=df0-moe,hi=df0+moe,lv=lvlTxt(cl),dd=Math.max(d,4);
-      const rows=[['Sample size n₁',String(a.n)],['Mean x̄₁',fmtX(a.mean,dd)],['Standard deviation s₁',fmtX(a.sd,dd)],['Sample size n₂',String(b.n)],['Mean x̄₂',fmtX(b.mean,dd)],['Standard deviation s₂',fmtX(b.sd,dd)],['Difference x̄₁ − x̄₂',fmtX(df0,dd)],['Standard error',fmtX(w.se,dd)],['Confidence level',lv],['Critical value t*',fmtX(cv,d)],['Degrees of freedom',pl?String(w.df):fmtX(w.df,2)],['Margin of error E',fmtX(moe,d)],['Lower limit',fmtX(lo,d)],['Upper limit',fmtX(hi,d)]];
+      const rows=[['Sample size n₁',String(a.n)],['Mean x̄₁',tyM(a,dd)],['Standard deviation s₁',tyS(a,dd)],['Sample size n₂',String(b.n)],['Mean x̄₂',tyM(b,dd)],['Standard deviation s₂',tyS(b,dd)],['Difference x̄₁ − x̄₂',fmtX(df0,dd)],['Standard error',fmtX(w.se,dd)],['Confidence level',lv],['Critical value t*',fmtX(cv,d)],['Degrees of freedom',pl?String(w.df):fmtX(w.df,2)],['Margin of error E',fmtX(moe,d)],['Lower limit',fmtX(lo,d)],['Upper limit',fmtX(hi,d)]];
       return {rows,plot:{sym:'x̄₁ − x̄₂',val:df0,E:moe,lo,hi,rawLo:lo,rawHi:hi,mode:'sym'},note:`We are ${lv} confident that the difference between the population means, μ₁ − μ₂, is between ${fmtX(lo,d)} and ${fmtX(hi,d)}.`+(lo>0?' Because the whole interval is above 0, μ₁ appears to be larger than μ₂.':hi<0?' Because the whole interval is below 0, μ₁ appears to be smaller than μ₂.':' Because the interval includes 0, there may be no difference between the means.')+(Math.min(a.n,b.n)<30?' '+SMALLN:'')+(pl?' The pooled method assumes equal population standard deviations.':'')};
     },'Confidence Interval for the Difference Between Means',{srcs:[{k:'mc2a',kind:'one',label:'Sample 1',defs:[52,10,30],sub:'₁'},{k:'mc2b',kind:'one',label:'Sample 2',defs:[48,12,35],sub:'₂'}]});
 
@@ -3710,7 +3723,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const x1=Math.max(df+5*Math.sqrt(2*df)+4,st*1.12,cut.hi*1.1);
       const summary=[['Null hypothesis H₀',`${PS} = ${s0s}`],['Alternative hypothesis H_A',`${PS} ${sym} ${s0s}`],['Type of test',{left:'Left-tailed test',right:'Right-tailed test',two:'Two-tailed test'}[side]],['Significance level α',cfx(al)],['Test statistic','χ² = (n − 1)s² / σ₀²']];
       const dd=Math.max(d,4);
-      const rows=[['Sample size n',String(n)],['Sample standard deviation s',fmtX(r.sd,dd)],['Sample variance s²',fmtX(r.sd*r.sd,dd)],['Degrees of freedom',String(df)],['Test statistic χ²',fmtX(st,d)],['P-value',fmtP(pv,d)]];
+      const rows=[['Sample size n',String(n)],['Sample standard deviation s',tyS(r,dd)],['Sample variance s²',tyV(r,dd)],['Degrees of freedom',String(df)],['Test statistic χ²',fmtX(st,d)],['P-value',fmtP(pv,d)]];
       return {summary,rows,stat:st,pv,side,nm:'χ²',cname:'Chi-square curve for the test',fig:skewSvg,pdf,x0:0,x1,shade,lines,axis:`χ² distribution (df = ${df})`,note:NORMNOTE,
         decision:mkDecV(rej,pv,al,st,cut,side,d,`the population ${vv?'variance':'standard deviation'} ${claimS[side]} ${s0s}`,'χ²')};
     },'Variation Test Results',{test:true,top:PARSEL('vt1'),pre:()=>varUI('vt1',['vt1-sd'],[['σ','σ₀'],['σ²','σ₀²']],'vt1-s0'),srcs:[Object.assign(SDSRC('vt1','Where is the data?',[0,10,25]),{varMode:()=>$('vt1-par').value==='var'})]});
@@ -3722,7 +3735,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const cl=lvl($('vc1-lev').value),par=$('vc1-par').value;
       if(!(cl>0&&cl<1)) return {err:'Enter the confidence level between 0 and 100 percent, such as 95%.'};
       const n=r.n,df=n-1,a=1-cl,cL=chiQ(a/2,df),cR=chiQ(1-a/2,df),v=r.sd*r.sd,vlo=df*v/cR,vhi=df*v/cL,lv=lvlTxt(cl),dd=Math.max(d,4);
-      const rows=[['Sample size n',String(n)],['Sample standard deviation s',fmtX(r.sd,dd)],['Sample variance s²',fmtX(v,dd)],['Confidence level',lv],['Degrees of freedom',String(df)],['Left χ² value',fmtX(cL,d)],['Right χ² value',fmtX(cR,d)],['Variance: lower limit',fmtX(vlo,d)],['Variance: upper limit',fmtX(vhi,d)],['Standard deviation: lower limit',fmtX(Math.sqrt(vlo),d)],['Standard deviation: upper limit',fmtX(Math.sqrt(vhi),d)]];
+      const rows=[['Sample size n',String(n)],['Sample standard deviation s',tyS(r,dd)],['Sample variance s²',tyV(r,dd)],['Confidence level',lv],['Degrees of freedom',String(df)],['Left χ² value',fmtX(cL,d)],['Right χ² value',fmtX(cR,d)],['Variance: lower limit',fmtX(vlo,d)],['Variance: upper limit',fmtX(vhi,d)],['Standard deviation: lower limit',fmtX(Math.sqrt(vlo),d)],['Standard deviation: upper limit',fmtX(Math.sqrt(vhi),d)]];
       const f=x=>fmtX(x,d);let plot;
       if(par==='var')plot={mode:'custom',sym:'s²',val:v,lo:vlo,hi:vhi,rawLo:vlo,rawHi:vhi,
         lowLines:['(n − 1)s² / χ²ᵣ',`(${df})(${f(v)}) / ${f(cR)} = ${f(vlo)}`],upLines:['(n − 1)s² / χ²ₗ',`(${df})(${f(v)}) / ${f(cL)} = ${f(vhi)}`],
@@ -3751,7 +3764,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const x1=Math.max(3,st*1.15,cut.hi*1.15,fQ(0.99,d1,d2));
       const PS=vv?['σ₁²','σ₂²']:['σ₁','σ₂'],summary=[['Null hypothesis H₀',PS[0]+' = '+PS[1]],['Alternative hypothesis H_A',PS[0]+' '+sym+' '+PS[1]],['Type of test',{left:'Left-tailed test',right:'Right-tailed test',two:'Two-tailed test'}[side]],['Significance level α',cfx(al)],['Test statistic','F = s₁² / s₂²']];
       const dd=Math.max(d,4);
-      const rows=[['Sample size n₁',String(a.n)],['Standard deviation s₁',fmtX(a.sd,dd)],['Sample size n₂',String(b.n)],['Standard deviation s₂',fmtX(b.sd,dd)],['Variance ratio s₁² / s₂²',fmtX(st,dd)],['Degrees of freedom (numerator)',String(d1)],['Degrees of freedom (denominator)',String(d2)],['Test statistic F',fmtX(st,d)],['P-value',fmtP(pv,d)]];
+      const rows=[['Sample size n₁',String(a.n)],['Standard deviation s₁',tyS(a,dd)],['Sample size n₂',String(b.n)],['Standard deviation s₂',tyS(b,dd)],['Variance ratio s₁² / s₂²',fmtX(st,dd)],['Degrees of freedom (numerator)',String(d1)],['Degrees of freedom (denominator)',String(d2)],['Test statistic F',fmtX(st,d)],['P-value',fmtP(pv,d)]];
       const W=vv?'variance':'standard deviation',claim={left:`the ${W} of population 1 is less than that of population 2`,right:`the ${W} of population 1 is greater than that of population 2`,two:`the two population ${W}s are different`}[side];
       return {summary,rows,stat:st,pv,side,nm:'F',cname:'F curve for the test',fig:skewSvg,pdf,x0:0,x1,shade,lines,axis:`F distribution (df = ${d1}, ${d2})`,note:NORMNOTE,decision:mkDecV(rej,pv,al,st,cut,side,d,claim,'F')};
     },'Two-Sample Variation Test Results',{test:true,top:PARSEL('vt2'),pre:()=>varUI('vt2',['vt2a-sd','vt2b-sd'],[['σ₁','σ₂'],['σ₁²','σ₂²']],null),srcs:[Object.assign(SDSRC('vt2a','Sample 1',[0,10,25],'₁'),{varMode:()=>$('vt2-par').value==='var'}),Object.assign(SDSRC('vt2b','Sample 2',[0,8,30],'₂'),{varMode:()=>$('vt2-par').value==='var'})]});
@@ -3764,7 +3777,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       if(!(cl>0&&cl<1)) return {err:'Enter the confidence level between 0 and 100 percent, such as 95%.'};
       if(!(a.sd>0&&b.sd>0)) return {err:'Both standard deviations must be greater than 0.'};
       const d1=a.n-1,d2=b.n-1,al=1-cl,fL=fQ(al/2,d1,d2),fR=fQ(1-al/2,d1,d2),r=a.sd*a.sd/(b.sd*b.sd),lo=r/fR,hi=r/fL,lv=lvlTxt(cl),dd=Math.max(d,4),f=x=>fmtX(x,d);
-      const rows=[['Sample size n₁',String(a.n)],['Standard deviation s₁',fmtX(a.sd,dd)],['Sample size n₂',String(b.n)],['Standard deviation s₂',fmtX(b.sd,dd)],['Variance ratio s₁² / s₂²',fmtX(r,dd)],['Confidence level',lv],['Degrees of freedom (numerator, denominator)',`${d1}, ${d2}`],['Left F value',fmtX(fL,d)],['Right F value',fmtX(fR,d)],['σ₁²/σ₂²: lower limit',fmtX(lo,d)],['σ₁²/σ₂²: upper limit',fmtX(hi,d)],['σ₁/σ₂: lower limit',fmtX(Math.sqrt(lo),d)],['σ₁/σ₂: upper limit',fmtX(Math.sqrt(hi),d)]];
+      const rows=[['Sample size n₁',String(a.n)],['Standard deviation s₁',tyS(a,dd)],['Sample size n₂',String(b.n)],['Standard deviation s₂',tyS(b,dd)],['Variance ratio s₁² / s₂²',fmtX(r,dd)],['Confidence level',lv],['Degrees of freedom (numerator, denominator)',`${d1}, ${d2}`],['Left F value',fmtX(fL,d)],['Right F value',fmtX(fR,d)],['σ₁²/σ₂²: lower limit',fmtX(lo,d)],['σ₁²/σ₂²: upper limit',fmtX(hi,d)],['σ₁/σ₂: lower limit',fmtX(Math.sqrt(lo),d)],['σ₁/σ₂: upper limit',fmtX(Math.sqrt(hi),d)]];
       let plot;
       if(par==='var')plot={mode:'custom',sym:'s₁²/s₂²',val:r,lo,hi,rawLo:lo,rawHi:hi,
         lowLines:['(s₁²/s₂²) / Fᵣ',`${f(r)} / ${f(fR)} = ${f(lo)}`],upLines:['(s₁²/s₂²) / Fₗ',`${f(r)} / ${f(fL)} = ${f(hi)}`],
@@ -4927,6 +4940,13 @@ function discCustomCalc(pairs,mode,a,b,d){
 
 buildHead(); ensureRows(START_ROWS); fillSortMenu(); update();
 
+/* Inference options: while someone types or deletes, hold the section at its tallest height so the page
+   does not shrink under them and jump (most noticeable when zoomed in). Released when another option is opened. */
+document.addEventListener('input',e=>{
+  const t=e.target;if(!t.matches||!t.matches('input:not([type=checkbox]):not([type=radio]),textarea'))return;
+  const s=t.closest('.sec[id^="t-"]');if(!s)return;const h=s.offsetHeight,m=parseFloat(s.style.minHeight)||0;if(h>m)s.style.minHeight=h+'px';
+},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-sec]'))document.querySelectorAll('.sec[id^="t-"]').forEach(s=>s.style.minHeight='');},true);
 /* Type-of-test selectors: show H with a true subscript A (a native dropdown cannot) */
 (function(){
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
