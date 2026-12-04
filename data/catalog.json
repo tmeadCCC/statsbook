@@ -131,7 +131,8 @@
   "sections": [
    "4.4",
    "8.3",
-   "9.3"
+   "9.3",
+   "10.2"
   ],
   "sheet": "1skW5Rpst8ZhmCpq79Kv2PUMxAjcn9UbGYKB1bx1yAL0",
   "file": "data/gpa.csv",
@@ -189,13 +190,24 @@
  },
  {
   "id": "homework-scores",
-  "title": "Homework scores with MyOpenMath",
+  "title": "Homework scores: MyOpenMath and publisher",
   "sections": [
-   "8.4"
+   "8.4",
+   "10.3"
   ],
   "sheet": "14zU8zlSTypG1upKOpLArOo7gMrUSWiWlU9U_qG74LHc",
   "file": "data/homework-scores.csv",
   "short": "d/homework-scores/"
+ },
+ {
+  "id": "book-prices",
+  "title": "Bestseller prices at Amazon and Barnes & Noble",
+  "sections": [
+   "10.4"
+  ],
+  "sheet": "1ZbyRTFOnVxX8PE-flpbv658zIq9Y3vOgChVSpsUMlpM",
+  "file": "data/book-prices.csv",
+  "short": "d/book-prices/"
  },
  {
   "id": "college-destination",
