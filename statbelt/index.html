@@ -2968,7 +2968,45 @@ function discCustomCalc(pairs,mode,a,b,d){
   /* proportion: categorical columns (any non-number, or numbers with exactly two values such as 0/1); mean and sd: number columns */
   const colKind=c=>{const v=data.map(r=>String(r[c]).trim()).filter(t=>t!=='');if(!v.length)return '';const allNum=v.every(t=>isNum(t));if(!allNum)return 'cat';return new Set(v).size<=2?'both':'num';};
   const ckCols=prop=>colsHas().filter(c=>{const t=colKind(c);return prop?(t==='cat'||t==='both'):(t==='num'||t==='both')&&colVals(c).length>=2;});
-  const moreHtml=(k,prop)=>`<div class="cl ckwrap"><span class="cklab">Columns</span><div class="ckrow" id="${k}-cks" role="group" aria-label="Columns to include"></div></div>`+(prop?`<div id="${k}-succ"></div>`:'');
+  const moreHtml=(k,prop)=>`<div class="cl ckwrap"><span class="cklab">Columns</span><div class="ckrow" id="${k}-cks" role="group" aria-label="Columns to include"></div></div>`+(prop?`<div id="${k}-succ"></div>`:'')
+    +`<div class="checks" style="margin:4px 0"><label><input type="checkbox" id="${k}-gb">Group by</label></div><div id="${k}-gbw" hidden><div class="cl"><label for="${k}-gbc">Grouping column</label><select id="${k}-gbc"></select></div><div class="cl ckwrap"><span class="cklab">Categories</span><div class="ckrow" id="${k}-gbk" role="group" aria-label="Categories to include"></div></div><p class="small" id="${k}-gbmsg" style="margin:0 0 4px"></p></div>`;
+  /* group by: split each checked column by the categories of another column */
+  function gbSync(k,fresh){
+    const cb=$(k+'-gb'),sel=$(k+'-gbc');if(!cb||!sel)return;$(k+'-gbw').hidden=!cb.checked;
+    const has=colsHas(),old=sel.value,on=ckOn(k)||[];
+    const sig=has.join(',')+'|'+has.map(c=>names[c]).join('|');
+    if(sel.dataset.sig!==sig){sel.dataset.sig=sig;sel.innerHTML=has.map(c=>`<option value="${c}">${E(names[c])}</option>`).join('');
+      const nCat0=c=>new Set(data.map(r=>String(r[c]).trim()).filter(t=>t!=='')).size;
+      if(old!==''&&has.map(String).includes(old)&&nCat0(+old)>=2&&nCat0(+old)<=20)sel.value=old;else{const nCat=c=>new Set(data.map(r=>String(r[c]).trim()).filter(t=>t!=='')).size,ok=c=>!on.includes(c)&&nCat(c)>=2&&nCat(c)<=20;const pick=has.find(c=>colKind(c)==='cat'&&ok(c))??has.find(ok)??has.find(c=>!on.includes(c));if(pick!=null)sel.value=String(pick);}}
+    const box=$(k+'-gbk'),c=sel.value,msg=$(k+'-gbmsg');
+    if(c===''){box.innerHTML='<span class="small">No columns with data yet.</span>';msg.textContent='';return;}
+    const cats=[];data.forEach(r=>{const v=String(r[+c]).trim();if(v!==''&&!cats.includes(v))cats.push(v);});
+    const csig=c+'|'+cats.join('\u0001');if(!fresh&&box.dataset.sig===csig)return;if(box.dataset.col!==c)fresh=true;box.dataset.col=c;
+    const was=box.dataset.sig&&!fresh?new Set([...box.querySelectorAll('input[data-cat]:checked')].map(x=>x.value)):null;box.dataset.sig=csig;
+    if(cats.length>20){box.innerHTML='';msg.textContent=`${names[+c]} has ${cats.length} different values. Group by a column with 20 or fewer categories.`;return;}
+    msg.textContent='';
+    box.innerHTML=`<label><input type="checkbox" data-all="1">All</label>`+cats.map(v=>`<label><input type="checkbox" data-cat="1" value="${E(v)}"${!was||was.has(v)?' checked':''}>${E(v)}</label>`).join('');
+    const all=box.querySelector('[data-all]'),ks=[...box.querySelectorAll('[data-cat]')];all.checked=ks.every(x=>x.checked);
+  }
+  document.addEventListener('change',e=>{
+    const t=e.target;if(!t.closest)return;
+    const w=t.closest('[id$="-gbw"]'),k=t.id&&t.id.endsWith('-gb')?t.id.slice(0,-3):w?w.id.slice(0,-4):null;if(!k)return;
+    if(t.id===k+'-gb')gbSync(k);
+    else if(t.id===k+'-gbc')gbSync(k,true);
+    else if(t.dataset.all){$(k+'-gbk').querySelectorAll('[data-cat]').forEach(x=>x.checked=t.checked);}
+    else if(t.dataset.cat){const ks=[...$(k+'-gbk').querySelectorAll('[data-cat]')];$(k+'-gbk').querySelector('[data-all]').checked=ks.every(x=>x.checked);}
+  },true);
+  /* the chosen grouping, or null when Group by is off */
+  function gbSel(k){
+    const cb=$(k+'-gb');if(!cb||!cb.checked)return null;
+    const c=$(k+'-gbc').value;if(c==='')return {err:'Choose a column to group by.'};
+    if($(k+'-gbmsg').textContent)return {err:$(k+'-gbmsg').textContent};
+    const cats=[...$(k+'-gbk').querySelectorAll('[data-cat]:checked')].map(x=>x.value);
+    if(cats.length<2)return {err:'Check All, or at least two categories, to group by.'};
+    return {c:+c,cats};
+  }
+  /* cells of column cc in the rows whose grouping value is cat */
+  const gbCells=(cc,gc,cat)=>data.filter(r=>String(r[gc]).trim()===cat).map(r=>String(r[cc]).trim()).filter(t=>t!=='');
   function valsFill(c,sel,keep){
     const old=keep?sel.value:'',seen=[];(data||[]).forEach(r=>{const v=String(r[c]).trim();if(v!==''&&!seen.includes(v)&&seen.length<200)seen.push(v);});
     sel.innerHTML=seen.map(v=>`<option value="${E(v)}">${E(v)}</option>`).join('');
@@ -2986,7 +3024,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const was=new Set([...box.querySelectorAll('input:checked')].map(x=>x.value)),first=!box.dataset.init,list=ckCols(prop);
     box.innerHTML=list.map(c=>`<label><input type="checkbox" value="${c}"${was.has(String(c))?' checked':''}>${E(names[c])}</label>`).join('')||`<span class="small">No ${prop?'categorical':'numerical'} columns with data yet.</span>`;
     if((first||!box.querySelector('input:checked'))&&box.querySelector('input'))box.querySelector('input').checked=true;
-    box.dataset.init='1';if(prop)succSync(k);
+    box.dataset.init='1';if(prop)succSync(k);gbSync(k);
   }
   function moreWire(el,k,prop){
     if(prop)el.addEventListener('change',e=>{if(e.target.closest('#'+k+'-cks'))succSync(k);},true);
@@ -3054,7 +3092,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     o+=tx(L+(R-L)/2,H-8,'Dot: sample statistic. Bar: confidence interval.','middle','lbl');
     return {svg:`<svg class="gsvg" viewBox="0 0 ${GW} ${H}" role="img" aria-label="Stacked confidence intervals">${o}</svg>`,h:H};
   }
-  const srcBlock=(k,lab,dx,dn,sub,grp)=>{sub=sub||'';return `<fieldset class="srcset"><legend>${lab||'Where is the data?'}</legend>`
+  const srcBlock=(k,lab,dx,dn,sub,grp)=>{sub=sub||'';return `<fieldset class="srcset"><legend>${lab||'Where are the data?'}</legend>`
     +`<label><input type="radio" name="${k}-src" value="sum" checked>Summarized data: type the number of successes and the number of trials</label>`
     +`<label><input type="radio" name="${k}-src" value="col">Column data from the main spreadsheet</label>${grp?grpRadio(k,'prop'):''}</fieldset>`
     +(grp?grpDiv(k,'prop'):'')+`<div id="${k}-sum">${fld(k+'-x','Number of successes x'+sub,`step="1" min="0" value="${dx||56}"`)}${fld(k+'-n','Number of trials n'+sub,`step="1" min="1" value="${dn||100}"`)}</div>`
@@ -3089,7 +3127,10 @@ function discCustomCalc(pairs,mode,a,b,d){
     const on=ckOn(k);
     if(on){
       if(!on.length)return {err:'Check at least one column.'};
-      const G=on.map(cc=>{const v=$(k+'-sv'+cc)?$(k+'-sv'+cc).value:'',vs=data.map(r=>String(r[cc]).trim()).filter(t=>t!=='');return {base:names[cc],v,x:vs.filter(t=>t.toLowerCase()===String(v).toLowerCase()).length,n:vs.length};});
+      const gb=gbSel(k);if(gb&&gb.err)return gb;
+      const one=(cc,vs,base)=>{const v=$(k+'-sv'+cc)?$(k+'-sv'+cc).value:'';return {base,v,x:vs.filter(t=>t.toLowerCase()===String(v).toLowerCase()).length,n:vs.length};};
+      const G=gb?[].concat(...on.map(cc=>gb.cats.map(cat=>one(cc,gbCells(cc,gb.c,cat),on.length>1?names[cc]+': '+cat:cat)))):on.map(cc=>one(cc,data.map(r=>String(r[cc]).trim()).filter(t=>t!==''),names[cc]));
+      if(gb){const bad=G.find(g=>!g.n);if(bad)return {err:`${bad.base} has no values in the chosen column. Uncheck that category or choose another column.`};}
       labelGroups(G);$(k+'-cinfo').textContent=G.map(g=>`${on.length>1?g.cat+': ':''}${g.n} values in this column; ${g.x} counted as a success ("${g.v}").`).join(' ');
       if(G.length===1)return {x:G[0].x,n:G[0].n};
       return {groups:G};
@@ -3104,8 +3145,8 @@ function discCustomCalc(pairs,mode,a,b,d){
   /* hypothesis tests: inputs and test summary on the left, the curve on the right (stacks on narrow screens) */
   const twoCol=el=>{const ds=el.querySelector('.dsplit'),lf=ds&&ds.querySelector('.dleft');if(!lf)return;ds.classList.add('tgrid');const first=lf.firstChild;while(el.firstChild&&el.firstChild!==ds)lf.insertBefore(el.firstChild,first);};
   const testTail=k=>decSel(k+'-dec')+`<div class="dsplit"><div class="dleft"><div id="${k}-tsum"></div></div><div class="dright"><h4 style="margin:0 0 2px;font-size:14px">Normal curve for the test</h4><div id="${k}-fig"></div><div id="${k}-gctl" hidden><p class="small pvcap" id="${k}-cap"></p><div class="checks rrchk"><label><input type="checkbox" id="${k}-rr">Show rejection region</label></div><div class="row" style="margin:6px 0 0"><button id="${k}-fwin">Open graph in a new window</button></div></div></div></div>`
-    +`<div id="${k}-out" aria-live="polite"></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${k}-show">Show Decision</label></div><div id="${k}-decbox" aria-live="polite"></div><p class="small" id="${k}-note"></p>`
-    +`<div class="row" style="margin-top:8px"><button id="${k}-win">Open results in a new window</button></div><p class="small" id="${k}-st" role="status"></p><div class="row" style="margin-top:6px"><button id="${k}-toci">Open this data in the confidence interval option</button></div>`;
+    +`<div id="${k}-out" aria-live="polite"></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${k}-show">Show Decision</label></div><div id="${k}-decbox" aria-live="polite"></div><div class="checks" id="${k}-ciw" hidden><label><input type="checkbox" id="${k}-showci">Show Confidence Interval</label></div><div id="${k}-cibox" aria-live="polite"></div><p class="small" id="${k}-note"></p>`
+    +`<div class="row" style="margin-top:8px"><button id="${k}-win">Open results in a new window</button></div><p class="small" id="${k}-st" role="status"></p><div class="row" style="margin-top:6px"><button id="${k}-toci">Open this data in the confidence interval menu for more options</button></div>`;
   EXS.nc='fill:none;stroke:#241a3a;stroke-width:2';EXS.ns='fill:#6b46c1;fill-opacity:.55;stroke:none';EXS.nz='stroke:#b03a2e;stroke-width:2;fill:none';EXS.nzt='fill:#b03a2e;font-size:15px;font-weight:700;font-family:Arial,Helvetica,sans-serif';EXS.sha='fill:#241a3a;font-size:15px;font-weight:600;font-family:Arial,Helvetica,sans-serif';
   EXS.rrh='stroke:#0f766e;stroke-width:2.2';EXS.rrf='fill:#0f766e;fill-opacity:.16;stroke:none';EXS.rra='stroke:none';EXS.rrb='stroke:#0f766e;stroke-width:5';EXS.rrl='stroke:#0f766e;stroke-width:2;stroke-dasharray:6 4;fill:none';EXS.rrt='fill:#0f766e;font-size:13px;font-weight:700;font-family:Arial,Helvetica,sans-serif';
   let rrN=0;
@@ -3363,10 +3404,11 @@ function discCustomCalc(pairs,mode,a,b,d){
 
   /* sample size for a proportion (one sample and two samples) */
   function buildSS(key,sec,title,ctl,runner){
-    const el=addSec(sec,ctl+tail(key));
-    const run=()=>{const d=+$(key+'-dec').value,res=runner(d);last[key]=res;render($(key+'-out'),res,title);$(key+'-note').textContent=res.err?'':(res.note||'');};
+    const el=addSec(sec,ctl+tail(key).replace(`<p class="small" id="${key}-note"></p>`,`<div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${key}-interp">Show interpretation</label></div><p class="small" id="${key}-note"></p>`));
+    const shown=()=>$(key+'-interp').checked;
+    const run=()=>{const d=+$(key+'-dec').value,res=runner(d);last[key]=res;render($(key+'-out'),res,title);$(key+'-note').textContent=res.err||!shown()?'':(res.note||'');};
     el.addEventListener('input',run);el.addEventListener('change',run);
-    $(key+'-win').onclick=()=>{const r=last[key];openWin(r&&!r.err?{head:[title,'Value'],rows:r.rows}:null,title,r&&r.note,$(key+'-st'));};
+    $(key+'-win').onclick=()=>{const r=last[key];openWin(r&&!r.err?{head:[title,'Value'],rows:r.rows}:null,title,r&&shown()?r.note:'',$(key+'-st'));};
     document.querySelectorAll(`[data-sec="${sec}"]`).forEach(b=>b.addEventListener('click',run));
     run();
   }
@@ -3478,6 +3520,12 @@ function discCustomCalc(pairs,mode,a,b,d){
       if(c1===c2) return {err:'Choose two different columns.'};
     }else if(sp.grp&&ckOn(k)){
       const on=ckOn(k);if(!on.length)return {err:'Check at least one column.'};
+      const gb=gbSel(k);if(gb&&gb.err)return gb;
+      if(gb){
+        const G=[].concat(...on.map(c=>gb.cats.map(cat=>{const v=gbCells(c,gb.c,cat).filter(t=>isNum(t)).map(Number);return Object.assign({base:on.length>1?names[c]+': '+cat:cat,cnt:v.length},v.length>=2?msd(v):{});})));
+        const bad=G.find(g=>g.cnt<2);if(bad)return {err:`${bad.base} has fewer than 2 numbers. Uncheck that category or choose another column.`};
+        labelGroups(G);return {groups:G};
+      }
       if(on.length===1)a=colVals(on[0]);
       else{
         const G=on.map(c=>Object.assign({base:names[c]},msd(colVals(c))));
@@ -3584,11 +3632,11 @@ function discCustomCalc(pairs,mode,a,b,d){
         return {rows,plot:{sym:o.csym,val:r.mean,E:moe,lo,hi,rawLo:lo,rawHi:hi,mode:'sym'},note:`We are ${lv} confident that the true ${o.pw} is between ${fmtX(lo,d)} and ${fmtX(hi,d)}.`+((!isz&&n<30)?' '+SMALLN:'')};
       },title,{srcs:[sp]});
   }
-  const SP1={k:'mt1',kind:'one',label:'Where is the data?',defs:[50,10,30]};
+  const SP1={k:'mt1',kind:'one',label:'Where are the data?',defs:[50,10,30]};
   meanTest('mt1','t-mt1',SP1,'Mean Test Results',{sym:'μ',nm:'mean',zero:'50',zopt:true,xlab:'Sample mean x̄',slab:'Sample standard deviation s',pw:'population mean'});
-  meanCI('mc1','t-mc1',{k:'mc1',kind:'one',label:'Where is the data?',defs:[50,10,30],grp:true},'Confidence Interval for a Mean',{zopt:true,csym:'x̄',xlab:'Sample mean x̄',slab:'Sample standard deviation s',pw:'population mean'});
-  meanTest('mtp','t-mtp',{k:'mtp',kind:'pair',label:'Where is the data?',defs:[2.5,4,20]},'Paired Samples Test Results',{sym:'μd',nm:'mean difference',zero:'0',zopt:false,xlab:'Mean difference d̄',slab:'Standard deviation of differences s_d',pw:'population mean difference'});
-  meanCI('mcp','t-mcp',{k:'mcp',kind:'pair',label:'Where is the data?',defs:[2.5,4,20]},'Confidence Interval for a Mean Difference (Paired)',{zopt:false,csym:'d̄',xlab:'Mean difference d̄',slab:'Standard deviation of differences s_d',pw:'population mean difference'});
+  meanCI('mc1','t-mc1',{k:'mc1',kind:'one',label:'Where are the data?',defs:[50,10,30],grp:true},'Confidence Interval for a Mean',{zopt:true,csym:'x̄',xlab:'Sample mean x̄',slab:'Sample standard deviation s',pw:'population mean'});
+  meanTest('mtp','t-mtp',{k:'mtp',kind:'pair',label:'Where are the data?',defs:[2.5,4,20]},'Paired Samples Test Results',{sym:'μd',nm:'mean difference',zero:'0',zopt:false,xlab:'Mean difference d̄',slab:'Standard deviation of differences s_d',pw:'population mean difference'});
+  meanCI('mcp','t-mcp',{k:'mcp',kind:'pair',label:'Where are the data?',defs:[2.5,4,20]},'Confidence Interval for a Mean Difference (Paired)',{zopt:false,csym:'d̄',xlab:'Mean difference d̄',slab:'Standard deviation of differences s_d',pw:'population mean difference'});
 
   /* two independent samples */
   const sp21={k:'mt2a',kind:'one',label:'Sample 1',defs:[52,10,30],sub:'₁'},sp22={k:'mt2b',kind:'one',label:'Sample 2',defs:[48,12,35],sub:'₂'};
@@ -3726,7 +3774,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const rows=[['Sample size n',String(n)],['Sample standard deviation s',tyS(r,dd)],['Sample variance s²',tyV(r,dd)],['Degrees of freedom',String(df)],['Test statistic χ²',fmtX(st,d)],['P-value',fmtP(pv,d)]];
       return {summary,rows,stat:st,pv,side,nm:'χ²',cname:'Chi-square curve for the test',fig:skewSvg,pdf,x0:0,x1,shade,lines,axis:`χ² distribution (df = ${df})`,note:NORMNOTE,
         decision:mkDecV(rej,pv,al,st,cut,side,d,`the population ${vv?'variance':'standard deviation'} ${claimS[side]} ${s0s}`,'χ²')};
-    },'Variation Test Results',{test:true,top:PARSEL('vt1'),pre:()=>varUI('vt1',['vt1-sd'],[['σ','σ₀'],['σ²','σ₀²']],'vt1-s0'),srcs:[Object.assign(SDSRC('vt1','Where is the data?',[0,10,25]),{varMode:()=>$('vt1-par').value==='var'})]});
+    },'Variation Test Results',{test:true,top:PARSEL('vt1'),pre:()=>varUI('vt1',['vt1-sd'],[['σ','σ₀'],['σ²','σ₀²']],'vt1-s0'),srcs:[Object.assign(SDSRC('vt1','Where are the data?',[0,10,25]),{varMode:()=>$('vt1-par').value==='var'})]});
 
   buildMean('vc1','t-vc1',
     `<div class="cl"><label for="vc1-lev">Confidence level</label><input type="text" id="vc1-lev" value="95%" inputmode="decimal"></div><p class="small" style="margin:-2px 0 6px">Type 95, 95%, or 0.95.</p>`
@@ -3744,7 +3792,7 @@ function discCustomCalc(pairs,mode,a,b,d){
         lowLines:['√[(n − 1)s² / χ²ᵣ]',`√[(${df})(${f(v)}) / ${f(cR)}] = ${f(Math.sqrt(vlo))}`],upLines:['√[(n − 1)s² / χ²ₗ]',`√[(${df})(${f(v)}) / ${f(cL)}] = ${f(Math.sqrt(vhi))}`],
         cap:`Sample standard deviation s = ${f(r.sd)}. The ${lv} confidence interval for the population standard deviation σ is from ${f(Math.sqrt(vlo))} to ${f(Math.sqrt(vhi))}. The interval is not symmetric about s and has no margin of error. χ²ₗ is the left and χ²ᵣ the right chi-square value.`};
       return {rows,plot,note:`We are ${lv} confident that the population standard deviation σ is between ${f(Math.sqrt(vlo))} and ${f(Math.sqrt(vhi))}, which means the variance σ² is between ${f(vlo)} and ${f(vhi)}. ${NORMNOTE}`};
-    },'Confidence Interval for a Standard Deviation or Variance',{srcs:[Object.assign(SDSRC('vc1','Where is the data?',[0,10,25]),{grp:true})]});
+    },'Confidence Interval for a Standard Deviation or Variance',{srcs:[Object.assign(SDSRC('vc1','Where are the data?',[0,10,25]),{grp:true})]});
 
   buildMean('vt2','t-vt2',
     `<div class="cl"><label for="vt2-side">Type of test</label><select id="vt2-side">${SIDEOPT('σ₁','σ₂')}</select></div>`
@@ -3848,7 +3896,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   (function(){
     const AVMAX=8,defs=[['Group 1',82,5,12],['Group 2',78,6,12],['Group 3',90,5,12],['Group 4',85,5,12],['Group 5',80,5,12],['Group 6',84,5,12],['Group 7',79,5,12],['Group 8',88,5,12]];
     const grid=`<table class="avgrid gfbox"><thead><tr><th>Group name</th><th>Mean</th><th>Standard deviation</th><th>Sample size</th></tr></thead><tbody>${defs.map((df,i)=>`<tr id="av-r${i+1}"${i>=3?' hidden':''}><td><input type="text" id="av-g${i+1}" value="${df[0]}" aria-label="Group ${i+1} name"></td><td><input type="number" step="any" id="av-m${i+1}" value="${df[1]}" aria-label="Group ${i+1} mean"></td><td><input type="number" step="any" min="0" id="av-s${i+1}" value="${df[2]}" aria-label="Group ${i+1} standard deviation"></td><td><input type="number" step="1" min="2" id="av-n${i+1}" value="${df[3]}" aria-label="Group ${i+1} sample size"></td></tr>`).join('')}</tbody></table>`;
-    const body=`<fieldset class="srcset"><legend>Where is the data?</legend>
+    const body=`<fieldset class="srcset"><legend>Where are the data?</legend>
       <label><input type="radio" name="av-src" value="sum" checked>Summarized data: type the mean, standard deviation and sample size of each group</label>
       <label><input type="radio" name="av-src" value="col">Column data from the main spreadsheet (each checked column is one group)</label></fieldset>
       <div id="av-sum"><div class="cl"><label for="av-k">Number of groups</label>${dsel('av-k',2,AVMAX,3)}</div>${grid}</div>
@@ -3904,7 +3952,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   /* ---------- chi-square goodness-of-fit ---------- */
   (function(){
     const GFMAX=25,GF={prop:Array(GFMAX).fill(''),sig:'',auto:true,t:{cats:[],counts:[]}};
-    const body=`<fieldset class="srcset"><legend>Where is the data?</legend>
+    const body=`<fieldset class="srcset"><legend>Where are the data?</legend>
       <label><input type="radio" name="gf-src" value="cnt" checked>Observed counts: one column of categories and one column of counts from the main spreadsheet</label>
       <label><input type="radio" name="gf-src" value="col">Column data from the main spreadsheet (the categories are counted for you)</label></fieldset>
       <div id="gf-cntsel"><div class="cl"><label for="gf-cc">Column of categories</label><select id="gf-cc"></select></div><div class="cl"><label for="gf-cn">Column of observed counts</label><select id="gf-cn"></select></div></div>
@@ -3993,7 +4041,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   (function(){
     const MX=6,GI={sig:''};
     const body=`<div class="cl"><label for="gi-type">Type of test</label><select id="gi-type"><option value="ind">Independence (one sample, two variables)</option><option value="hom">Homogeneity (compare the groups in each row)</option></select></div>
-      <fieldset class="srcset"><legend>Where is the data?</legend>
+      <fieldset class="srcset"><legend>Where are the data?</legend>
       <label><input type="radio" name="gi-src" value="tab" checked>Two-way table of observed counts in the main spreadsheet: one column of row names and one column of counts for each group</label>
       <label><input type="radio" name="gi-src" value="col">Two columns of categories from the main spreadsheet (the categories are counted for you)</label></fieldset>
       <div id="gi-tabsel"><div class="cl"><label for="gi-nm">Column of row names</label><select id="gi-nm"></select></div><p class="small" style="margin:0 0 4px">Check the columns of observed counts. The column names become the column labels.</p><div id="gi-cbox" class="checks"></div></div>
@@ -4088,14 +4136,32 @@ function discCustomCalc(pairs,mode,a,b,d){
       {k:'vt1',sec:'t-vc1',to:'vc1',a:'vt1-a',run:()=>{copyMean('vt1','vc1',false,true);if($('vt1-par').value==='var'&&$('vc1-sd').closest('#vc1-sum')&&document.querySelector('input[name="vt1-src"]:checked').value==='sum')$('vc1-sd').value=cfx(+Math.sqrt(parseVal($('vt1-sd').value)).toPrecision(10));}},
       {k:'vt2',sec:'t-vc2',to:'vc2',a:'vt2-a',run:()=>{copyMean('vt2a','vc2a',false,true);copyMean('vt2b','vc2b',false,true);if($('vt2-par').value==='var'){[['vt2a','vc2a'],['vt2b','vc2b']].forEach(([a,b])=>{if(document.querySelector(`input[name="${a}-src"]:checked`).value==='sum')$(b+'-sd').value=cfx(+Math.sqrt(parseVal($(a+'-sd').value)).toPrecision(10));});}}}
     ];
+    /* copy the test's data into the interval, at the (1 − α) level, and run it */
+    const fill=m=>{m.run();const al=lvl($(m.a).value);if(al>0&&al<1)$(m.to+'-lev').value=cfx(+((1-al)*100).toPrecision(10))+'%';fire($(m.sec),'input');};
     MAP.forEach(m=>{
+      const tsec=$(m.k+'-out').closest('.sec');
+      /* return button at the top of the interval, shown only when the interval was opened from the test */
+      const back=document.createElement('div');back.className='row';back.style.margin='0 0 8px';back.hidden=true;
+      back.innerHTML=`<button type="button">Return to hypothesis test</button>`;$(m.sec).prepend(back);
+      back.querySelector('button').onclick=()=>{document.querySelector(`#testdd [data-sec="${tsec.id}"]`).click();back.hidden=true;tsec.scrollIntoView({behavior:'smooth',block:'nearest'});};
+      document.querySelectorAll(`[data-sec="${m.sec}"]`).forEach(b=>b.addEventListener('click',()=>{back.hidden=true;}));
       $(m.k+'-toci').onclick=()=>{
         const btn=document.querySelector(`#testdd [data-sec="${m.sec}"]`);btn.click();
-        m.run();
-        const al=lvl($(m.a).value);if(al>0&&al<1)$(m.to+'-lev').value=cfx(+((1-al)*100).toPrecision(10))+'%';
-        fire($(m.sec),'input');
+        fill(m);back.hidden=false;
         $(m.sec).scrollIntoView({behavior:'smooth',block:'nearest'});
       };
+      /* Show Confidence Interval under Show Decision: the short interval table at the (1 − α) level */
+      $(m.k+'-ciw').hidden=false;
+      const showCI=()=>{
+        const box=$(m.k+'-cibox'),t=last[m.k];
+        if(!$(m.k+'-showci').checked||!t||t.err){box.innerHTML='';return;}
+        fill(m);const r=last[m.to];
+        if(!r||r.err){box.innerHTML=`<p class="cerr">${E(r&&r.err||'The confidence interval could not be found.')}</p>`;return;}
+        const head=r.grouped?r.head:r.rows.map(x=>x[0]),rows=r.grouped?r.rows:[r.rows.map(x=>x[1])];
+        box.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||'Confidence Interval')}</caption><thead><tr>${head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      };
+      tsec.addEventListener('input',showCI);tsec.addEventListener('change',showCI);
+      document.querySelectorAll(`[data-sec="${tsec.id}"]`).forEach(b=>b.addEventListener('click',()=>setTimeout(showCI,0)));
     });
   })();
   syncSheet(false);discRun();
