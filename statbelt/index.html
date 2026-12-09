@@ -496,6 +496,12 @@ details.m>summary{display:none}
         <p class="small">Select one or more columns. Several columns are drawn on the same graph with a legend. If the times are not numbers, the points are spaced evenly in row order.</p>
       </div>
       <div id="o-hist">
+        <div class="checks"><label><input type="checkbox" id="hmulti">Graph several columns</label></div>
+        <div id="hcolbox" hidden><h3 style="margin:4px 0 6px;font-size:13px">Columns to plot</h3>
+        <div class="row"><button id="hA">All columns</button><button id="hN">No columns</button></div>
+        <div class="checks" id="hcolchecks"></div>
+        <div class="checks"><label><input type="checkbox" id="hmstack" checked>Stack the histograms on one horizontal axis</label></div>
+        <p class="small">Select 2 or more columns. They share the same bins and vertical scale so you can compare them. Uncheck Stack to open one window per column, still with the same bins.</p></div>
         <div class="checks"><label><input type="checkbox" id="hauto" checked>Choose start and bin width automatically</label></div>
         <div class="row"><label class="t" for="hs">Start at</label><input id="hs" type="number" step="any"></div>
         <div class="row"><label class="t" for="hw">Bin width</label><input id="hw" type="number" step="any" min="0"></div>
@@ -1222,7 +1228,8 @@ function drawGraph(){
   const t=$('gtype').value;
   if(t==='box'&&!$('ggroup').value){const sc=boxCols();if(sc.length) $('gcol').value=sc[0];}
   const c=+$('gcol').value;
-  $('gcolrow').hidden=(t==='ts'||(t==='box'&&!$('ggroup').value));
+  const hm=hMulti();$('hcolbox').hidden=!hm;$('ggrpwrap').hidden=hm;if(hm&&$('ggroup').value!=='')$('ggroup').value='';
+  $('gcolrow').hidden=(t==='ts'||(t==='box'&&!$('ggroup').value)||hm);
   $('bcolbox').hidden=!!$('ggroup').value;
   $('hstackrow').hidden=!(t==='hist'&&$('ggroup').value!=='');
   placeGroup(t);
@@ -1231,6 +1238,11 @@ function drawGraph(){
   const v=colVals(c),w=$('gwrap'),cap=$('gcap');
   cap.textContent='';
   if(t==='box'&&!$('ggroup').value&&!boxCols().length){w.innerHTML='<div class="empty">Select at least one column to plot.</div>';return;}
+  if(hm){
+    const cs=histCols();window.lastHot=null;window.lastSc=null;window.lastBins=null;
+    if(cs.length<2){w.innerHTML='<div class="empty">Select 2 or more columns to plot.</div>';return;}
+    const f=gHistCols(cs);w.innerHTML=f.err?`<div class="empty">${f.err}</div>`:f.svg;cap.textContent=f.err?'':(f.cap||'');return;
+  }
   if(t!=='ts'&&!v.length){w.innerHTML='<div class="empty">Choose a column that has numbers in it.</div>';return;}
   const f=t==='ts'?gTs():{hist:gHist,box:gBox,stem:gStem,dot:gDot,qq:gQQ}[t](v,names[c]);
   w.innerHTML=f.err?`<div class="empty">${f.err}</div>`:(f.svg||f.html);
@@ -1702,8 +1714,17 @@ function setupSc(p,g,cv){
 }
 $('mkgraph').onclick=async()=>{
   const ge=$('gerr');
-  if($('ggroup').value!==''){await makeGrouped(ge);return;}
+  if($('ggroup').value!==''&&!hMulti()){await makeGrouped(ge);return;}
   drawGraph();
+  if(hMulti()){
+    const bad=$('gwrap').querySelector('.empty');if(bad){ge.textContent=bad.textContent;return;}
+    const cs=histCols(),edit=snapGraph(),batch=++batchN;GS=SCHEMES[$('gcolor').value]||SCHEMES.purple;
+    try{
+      if($('hmstack').checked){const f=gHistCols(cs);const g={title:`Histograms of ${cs.map(i=>names[i]).join(', ').slice(0,70)}`,cap:f.cap,edit,svg:f.svg,gh:f.gh};makePop(g,await pngCanvas(g));ge.textContent='Opened. The histograms share one horizontal axis and one vertical scale.';}
+      else{const ref=[].concat(...cs.map(colVals));let n=0;for(const c of cs){const f=gHist(colVals(c),names[c],ref);if(f.err){ge.textContent=f.err;return;}const g={title:`Histogram of ${names[c]}`,cap:f.cap,edit,batch,svg:f.svg};makePop(g,await pngCanvas(g));n++;}ge.textContent=`Opened ${n} histograms, one per column, with the same bins.`;}
+    }catch(e){ge.textContent='The graphs could not be drawn. Please try again.';}
+    return;
+  }
   const w=$('gwrap'),bad=w.querySelector('.empty');
   if(bad){ge.textContent=bad.textContent;return;}
   const col=+$('gcol').value,t=$('gtype').value,svg=w.querySelector('svg');
@@ -1941,6 +1962,22 @@ function syncBox(){
 $('bcolchecks').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;bSel[+i]=e.target.checked;bManual[+i]=true;});
 $('bA').onclick=()=>{for(let i=0;i<COLS;i++) bSel[i]=data.some(r=>r[i].trim()!=='');bManual.fill(true);fillBoxChecks();drawGraph();};
 $('bN').onclick=()=>{bSel.fill(false);bManual.fill(true);fillBoxChecks();drawGraph();};
+/* ---------- several columns in one histogram graph ---------- */
+var hSel=Array(COLS).fill(false);
+const hMulti=()=>$('gtype').value==='hist'&&$('hmulti').checked;
+function histCols(){return [...Array(COLS).keys()].filter(i=>hSel[i]&&isQuant(i)&&colVals(i).length);}
+function fillHistChecks(){
+  for(let i=0;i<COLS;i++)if(hSel[i]&&!isQuant(i))hSel[i]=false;
+  const L=names.map((n,i)=>isQuant(i)?`<label><input type="checkbox" data-i="${i}"${hSel[i]?' checked':''}>${E(n)}</label>`:'').join('');
+  $('hcolchecks').innerHTML=L||'<span class="small">No columns with numbers yet.</span>';
+}
+$('hcolchecks').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;hSel[+i]=e.target.checked;});
+$('hA').onclick=()=>{for(let i=0;i<COLS;i++)hSel[i]=isQuant(i);fillHistChecks();drawGraph();};
+$('hN').onclick=()=>{hSel.fill(false);fillHistChecks();drawGraph();};
+$('hmulti').addEventListener('change',()=>{if($('hmulti').checked){if(!histCols().length){const c=$('gcol').value;if(c!=='')hSel[+c]=true;}fillHistChecks();}});
+(window.colHooks=window.colHooks||[]).push(()=>{if($('hcolchecks'))fillHistChecks();});
+const hAxis=cs=>{const j=cs.map(i=>names[i]).join(', ');return j.length<=50?j:'Values';};
+function gHistCols(cs){return gHistStack(cs.map(i=>[names[i],colVals(i)]),hAxis(cs));}
 
 function gBoxMulti(cols,groups,axis,rc){
   const showOut=$('bout').checked,showMean=$('bmean').checked,dd=+$('dec').value,items=[];
@@ -2021,8 +2058,8 @@ var editTarget=null;
 const snapC=el=>{const s={};el.querySelectorAll('input,select').forEach(e=>{if(e.id)s[e.id]=e.type==='checkbox'?e.checked:e.value;});return s;};
 const applyC=s=>Object.entries(s).forEach(([id,v])=>{const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=v;else e.value=v;});
 function snapGraph(){
-  const s=snapC($('gopts')),bs=[...bSel],bm=[...bManual],tsA=[...tSel],tmA=[...tManual],gt=$('gtype').value;
-  return {sec:'gopts',title:TYPES[gt],gt,restore(){applyC(s);bs.forEach((v,i)=>bSel[i]=v);bm.forEach((v,i)=>bManual[i]=v);fillBoxChecks();tsA.forEach((v,i)=>tSel[i]=v);tmA.forEach((v,i)=>tManual[i]=v);fillTsChecks();}};
+  const s=snapC($('gopts')),bs=[...bSel],bm=[...bManual],tsA=[...tSel],tmA=[...tManual],gt=$('gtype').value,hs=[...hSel];
+  return {sec:'gopts',title:TYPES[gt],gt,restore(){applyC(s);bs.forEach((v,i)=>bSel[i]=v);bm.forEach((v,i)=>bManual[i]=v);fillBoxChecks();hs.forEach((v,i)=>hSel[i]=v);fillHistChecks();tsA.forEach((v,i)=>tSel[i]=v);tmA.forEach((v,i)=>tManual[i]=v);fillTsChecks();}};
 }
 function snapBins(){
   const s=snapC($('binopts'));
