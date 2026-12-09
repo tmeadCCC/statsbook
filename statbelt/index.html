@@ -257,6 +257,9 @@ details.m>summary{display:none}
       <button data-sec="s-dup">Duplicate a column</button>
       <button data-sec="binopts">Group data into bins</button>
       <button data-sec="s-gen">Generate sample data</button>
+      <button data-sec="s-rint">Generate random integers</button>
+      <button data-sec="s-pabove">Proportion of values above a value</button>
+      <button data-sec="s-smean">Take samples and find sample means</button>
     </div></div>
   <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Descriptive Statistics</button>
     <div class="dd">
@@ -4546,6 +4549,107 @@ function discCustomCalc(pairs,mode,a,b,d){
     const mean=vals.reduce((a,b)=>a+b,0)/n,sd=n>1?Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):NaN;
     st.textContent=`Generated ${n} value${n===1?'':'s'} in ${names[col]} (column ${String.fromCharCode(65+col)}). Sample mean ${+mean.toFixed(4)}`+(isFinite(sd)?`, sample standard deviation ${+sd.toFixed(4)}`:'')+'.';
     msg.textContent=`Generated ${n} ${def.name.toLowerCase()} values in column ${String.fromCharCode(65+col)}.`;
+  };
+  /* shared helpers for the new data tools */
+  const firstEmpty=()=>{for(let c=0;c<COLS;c++)if(data.every(r=>String(r[c]).trim()===''))return c;return -1;};
+  const putCol=(col,vals,nm)=>{
+    ensureRows(vals.length);vals.forEach((v,i)=>setCell(i,col,String(v)));
+    if(/^Column [A-Y]$/.test(names[col])){names[col]=nm;const h=grid.querySelector(`[data-h="${col}"]`);if(h)h.value=nm;}
+    colSel[col]=false;colManual[col]=true;fillSortMenu();update();
+  };
+  const L=c=>String.fromCharCode(65+c);
+  const seedOK=v=>v===''||/^\d+$/.test(v);
+  const nf=x=>String(+(+x).toFixed(4));
+  const mkSec=(id,html)=>{const e=document.createElement('div');e.className='sec';e.id=id;e.innerHTML=html;host.appendChild(e);return e;};
+  const fillQ=(id,pre)=>{const sl=$(id),cur=sl.value,q=quantIdx();sl.innerHTML=(pre||'')+q.map(i=>`<option value="${i}">${E(names[i])}</option>`).join('');if(cur!==''&&[...sl.options].some(o=>o.value===cur))sl.value=cur;};
+
+  /* ----- random integers ----- */
+  mkSec('s-rint',`<div class="row"><label class="t" for="ri-a">Smallest integer</label><input type="number" id="ri-a" step="1" value="1"></div>
+    <div class="row"><label class="t" for="ri-b">Largest integer</label><input type="number" id="ri-b" step="1" value="100"></div>
+    <div class="row"><label class="t" for="ri-n">How many integers</label><input type="number" id="ri-n" min="1" max="${MAX_ROWS}" step="1" value="10"></div>
+    <div class="checks"><label><input type="radio" name="ri-rep" value="1" checked>Integers can repeat</label><label><input type="radio" name="ri-rep" value="0">No repeats (each integer at most once)</label></div>
+    <div class="row"><label class="t" for="ri-seed">Random seed</label><input type="text" id="ri-seed" inputmode="numeric" placeholder="optional" style="width:110px"></div>
+    <p class="small">Each integer from the smallest to the largest, including both, is equally likely. Leave the seed blank for different integers every time.</p>
+    <div class="row" style="margin-top:8px"><button class="primary" id="ri-go">Generate integers</button></div>
+    <p class="small" id="ri-st" role="status">The integers are placed in the first column that has no data.</p>`);
+  $('ri-go').onclick=()=>{
+    const st=$('ri-st'),a=Number($('ri-a').value),b=Number($('ri-b').value),n=Number($('ri-n').value),seed=$('ri-seed').value.trim();
+    const rep=document.querySelector('input[name="ri-rep"]:checked').value==='1';
+    if(!Number.isInteger(a)||!Number.isInteger(b)){st.textContent='Enter whole numbers for the smallest and largest integers.';return;}
+    if(a>b){st.textContent='The smallest integer must be less than or equal to the largest.';return;}
+    if(!(Number.isInteger(n)&&n>=1&&n<=MAX_ROWS)){st.textContent=`Enter how many as a whole number from 1 to ${MAX_ROWS.toLocaleString()}.`;return;}
+    const span=b-a+1;
+    if(!rep&&n>span){st.textContent=`Without repeats you can draw at most ${span.toLocaleString()} integers from ${a} to ${b}.`;return;}
+    if(!seedOK(seed)){st.textContent='The seed must be a whole number, or leave it blank.';return;}
+    const col=firstEmpty();if(col<0){st.textContent='Every column already has data. Clear a column first, then generate again.';return;}
+    const R=rng(seed),vals=[];
+    if(rep){for(let i=0;i<n;i++)vals.push(a+Math.floor(R()*span));}
+    else{const used=new Set();while(vals.length<n){const v=a+Math.floor(R()*span);if(!used.has(v)){used.add(v);vals.push(v);}}}
+    putCol(col,vals,'Random integers');
+    st.textContent=`Generated ${n} random integer${n===1?'':'s'} from ${a} to ${b}${rep?'':' with no repeats'} in ${names[col]} (column ${L(col)}).`;
+    msg.textContent=`Generated ${n} random integers in column ${L(col)}.`;
+  };
+
+  /* ----- proportion of values above a value ----- */
+  const OPS={gt:['greater than','>',(x,c)=>x>c],ge:['greater than or equal to','≥',(x,c)=>x>=c],lt:['less than','<',(x,c)=>x<c],le:['less than or equal to','≤',(x,c)=>x<=c]};
+  mkSec('s-pabove',`<div class="row"><label class="t" for="pa-col">Column</label><select id="pa-col"></select></div>
+    <div class="row"><label class="t" for="pa-op">Values that are</label><select id="pa-op">${Object.entries(OPS).map(([k,v])=>`<option value="${k}">${v[0]} (${v[1]})</option>`).join('')}</select></div>
+    <div class="row"><label class="t" for="pa-v">The value</label><input type="number" id="pa-v" step="any" style="width:110px"></div>
+    <div id="pa-out" aria-live="polite"></div>
+    <p class="small">Only the numbers in the column are counted. Change the comparison to count values at or above, below, or at or below the value.</p>`);
+  function runPA(){
+    const o=$('pa-out'),cs=$('pa-col').value,vs=$('pa-v').value.trim();
+    if(cs===''){o.innerHTML='<p class="small" role="status">Enter or load a column of numbers first.</p>';return;}
+    if(vs===''||!isFinite(Number(vs))){o.innerHTML='<p class="small" role="status">Type the value to compare with.</p>';return;}
+    const c=+cs,v=Number(vs),op=OPS[$('pa-op').value],x=colVals(c),n=x.length;
+    if(!n){o.innerHTML='<p class="cerr">This column has no numbers.</p>';return;}
+    const k=x.filter(t=>op[2](t,v)).length,pr=k/n;
+    o.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Proportion of ${E(names[c])} ${op[1]} ${E(vs)}</caption><thead><tr><th>Count ${op[1]} ${E(vs)}</th><th>n</th><th>Proportion</th><th>Percent</th></tr></thead><tbody><tr><td>${k}</td><td>${n}</td><td>${nf(pr)}</td><td>${+(pr*100).toFixed(2)}%</td></tr></tbody></table></div><p class="small">${k} of the ${n} values in ${E(names[c])} are ${op[0]} ${E(vs)}, a proportion of ${nf(pr)}.</p>`;
+  }
+  const paSync=()=>{fillQ('pa-col');runPA();};
+  $('s-pabove').addEventListener('input',runPA);$('s-pabove').addEventListener('change',runPA);
+  grid.addEventListener('input',()=>{if($('s-pabove').classList.contains('on'))runPA();});
+  document.querySelectorAll('[data-sec="s-pabove"]').forEach(b=>b.addEventListener('click',paSync));
+  (window.colHooks=window.colHooks||[]).push(paSync);
+
+  /* ----- take samples and find each sample mean ----- */
+  mkSec('s-smean',`<div class="row"><label class="t" for="sm-col">Column to sample from</label><select id="sm-col"></select></div>
+    <div class="row"><label class="t" for="sm-n">Sample size n</label><input type="number" id="sm-n" min="1" step="1" value="5" list="sm-nl" style="width:90px"><datalist id="sm-nl"><option value="5"><option value="10"><option value="15"><option value="30"></datalist></div>
+    <div class="row"><label class="t" for="sm-k">Number of samples</label><input type="number" id="sm-k" min="1" max="${MAX_ROWS}" step="1" value="250" list="sm-kl" style="width:90px"><datalist id="sm-kl"><option value="100"><option value="250"><option value="500"><option value="1000"></datalist></div>
+    <div class="checks"><label><input type="radio" name="sm-rep" value="1" checked>With replacement</label><label><input type="radio" name="sm-rep" value="0">Without replacement</label></div>
+    <div class="row"><label class="t" for="sm-dec">Decimals</label><select id="sm-dec"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+    <div class="row"><label class="t" for="sm-seed">Random seed</label><input type="text" id="sm-seed" inputmode="numeric" placeholder="optional" style="width:110px"></div>
+    <p class="small">Each sample of size n is taken from the numbers in the column, and its mean is saved. With replacement, a value can be picked more than once in the same sample. Without replacement, n can be at most the number of values in the column.</p>
+    <div class="row" style="margin-top:8px"><button class="primary" id="sm-go">Take samples</button></div>
+    <p class="small" id="sm-st" role="status">The sample means are placed in the first column that has no data.</p>
+    <div id="sm-out" aria-live="polite"></div>`);
+  const smSync=()=>fillQ('sm-col');
+  document.querySelectorAll('[data-sec="s-smean"]').forEach(b=>b.addEventListener('click',smSync));
+  (window.colHooks=window.colHooks||[]).push(smSync);
+  $('sm-go').onclick=()=>{
+    const st=$('sm-st'),o=$('sm-out');o.innerHTML='';
+    const cs=$('sm-col').value;if(cs===''){st.textContent='Enter or load a column of numbers first.';return;}
+    const c=+cs,x=colVals(c),N=x.length,n=Number($('sm-n').value),K=Number($('sm-k').value),seed=$('sm-seed').value.trim(),dec=+$('sm-dec').value;
+    const rep=document.querySelector('input[name="sm-rep"]:checked').value==='1';
+    if(N<1){st.textContent='This column has no numbers.';return;}
+    if(!(Number.isInteger(n)&&n>=1)){st.textContent='Enter the sample size n as a whole number of at least 1.';return;}
+    if(!rep&&n>N){st.textContent=`Without replacement, n can be at most ${N}, the number of values in ${names[c]}.`;return;}
+    if(!(Number.isInteger(K)&&K>=1&&K<=MAX_ROWS)){st.textContent=`Enter the number of samples as a whole number from 1 to ${MAX_ROWS.toLocaleString()}.`;return;}
+    if(!seedOK(seed)){st.textContent='The seed must be a whole number, or leave it blank.';return;}
+    const col=firstEmpty();if(col<0){st.textContent='Every column already has data. Clear a column first, then take samples again.';return;}
+    const R=rng(seed),means=[],idx=[...Array(N).keys()];
+    for(let k=0;k<K;k++){
+      let sum=0;
+      if(rep){for(let i=0;i<n;i++)sum+=x[Math.floor(R()*N)];}
+      else{for(let i=0;i<n;i++){const j=i+Math.floor(R()*(N-i));[idx[i],idx[j]]=[idx[j],idx[i]];sum+=x[idx[i]];}}
+      means.push(sum/n);
+    }
+    putCol(col,means.map(m=>m.toFixed(dec)),`Sample means (n = ${n})`);
+    const mu=x.reduce((a,b)=>a+b,0)/N,sig=Math.sqrt(x.reduce((a,b)=>a+(b-mu)**2,0)/N);
+    const mm=means.reduce((a,b)=>a+b,0)/K,sm=K>1?Math.sqrt(means.reduce((a,b)=>a+(b-mm)**2,0)/(K-1)):NaN;
+    st.textContent=`Took ${K} sample${K===1?'':'s'} of size ${n} ${rep?'with':'without'} replacement from ${names[c]} and saved the means in ${names[col]} (column ${L(col)}).`;
+    o.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Sample means (n = ${n}, ${K} samples)</caption><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row" style="text-align:left">${E(names[c])} (N = ${N})</th><td>μ = ${nf(mu)}</td><td>σ = ${nf(sig)}</td></tr><tr><th scope="row" style="text-align:left">Sample means</th><td>${nf(mm)}</td><td>${isFinite(sm)?nf(sm):'N/A'}</td></tr></tbody></table></div><p class="small">For comparison, σ/√n = ${nf(sig/Math.sqrt(n))}. Make a histogram of ${E(names[col])} to see the sampling distribution of the sample mean.</p>`;
+    msg.textContent=`Saved ${K} sample means in column ${L(col)}.`;
   };
 })();
 
