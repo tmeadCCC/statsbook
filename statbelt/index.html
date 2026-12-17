@@ -140,6 +140,8 @@ pre.stem{margin:0;padding:16px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospa
 .cl>label{min-width:150px;color:var(--mute);font-size:13px}
 .cl select{max-width:100%}
 table.ct{width:100%;margin-top:8px}
+table[data-ctr] td,table[data-ctr] thead th{text-align:center!important}
+table[data-ctr="lab"] td:first-child,table[data-ctr="lab"] thead th:first-child{text-align:left!important}
 .ct th,.ct td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .ct th:first-child,.ct td:first-child{text-align:left}
 .ct thead th{background:var(--head);font-weight:600}
@@ -1376,7 +1378,12 @@ function mathLayout(ctx,blocks,maxW){
   });
   return {rows,width:maxw,height:rows.reduce((a,r)=>a+r.h,0)};
 }
+/* inference and descriptive statistics tables center their values under the headings (calculators keep their own layout) */
+const CTRSEC=id=>!!id&&(/^t-/.test(id)||['s-stats','s-ft','d-corr','d-reg'].includes(id));
+const ctrNow=()=>{const o=document.querySelector('aside.menu .sec.on');return CTRSEC(o&&o.id);};
+const numLike=t=>{t=String(t).trim().replace(/[,%]/g,'').replace(/^[−-]/,'');return t===''||/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)||/^[<>≤≥]\s*\d/.test(t)||t==='N/A';};
 async function pngCanvas(g){
+  if(g.ctr===undefined)g.ctr=ctrNow();
   const S=2,W=GW,m=document.createElement('canvas').getContext('2d');
   let img=null,fh,fw=W;
   if(g.svg){img=await svgImg(exportSvg(g.svg,g.big));fh=g.gh||GH;}
@@ -1415,7 +1422,8 @@ async function pngCanvas(g){
       x.fillStyle='#241a3a';x.font=(bold?'600 ':'')+'14px Arial,sans-serif';
       let cx=16;
       if(i===0&&g.hl){g.hl.forEach((ls,j)=>{x.textAlign='center';const y0=top+(rh-ls.length*17)/2+13;ls.forEach((l,q)=>x.fillText(l,cx+g.cw[j]/2,y0+q*17));cx+=g.cw[j];});x.textAlign='left';return;}
-      row.forEach((t,j)=>{if(T.fill&&i>0&&T.fill[i-1]&&T.fill[i-1][j]){x.fillStyle=T.fill[i-1][j];x.fillRect(cx,top,g.cw[j],28);x.fillStyle='#241a3a';}const al=i===0?'c':(T.al&&T.al[j])||(j===0?'l':'r');x.textAlign=al==='l'?'left':al==='c'?'center':'right';x.fillText(t,al==='l'?cx+14:al==='c'?cx+g.cw[j]/2:cx+g.cw[j]-14,top+19);cx+=g.cw[j];});
+      const lab0=g.ctr&&!T.rows.every(r=>numLike(r[0]));
+      row.forEach((t,j)=>{if(T.fill&&i>0&&T.fill[i-1]&&T.fill[i-1][j]){x.fillStyle=T.fill[i-1][j];x.fillRect(cx,top,g.cw[j],28);x.fillStyle='#241a3a';}const al=i===0?(g.ctr&&j===0&&lab0?'l':'c'):(T.al&&T.al[j])||(g.ctr?(j===0&&lab0?'l':'c'):(j===0?'l':'r'));x.textAlign=al==='l'?'left':al==='c'?'center':'right';x.fillText(t,al==='l'?cx+14:al==='c'?cx+g.cw[j]/2:cx+g.cw[j]-14,top+19);cx+=g.cw[j];});
     });
     if(g.table2){const T2=g.table2,tw2=g.cw2.reduce((a,b)=>a+b,0);let top=44+(T.top?28:0)+g.hh+T.rows.length*28+16;
       x.textAlign='left';x.fillStyle='#241a3a';x.font='600 15px Arial,sans-serif';x.fillText(T2.title||'',16,top+17);top+=26;
@@ -1480,6 +1488,18 @@ function addCopyButtons(root){
   });
 }
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.classList.contains('cpt'))addCopyButtons(n);}))).observe(document.body,{childList:true,subtree:true});
+(function(){
+  const mark=t=>{
+    const sec=t.closest('.sec'),inRes=t.id==='res';
+    if(!(inRes||(sec&&CTRSEC(sec.id))))return;
+    const rows=[...(t.tBodies[0]?t.tBodies[0].rows:[])];
+    const lab=inRes||rows.some(r=>r.cells[0]&&r.cells[0].tagName==='TD'&&!numLike(r.cells[0].textContent));
+    const v=lab?'lab':'1';if(t.getAttribute('data-ctr')!==v)t.setAttribute('data-ctr',v);
+  };
+  const scan=()=>document.querySelectorAll('aside.menu table, #res').forEach(mark);
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;scan();});}).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
 function makePop(g,cv){
   const p=document.createElement('div');p.className='pop';p.tabIndex=-1;p.setAttribute('role','dialog');p.setAttribute('aria-label',g.title);
   const w=Math.min(innerWidth-16,Math.max(680,Math.min(1000,cv.width/2+40))),off=(popN++%8)*28;
@@ -3711,14 +3731,24 @@ function discCustomCalc(pairs,mode,a,b,d){
   /* sample size for means */
   const SSN='Always round up to the next whole number. This uses the z procedure with a known or estimated σ. If σ was estimated from a small sample, add a few extra to be safe.';
   buildSS('ms1','t-ms1','Sample Size for a Mean',
-    txt('ms1-lev','Confidence level','95%')+txt('ms1-e','Margin of error E','2')+txt('ms1-s','Standard deviation σ (or an estimate)','10'),
+    `<div class="cl"><label for="ms1-meth">Method</label><select id="ms1-meth"><option value="z" selected>Using z values</option><option value="t">Using t values</option></select></div>`
+    +`<p class="small" id="ms1-tnote" style="margin:0 0 6px" hidden>With t values, the critical value t* is updated as the degrees of freedom (n − 1) change, so the calculator repeats the calculation until n settles. This gives a slightly more accurate (usually slightly larger) required sample size than the z method.</p>`
+    +txt('ms1-lev','Confidence level','95%')+txt('ms1-e','Margin of error E','2')+txt('ms1-s','Standard deviation σ (or an estimate)','10'),
     d=>{
-      const cl=lvl($('ms1-lev').value),e=parseVal($('ms1-e').value),sg=parseVal($('ms1-s').value);
+      const cl=lvl($('ms1-lev').value),e=parseVal($('ms1-e').value),sg=parseVal($('ms1-s').value),useT=$('ms1-meth').value==='t';
+      $('ms1-tnote').hidden=!useT;
       if(!(cl>0&&cl<1)) return {err:'Enter the confidence level between 0 and 100 percent, such as 95%.'};
       if(!(e>0)) return {err:'Enter the margin of error E as a number greater than 0, in the same units as the data.'};
       if(!(sg>0)) return {err:'Enter the standard deviation σ (or an estimate of it) as a number greater than 0.'};
       const zs=zq(1-(1-cl)/2),raw=Math.pow(zs*sg/e,2),n=Math.ceil(raw-1e-9),lv=lvlTxt(cl);
-      return {rows:[['Confidence level',lv],['Critical value z*',fmtX(zs,d)],['Margin of error E',cfx(e)],['Standard deviation σ',cfx(sg)],['n = (z*·σ / E)²',fmtX(raw,d)],['Required sample size n (rounded up)',String(n)]],
+      if(useT){
+        const q=1-(1-cl)/2;let m=Math.max(2,n),ts=tq(q,m-1),guard=0;
+        while(ts*sg/Math.sqrt(m)>e+1e-12&&guard<100000){m++;ts=tq(q,m-1);guard++;}
+        const rawT=Math.pow(ts*sg/e,2);
+        return {rows:[['Confidence level',lv],['Method','t values'],['Degrees of freedom (n − 1)',String(m-1)],['Critical value t*',fmtX(ts,d)],['Margin of error E',cfx(e)],['Standard deviation σ (or s)',cfx(sg)],['n = (t*·s / E)²',fmtX(rawT,d)],['Required sample size n (rounded up)',String(m)]],
+          note:`To estimate the population mean within ±${cfx(e)} with ${lv} confidence, you need a sample of at least ${m}. With t values, t* depends on the degrees of freedom, so n is found by repeating the calculation until it no longer changes. The z method gives ${n}.`};
+      }
+      return {rows:[['Confidence level',lv],['Method','z values'],['Critical value z*',fmtX(zs,d)],['Margin of error E',cfx(e)],['Standard deviation σ',cfx(sg)],['n = (z*·σ / E)²',fmtX(raw,d)],['Required sample size n (rounded up)',String(n)]],
         note:`To estimate the population mean within ±${cfx(e)} with ${lv} confidence, you need a sample of at least ${n}. ${SSN}`};
     });
   buildSS('ms2','t-ms2','Sample Size for a Difference of Means',
