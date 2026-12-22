@@ -3818,6 +3818,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const v=cur==='var';
     fields.forEach(id=>{const l=document.querySelector(`label[for="${id}"]`);if(l)l.textContent=l.textContent.replace(/^Sample (?:standard deviation|variance) s([₀-₉]*)²?$/,(m0,sb)=>v?`Sample variance s${sb}²`:`Sample standard deviation s${sb}`);});
     if(s0){const l=document.querySelector(`label[for="${s0}"]`);if(l)l.textContent=v?'Hypothesized variance σ₀²':'Hypothesized standard deviation σ₀';}
+    el.querySelectorAll('input[type=radio][value=sum]').forEach(r=>{const t=[...r.parentNode.childNodes].find(n=>n.nodeType===3&&/^Summarized data: type the (?:standard deviation|variance) and sample size$/.test(n.textContent));if(t)t.textContent=`Summarized data: type the ${v?'variance':'standard deviation'} and sample size`;});
     const sd=$(k+'-side');[...sd.options].forEach(o=>{o.textContent=o.textContent.replace(/H_A: [^ ]+ ([<>≠]|&lt;|&gt;) [^)]+/,(m0,sg)=>`H_A: ${sideSyms[v?1:0][0]} ${sg} ${sideSyms[v?1:0][1]}`);});
     return v;
   };
@@ -4007,7 +4008,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       if(!(msw>0))return {err:'There is no variation within the groups (every standard deviation is 0), so F cannot be found.'};
       const F=msb/msw,pv=fSF(F,d1,d2),crit=fQ(1-al,d1,d2),rej=pv<=al,dd=Math.max(d,4),sst=ssb+ssw;
       const smax=Math.max(...G.map(q=>q.sd)),smin=Math.min(...G.map(q=>q.sd)),ratio=smin>0?smax/smin:Infinity;
-      const summary=[['Null hypothesis H₀',`All ${k} population means are equal (μ₁ = μ₂ = … = μ${subN(k)})`],['Alternative hypothesis H_A','At least one population mean is different'],['Significance level α',cfx(al)],['Test statistic','F = MSB / MSW'],['Number of groups',String(k)],['Total sample size',String(N)]];
+      const summary=[['Null hypothesis H₀',(k===2?'The 2 population means are equal (μ₁ = μ₂)':k===3?'All 3 population means are equal (μ₁ = μ₂ = μ₃)':`All ${k} population means are equal (μ₁ = μ₂ = … = μ${subN(k)})`)],['Alternative hypothesis H_A','At least one population mean is different'],['Significance level α',cfx(al)],['Test statistic','F = MSB / MSW'],['Number of groups',String(k)],['Total sample size',String(N)]];
       const gh=['Group','n','Mean','Standard deviation'],gr=G.map(q=>[q.name,String(q.n),fmtX(q.mean,dd),fmtX(q.sd,dd)]);
       const ah=['Source','Sum of squares','df','Mean square','F','P-value'],ar=[['Between groups',fmtX(ssb,d),String(d1),fmtX(msb,d),fmtX(F,d),fmtP(pv,d)],['Within groups',fmtX(ssw,d),String(d2),fmtX(msw,d),'',''],['Total',fmtX(sst,d),String(N-1),'','','']];
       const html=gtab('Group summary',gh,gr)+gtab('ANOVA table',ah,ar);
