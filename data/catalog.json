@@ -182,7 +182,8 @@
   "id": "impulse-spending",
   "title": "Monthly impulse spending",
   "sections": [
-   "8.4"
+   "8.4",
+   "11.3"
   ],
   "sheet": "1QsMLt20-qEjUAIWtHWMdst4cq6Nz8dCSbUP1fY7BMXo",
   "file": "data/impulse-spending.csv",
@@ -217,5 +218,25 @@
   ],
   "file": "data/college-destination.csv",
   "short": "d/college-destination/"
+ },
+ {
+  "id": "titanic",
+  "title": "Titanic passengers and crew",
+  "sections": [
+   "11.2"
+  ],
+  "sheet": "1S0D8hg-OOXm5QxMYBP19YHhO6ngdG7M8dWGH8lUHlQs",
+  "file": "data/titanic.csv",
+  "short": "d/titanic/"
+ },
+ {
+  "id": "teaching-modality",
+  "title": "Statistics grades by teaching modality",
+  "sections": [
+   "11.4"
+  ],
+  "sheet": "1KyPby_0qFtwbXUhf9rCNsF-iUPdq9BxUGlNVKWkGEt0",
+  "file": "data/teaching-modality.csv",
+  "short": "d/teaching-modality/"
  }
 ]
