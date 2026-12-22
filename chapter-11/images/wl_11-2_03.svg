@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="452.50004" height="212.18997" viewBox="0 0 452.50004 212.18997">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M83.4 506.41H535.9V718.6H83.4Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 0H612V792H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M349.289 677.6H376.889V690.89999H349.289Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_6">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M403.899 676.2H441.399V692.3H403.899Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_7">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M469.399 668.695H509.349V699.795H469.399Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_8">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_9">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M199.098 484.5H278.198V515.699H199.098Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_10">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_11">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M369 444.899H439.6V459.79899H369Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_12">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_13">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M260.515 430.399H309.11503V444.79899H260.515Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_14">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_15">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M104.4 391H220.8V405.7H104.4Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_16">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_17">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M395.649 544.899H482.999V562.799H395.649Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_18">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M0 .028H611.971V791.999H0Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M86.9 700.85H531.55V715.6H86.9Z" fill="#e7e6e6" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M84.85 461.35H527.05V428.85H84.85V461.35Z" fill="#eaf1dd" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M86.9 700.85H531.55V715.6H86.9Z" fill="#e7e6e6" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M84.85 461.35H527.05V428.85H84.85V461.35Z" fill="#eaf1dd" fill-rule="evenodd"/>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-744.8" x="382.8 390.792 396.792 402.108 408.108 411.432 416.74803 420.74403 423.74403 429.74403 435.74403 439.06803 442.06803 448.74003 454.74003 458.73603 462.06004 468.06004 473.37605 477.37205 480.37205 484.36805 490.36805 494.36405 499.68006 503.67607 508.99208 514.99209 520.30807">Chapter 11: Further Inference</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-704.2" x="92.4 98.5 102.93 107.93 110.7 115.13 117.63 122.63">Table 11</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-704.2" x="127.65 130.42 132.92 139.59 144.01999 146.79 151.22 156.22 158.99 163.42002 166.19002 168.96002 173.96002 178.96002 182.85002 185.35002 188.68003 193.68003 197.00003 199.50003 202.27004 207.27004 211.70005 214.20005 220.87004 225.87004 228.64005 231.97005 235.86005 240.86005 245.86005 250.29004 253.62004 258.05006 260.55006 266.65007 271.08006 274.97007 277.74006 280.24006 285.80006 288.57005 293.00004 295.77003 298.54 302.43003 305.2 307.97">: Calculations for the Chi-square Test Statistic</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-680.65" x="121.7 128.36 132.79001 135.56002">Cell</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-weight="bold"><tspan y="-686.45" x="191.9">O</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-686.45" x="199.7 204.7 208.59 213.01999 216.34 221.34 225.76999">bserved</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-686.45" x="230.8"> </tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-674.9" x="199.1 205.76001 210.76001 215.76001 220.76001">Count</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-weight="bold"><tspan y="-680.65" x="259.1">E</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-680.65" x="265.75 270.75 275.75 280.18 284.61 287.37998 291.80998 296.80998 299.30998 305.97999 310.97999 315.97999 320.97999">xpected Count</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-680.65" x="346.85">&#x00a0;</tspan></text>
+</g>
+<g clip-path="url(#clip_4)">
+<text xml:space="preserve" transform="matrix(.9981998 0 -0 1.0018034 -83.40001 718.6)" font-size="11.978398" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-678.92568" x="349.9189">O</tspan></text>
+<text xml:space="preserve" transform="matrix(.9981998 0 -0 1.0018034 -83.40001 718.6)" font-size="11.978398" font-family="OpenSymbol"><tspan y="-678.92568" x="359.2517">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(.9981998 0 -0 1.0018034 -83.40001 718.6)" font-size="11.978398" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-678.92568" x="369.83274">E</tspan></text>
+</g>
+<g clip-path="url(#clip_5)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-680.65" x="401.45">&#x00a0;</tspan></text>
+</g>
+<g clip-path="url(#clip_6)">
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-472.74089" x="580.9372">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-679.45" x="407">O</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-679.45" x="416.35">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-679.45" x="426.95">E</tspan></text>
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-472.74089" x="626.2993">)</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="7.2" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-685.85" x="437.85">2</tspan></text>
+</g>
+<g clip-path="url(#clip_7)">
+<text xml:space="preserve" transform="matrix(.69947698 0 -0 1.4296396 -83.40001 718.6)" font-size="8.541314" font-family="OpenSymbol"><tspan y="-480.7058" x="673.00289">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1.0016012 0 -0 .99840137 -83.40001 718.6)" font-size="12.031234" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-688.08706" x="472.94273">O</tspan></text>
+<text xml:space="preserve" transform="matrix(1.0016012 0 -0 .99840137 -83.40001 718.6)" font-size="12.031234" font-family="OpenSymbol"><tspan y="-688.08706" x="482.27778">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1.0016012 0 -0 .99840137 -83.40001 718.6)" font-size="12.031234" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-688.08706" x="492.8608">E</tspan></text>
+<text xml:space="preserve" transform="matrix(.69947698 0 -0 1.4296396 -83.40001 718.6)" font-size="8.541314" font-family="OpenSymbol"><tspan y="-480.7058" x="718.10806">)</tspan></text>
+<text xml:space="preserve" transform="matrix(1.0016012 0 -0 .9984013 -83.40001 718.6)" font-size="7.1884925" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-694.47628" x="503.74339">2</tspan></text>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M470 682.501H508.8V683.099H470Z" fill-rule="evenodd"/>
+<text xml:space="preserve" transform="matrix(1.0016012 0 -0 .99840137 -83.40001 718.6)" font-size="12.031234" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-672.31179" x="485.0733">E</tspan></text>
+</g>
+<g clip-path="url(#clip_8)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-679.95" x="509.5">&#x00a0;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-679.95" x="512">&#x00a0;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="109.75 115.85 120.85 125.85 128.62 131.39 135.28 140.28 143.05">English/A</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="208.85">8</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="282.7 287.7 290.2 295.2">7.20</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="353.25 358.25 360.75 365.75">0.80</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="412.75 417.75 420.25 425.25">0.64</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-658.05" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.088889</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="110.05 116.15 121.15 126.15 128.92 131.69 135.58 140.58 143.35">English/B</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="208.85">6</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="282.7 287.7 290.2 295.2">5.85</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="353.25 358.25 360.75 365.75">0.15</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="412.75 417.75 420.25 425.25">0.02</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-645.6" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.003846</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="110.05 116.15 121.15 126.15 128.92 131.69 135.58 140.58 143.35">English/C</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="208.85">4</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="282.7 287.7 290.2 295.2">4.95</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="351.55 354.87998 359.87998 362.37998 367.37998">-0.95</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="412.75 417.75 420.25 425.25">0.90</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-632.65" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.182323</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="102.4 109.62 114.62 117.12 123.22 128.22 133.22 135.99 138.76001 142.65001 147.65001 150.42002">No English/A</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="208.85">8</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="282.7 287.7 290.2 295.2">8.80</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="351.55 354.87998 359.87998 362.37998 367.37998">-0.80</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="412.75 417.75 420.25 425.25">0.64</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-619.7" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.072727</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="102.65 109.87 114.87 117.37 123.47 128.47 133.47 136.24 139.01001 142.90001 147.90001 150.67002">No English/B</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="208.85">7</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="282.7 287.7 290.2 295.2">7.15</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="351.55 354.87998 359.87998 362.37998 367.37998">-0.15</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="412.75 417.75 420.25 425.25">0.02</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-606.75" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.003147</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-593.4" x="102.65 109.87 114.87 117.37 123.47 128.47 133.47 136.24 139.01001 142.90001 147.90001 150.67002">No English/C</tspan></text>
+<text fill="#365f91" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-593.4" x="208.85">7</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-593.4" x="282.7 287.7 290.2 295.2">6.05</tspan></text>
+<text fill="#c00000" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-593.4" x="353.25 358.25 360.75 365.75">0.95</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-593.4" x="412.75 417.75 420.25 425.25">0.90</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-594.5" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.149174</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-578.2" x="119.5 125.6 130.6 133.37001 137.80002">Total</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="Carlito"><tspan y="-577.65" x="178.45">&#x00a0;</tspan></text>
+<text fill="#145c00" xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-578.2" x="290.2">&#x00a0;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-578.2" x="360.75">&#x00a0;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-578.2" x="420.25">&#x00a0;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-578.2" x="473.25 478.25 480.75 485.75 490.75 495.75 500.75 505.75">0.500106</tspan></text>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M86.4 715.1H532.1"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M87.4 700.3H532.1"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M87.4 668.1H532.1"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M87.4 589.6H532.1"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M86.4 573.9H532.1"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M86.9 715.6V573.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M173 700.8V574.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M249.5 700.8V574.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M333.2 700.8V574.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M390.6 700.8V574.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M452.2 700.8V574.4"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M531.6 714.6V574.4"/>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-496.5" x="122.5 128.6 133.6 138.03 140.53 143.3 147.73001 151.62001 154.39002 156.89002 160.78002 163.55002 167.98001 170.75002 173.52002 177.41002 180.18003 182.95003 187.38004 189.88004 192.65004 196.54004">The test statistic is </tspan></text>
+</g>
+<g clip-path="url(#clip_9)">
+<text xml:space="preserve" transform="matrix(.9993693 0 -0 1.0006312 -83.40001 718.6)" font-size="11.992431" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-494.98756" x="199.22466 205.86846">TS</tspan></text>
+<text xml:space="preserve" transform="matrix(.9993693 0 -0 1.0006311 -83.40001 718.6)" font-size="7.1954586" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-508.92884" x="273.57756">2</tspan></text>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M238.898 498.35H277.649V498.95H238.898Z" fill-rule="evenodd"/>
+<text xml:space="preserve" transform="matrix(.9993693 0 -0 1.0006312 -83.40001 718.6)" font-size="11.992431" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-486.74278" x="254.88875">E</tspan></text>
+</g>
+<g clip-path="url(#clip_10)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-496.5" x="278.4 280.9 288.12 293.12 295.88999 300.31999 305.31999 307.81999 310.58998 314.47999 316.97999 319.74998 324.74998 329.17997 331.67997 335.56999 340.56999 348.33998 350.83998 355.83998 359.16996 361.66996 364.43995 369.43995 373.86994 376.36994 379.69993 382.4699 387.4699 392.4699 395.2399 403.0099 408.0099 411.8999 414.6699 417.1699 421.59989 426.59989 429.36988 434.36988 442.13987 447.13987 449.63987 452.13987 454.63987 457.95985 462.95985 465.45985 468.22984 473.22984 475.99983 479.88984 482.38984 486.81983 491.24983 495.13984 499.56983 502.06983 504.56983 511.78984 516.21987"> which is the sum of the rightmost column.  In this case, we </tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-475.1" x="122.5 127.5 131.93 134.7 137.2 141.63 144.13 146.90001 151.33002 155.22002 157.99002 160.49002 164.38002 167.15003 171.58002 174.35002 177.12003 181.01003 183.78003 186.55004 190.98004 193.48004 197.91004 202.91004 207.91004 212.34003 215.11003 217.61003 220.38004 225.38004 227.88004 232.88004 235.38004 240.38004 245.38004 250.38004 255.38004 260.38005 265.38005">get a test statistic equal to 0.500106.</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-weight="bold"><tspan y="-448.8" x="86.5 92.06 95.39 99.82 105.38 107.88">Step 5</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.8" x="112.9">:</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.8" x="122.5 128.6 133.6 138.03 140.53 146.09 149.42 156.64 161.07 163.84001 168.84001 173.27002 175.77002 180.20001 185.20001 192.97002 197.97002 202.97002 205.74002 210.17002 212.94002 215.71002 220.71002 225.71002 228.21002 233.21002 237.10002 241.53003 245.42003 247.92003 250.69004 255.69004 260.12004 262.62004 267.05003 272.05003 274.82 278.15 282.04 287.04 292.04 296.47 299.78999 304.21998 306.71998 311.14997 315.57997 318.34996 322.77995 327.77995 330.54994 334.97993 337.7499 342.7499 346.0799 348.5799 355.7999 358.5699 361.33988 366.33988">The P-Value computation uses the chi-square calculator with </tspan></text>
+</g>
+<g clip-path="url(#clip_11)">
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-311.9728" x="530.7585">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-448.3" x="372.25">r</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-448.3" x="377.95">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.3" x="387.8">1</tspan></text>
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-311.9728" x="567.422">)</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-448.3" x="398.05">&#x00d7;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-448.3" x="406.95">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-448.3" x="412.45">c</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-448.3" x="418.6">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.3" x="428.45">1</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-448.3" x="435.55">)</tspan></text>
+</g>
+<g clip-path="url(#clip_12)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.8" x="439.75 442.25 447.25 451.68 456.68 459.99998 464.42997 468.85997 472.74998 475.24998 480.24998 483.57997 486.07997 489.40995 492.72993 497.1599 501.5899 506.5899 511.5899 519.3599"> degrees of freedom.</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-448.8" x="521.95"> </tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-434.05" x="122.5 125.83 128.6 131.1 133.87001 137.76001 140.26001 144.69 147.46 154.68001 159.11002 164.11002 168.00002 170.50002 174.93003 177.43003 180.76003 183.53003 188.53003 193.53003 196.30004 198.80004 201.57004 206.00003 208.77004 211.54004 214.04004 219.04004 222.37004 227.37004 232.37004 236.80005 241.80005 244.57006 247.34006 250.11006 252.88007 257.88008">It is always a right tail probability </tspan></text>
+</g>
+<g clip-path="url(#clip_13)">
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-433.35533" x="261.48204">P</tspan></text>
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="OpenSymbol"><tspan y="-433.35533" x="269.97279">(</tspan></text>
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-433.35533" x="275.9669">x</tspan></text>
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-433.35533" x="283.10923">&#x2265;</tspan></text>
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-433.35533" x="291.15147 297.78068">TS</tspan></text>
+<text xml:space="preserve" transform="matrix(.99897488 0 -0 1.0010262 -83.40001 718.6)" font-size="11.987699" font-family="OpenSymbol"><tspan y="-433.35533" x="305.38706">)</tspan></text>
+</g>
+<g clip-path="url(#clip_14)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-434.05" x="309.3">.</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-407.95" x="104.5 110.06 112.829998 117.829998 122.259998 126.689998 129.19 136.41 140.84 143.34 148.34 152.76999 157.76999 162.19998 164.69998 169.69998 172.19998 175.52999 180.52999 187.74999 191.63999 194.13999 198.56998 203.56998 208.56998 211.06998 216.06998 218.56998 222.99997 227.99997 230.76998 235.76998 243.53998 248.53998 252.42998 254.92998 257.43 260.19999 265.19999 269.62998 272.12998 277.12998 281.55998 286.55998 289.88996 294.31996 298.74995 302.63996 305.13996 310.13996 313.46995 315.96995 319.28993 322.6199 327.0499 331.4799 336.4799 341.4799 349.24989 351.74989 355.06986 360.06986 363.39985 365.89985 368.66984 373.66984 378.09983 380.59983 383.9198 388.3498 393.3498 398.3498 401.11979 404.44978 408.87977 413.87977 416.37977 420.80976 425.80976 428.57975 431.89973 435.78974 440.78974 445.78974 450.21974 453.5497 457.9797 460.4797 465.4797 468.2497 472.1397 474.9097 478.2397 481.00968 486.00968 491.00968 493.77967 496.54966 501.54966 506.54966 509.04966 513.4797 516.8097">Since we have 2 rows and 3 columns, the degrees of freedom for the required chi-square distribution are</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-407.95" x="521.6"> </tspan></text>
+</g>
+<g clip-path="url(#clip_15)">
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-274.34553" x="150.32047">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="107.6">2</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-394.2" x="113.9">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="123.75">1</tspan></text>
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-274.34553" x="187.77478">)</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-394.2" x="134">&#x00d7;</tspan></text>
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-274.34553" x="206.2503">(</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="146.45">3</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-394.2" x="152.95">&#x2212;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="162.8">1</tspan></text>
+<text xml:space="preserve" transform="matrix(.6955141 0 -0 1.4377855 -83.40001 718.6)" font-size="8.554823" font-family="OpenSymbol"><tspan y="-274.34553" x="243.92029">)</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-394.2" x="172.15">=</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="182">1</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif" font-style="italic"><tspan y="-394.2" x="189.2">&#x00d7;</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="198.6">2</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="OpenSymbol"><tspan y="-394.2" x="204.9">=</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="12" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.2" x="214.85">2</tspan></text>
+</g>
+<g clip-path="url(#clip_16)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-394.05" x="220.95 223.45 225.95 228.45 234.01 239.01 241.51 244.01 246.78 251.78 256.21 258.71 264.27 267.58998 272.58998 277.01997 279.78996 284.78996 289.21995 291.71995 294.48994 298.37995 300.87995 304.20994 309.20994 314.20994 319.20994 324.20994 326.70994 331.70994 335.59996 338.36994 343.36994 348.36994 350.86994 353.63993 358.63993 363.06993 365.56993 369.9999 374.9999 377.7699 381.09989 384.9899 389.9899 394.9899 399.4199 402.73988 407.16987 409.66987 414.66987 417.43986 421.32987 424.09986 427.42985 430.19984 435.19984 440.19984 442.96983 445.7398 450.7398 455.7398 458.2398 465.4598 468.2298 470.9998 475.9998 478.4998 483.4998 485.9998 490.9998 495.42979 500.42979 503.74977 508.17976 512.60977 516.49978">.  So, the P-value is found using the chi-square distribution with 2 degrees </tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-381.6" x="104.5 109.5 112.83 115.33 118.65 121.98 126.41 130.84 135.84 140.84 148.61">of freedom.</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-358.5" x="104.5 111.72 116.72 121.15 126.15 128.65 134.20999 140.31 147.53 153.63 160.3 166.40001 172.50002 178.60002 181.10002 188.32003 191.09003 193.86003 196.63004 199.40004 202.17005 207.17005 209.67005 214.10004 219.10004 224.10004 226.60004 230.49004 234.92005 237.69005 242.12006 246.55005 249.32006 251.82006 258.49006 262.92005 265.69004 270.12004 275.12004 277.89 282.32 285.09 290.09 293.41999 297.31 299.81 309.81 312.31 318.97 323.97 326.74 330.06999 333.96 338.96 343.96 348.38999 351.70997 356.13996 358.63996 365.29997 369.72996 372.49995 376.92994 381.92994 384.69993 389.1299 391.8999 396.8999 400.2299 402.7299 405.2299 407.7299 413.8299 418.8299 423.8299 428.2599 430.7599 435.7599 438.2599 441.58988 446.58988 449.91987 452.41987 455.18986 460.18986 464.61985 467.11985 472.11985 476.54985 481.54985 484.87983 489.3098 493.7398 497.62983 500.12983 505.12983 508.4598">Open STATBELT Utility and select Calculators &#x2192; Chi-square Calculator.  Type 2 for the degrees of </tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-346.95" x="104.5 107.83 111.15 115.58 120.01 125.01 130.01001 137.78002 140.28002 142.78002 147.21002 152.21002 157.21002 162.21002 166.10002 170.53003 173.03003 177.46002 183.02002 186.35002 190.78003 193.77004 196.27004 201.90004 204.40004 208.83005 212.16005 214.66005 219.09006 221.59006 226.02005 231.02005 236.02005 238.52005 241.29006 246.29006 251.29006 255.72006 258.22007 263.22007 265.72007 270.72007 275.72007 280.72007 285.72007 290.72007 295.72007 298.22007 301.55006 306.55006 309.88005 312.38005 315.15003 320.15003 324.58003 327.08003 332.08003 336.51 339.28 344.28 348.71 351.21 355.63999">freedom, choose &#x201c;P(&#x03c7;&#x00b2; &#x003e; a),&#x201d; and type 0.500106 for the value a.</tspan></text>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M84.9 461.05H527.05"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M526.8 461.3V428.85"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M527.05 429.1H84.9"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M85.15 428.85V461.3"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M84.9 461.05H527.05"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M526.8 461.3V428.85"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M527.05 429.1H84.9"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#4f6228" d="M85.15 428.85V461.3"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M439.3 541.3H395.6V566.4H482.95V541.3H439.3Z" fill="#e4d9f0" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M439.3 541.3H395.6V566.4H482.95V541.3H439.3Z"/>
+</g>
+<g clip-path="url(#clip_17)">
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="8" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-555.3" x="403.7 409.476 413.476 417.476 419.476 423.476 427.476 429.476 431.69203 435.69203 437.90803 441.02003 443.02003 446.56404 450.56404 452.78004 456.78004 462.99604 466.99604 468.99604 471.21205">Add up this column to</tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="8" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-555.3" x="475.25"> </tspan></text>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="8" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-546.1" x="407.6 411.6 415.144 417.36003 419.36003 421.57603 425.57603 429.12004 431.12004 433.33604 436.88005 439.99205 442.20805 444.20805 447.32005 449.53605 453.08006 455.29606 457.51206 460.62406 462.84007 465.05607 468.60008">get the test statistic!</tspan></text>
+</g>
+<g clip-path="url(#clip_18)">
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#4f81bd" d="M483.2 559.65 494.9 569.7"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M499.1 573.3 496.5 567.15 492.65 571.7 499.1 573.3Z" fill="#4f81bd" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" d="M452.1 590.35H532.9V573.9H452.1V590.35ZM452.5 589.95V574.35H532.45V589.95H452.5Z" fill="#c00000" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="3.8637033" stroke-linejoin="miter" fill="none" stroke="#c00000" d="M452.1 590.35H532.9V573.9H452.1V590.35Z"/>
+<path transform="matrix(1,0,0,-1,-83.40001,718.6)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="3.8637033" stroke-linejoin="miter" fill="none" stroke="#c00000" d="M452.5 589.95V574.35H532.45V589.95H452.5Z"/>
+</g>
+<text xml:space="preserve" transform="matrix(1 0 -0 1 -83.40001 718.6)" font-size="10" font-family="'Liberation Serif','Times New Roman',Tinos,Times,serif"><tspan y="-40.4" x="86.5 91.5 96.5">586</tspan></text>
+</g>
+</g>
+</svg>

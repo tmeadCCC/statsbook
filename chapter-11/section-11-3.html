@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>11.3 Inference for Population Variance and Standard Deviation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;family=Source+Sans+3:wght@400;500;700&amp;display=swap">
+<style>
+/* Layout: a single reading column that reproduces the printed page — Times body, colored Definition/Example boxes, photos floated beside the text. Deliberately single (light) theme to match the book. */
+:root{
+  --paper:#ffffff; --ink:#111111; --muted:#5a5f6b; --rule:#d9dde5;
+  --navy:#365F91; --navy-tint:#DBE5F1; --purple:#7030A0; --purple-tint:#E3D8EF;
+  --olive:#4F6228; --olive-tint:#EAF1DD; --plate:#CCC0D9; --link:#0b4fd0;
+  --serif:"Times New Roman",Tinos,"Liberation Serif",Times,serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+  --u:1em;
+}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--serif);margin:0}
+.wrap{max-width:52rem;margin:0 auto;padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.runhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.runhead .in{max-width:52rem;margin:0 auto;display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font:500 .82rem/1.3 var(--sans)}
+.runhead a{color:var(--navy);text-decoration:none}
+.runhead a:hover{text-decoration:underline}
+.runhead .where{color:var(--muted);text-align:right;min-width:0;white-space:nowrap}
+.crumbs{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem;min-width:0}
+.crumbs .sep{color:var(--muted)}
+.crumbs a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){.runhead .where{display:none}}
+article{padding-top:1.5rem}
+article p{margin:0;min-height:0}
+article p.empty{height:.9em}
+.hl1{font-size:2em;font-weight:700;margin-block:.67em}.hl2{font-size:1.5em;font-weight:700;margin-block:.83em}
+.hl3{font-size:1.17em;font-weight:700;margin-block:1em}.hl4{font-size:1em;font-weight:700;margin-block:1.33em}
+article .hl1{font:700 1.4em/1.25 var(--serif);margin:.4em 0 .6em;text-wrap:balance}
+article .hl2{font:700 1.4em/1.25 var(--serif);margin:.6em 0 .3em;padding-left:1.8em;text-wrap:balance}
+.b{font-weight:700}.i{font-style:italic}.u{text-decoration:underline}.s{text-decoration:line-through}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.hang{display:inline-block;text-indent:0}
+.tab{display:inline-block;width:2em}
+img{max-width:100%;height:auto;vertical-align:middle}
+/* Definition / Example / Objective boxes */
+.box{border:1.5px solid var(--bc);margin:.5em 0;display:flow-root}
+.box > *{padding-right:.45em}
+
+.box .box-head{font:400 1em/1.45 var(--serif);color:#fff;margin:0;padding-block:.1em}
+.box .box-head .b{font-weight:700}
+/* floats: photos with credit lines, icons */
+figure{margin:0}
+.float{margin:.3em 0 .6em}
+.tbox{margin:1em 0}
+.tbox-row{display:flex;flex-wrap:wrap;gap:.8em 1.2em;justify-content:center;align-items:center;margin:1em 0}
+.tbox-row .tbox{margin:0;flex:0 1 340px;min-width:0}
+.tbox-row .tbox p.empty{display:none}
+.tbox-row .tbox table{font-size:.85em;width:auto !important;max-width:340px}
+.tbox-row .tblwrap{margin:0 !important;width:auto !important}
+.tbox-arrow{font-size:2em;color:#7F6FB0}
+.float.right{float:right;margin-left:1.2em;clear:right}
+.float.left{float:left;margin-right:1em}
+.float.photo{max-width:46%;font-size:.8em;text-align:center}
+.float.photo p{padding-left:0 !important;text-indent:0 !important}
+.float.photo img{width:100% !important;display:block;margin:0 auto .25em}
+.float.icon{width:3.6em}
+.float.icon svg,.float.icon img{width:100% !important;height:auto}
+.clear{clear:both}
+article .hl1,article .hl2,article .subhead,.box{clear:both}
+/* chapter title plate */
+.chapter-plate{display:inline-block;background:var(--navy);color:#fff;font-size:1.5em;padding:.15em .8em;margin:.2em 0 .2em 6em}
+.chapter-plate p{padding:0 !important}
+.chapter-plate span{color:#fff !important}
+/* diagrams rebuilt as SVG */
+.diagram{margin:.8em auto;overflow-x:auto}
+.diagram svg{width:100%;height:auto;display:block;overflow:visible}
+.shape-text{overflow:visible;display:flex;flex-direction:column;height:100%;font:var(--sf,11px)/1.2 var(--serif);color:#000;padding:2px 4px;box-sizing:border-box;overflow:visible}
+.shape-text p{padding:0 !important;text-indent:0 !important}
+/* highlight ring over the process flowchart */
+.ringwrap{position:relative;display:inline-block;max-width:100%;margin-block:18px 14px}
+.ring{position:absolute;left:26.6%;top:-22%;width:21%;height:144%;border:4px solid #C00000;border-radius:50%;box-shadow:0 0 0 2px #ff6b6b inset;pointer-events:none}
+/* fractions */
+@font-face{font-family:"STIX Two Math";src:url(../fonts/STIXTwoMath-Regular.woff2) format("woff2");font-display:swap}
+math{font-family:"STIX Two Math",math;font-size:1.08em;text-indent:0;math-style:normal}
+p:has(> math.eq){margin-block:.5em}
+math.eq{display:block math;margin:.3em 0;max-width:100%;overflow-x:auto;overflow-y:hidden}
+math.eq-left,math.eq-ind{display:inline math;math-style:normal}
+math.eq-ind{margin-left:calc(3.6*var(--u))}
+math.eq-right{text-align:right}
+.eqa mtd{padding:.3em 0}
+.eqa mtd:first-child{text-align:right}
+.eqa mtd:last-child{text-align:left}
+math .mbox{border:1px solid currentColor;padding:.1em}
+/* Figure 1.3 tree */
+.tree{margin:1.2em auto;max-width:34rem;text-align:center;font-size:.92em}
+.tree .node{display:inline-block;background:#FBEFC9;border:1.3px solid #B4975A;border-radius:10px;padding:.45em .6em;box-shadow:1.5px 2px 3px rgba(0,0,0,.2);line-height:1.25}
+.t-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.1rem;position:relative}
+.t-root{position:relative}
+.t-root::after{content:"";position:absolute;left:50%;bottom:-1.1rem;height:1.1rem;border-left:1.3px solid var(--navy)}
+.t-row2::before{content:"";position:absolute;top:0;left:25%;right:25%;border-top:1.3px solid var(--navy)}
+.t-branch{position:relative;padding-top:.8rem}
+.t-branch::before{content:"";position:absolute;top:0;left:50%;height:.8rem;border-left:1.3px solid var(--navy)}
+.t-leaves{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem;position:relative}
+.t-leaves::before{content:"";position:absolute;top:-1rem;left:25%;right:25%;height:1rem;border:1.3px solid var(--navy);border-bottom:0}
+.t-leaves .node{font-weight:400;font-size:.92em}
+/* section navigation */
+.toc{list-style:none;padding:0;margin:1.2em 0;display:grid;gap:.6rem}
+.toc a{display:flex;gap:.9rem;align-items:baseline;padding:.75rem 1rem;border:1.5px solid var(--olive);background:var(--olive-tint);color:var(--ink);text-decoration:none;font-size:1.05em}
+.toc a:hover{background:#dfe9cc}
+.toc .n{font:700 .95em var(--sans);color:var(--olive);min-width:2.2em}
+.pager{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--sans)}
+.pager a{display:block;padding:.6rem .8rem;border:1px solid var(--rule);text-decoration:none;color:var(--ink);min-width:0}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pager .next{text-align:right;grid-column:2}
+
+.ianchor{position:relative;height:0;clear:both;z-index:3}
+.box{position:relative;z-index:0}
+.icon-abs{position:absolute;left:0;top:.35em;width:3.4em;z-index:2}
+.icon-abs.hand{left:0;top:.6em;width:2.9em}
+.icon-abs.check-mark{left:0;top:-.7em;width:2.9em}
+.box.with-hand{margin-left:3.4em}
+.hang{box-sizing:border-box;padding-right:.3em}
+.icon-abs svg,.icon-abs img{width:100% !important;height:auto;display:block}
+.icon-abs p{padding:0 !important;text-indent:0 !important}
+@media (max-width:640px){
+  body{font-size:16px}
+  .float.right,.float.left{float:none;margin:.8em auto}
+  .float.photo{max-width:100%;width:auto !important}
+  .float.icon{float:left;margin:.2em .6em 0 0}
+  :root{--u:.5em}
+  .sol-lab{width:auto!important;margin-right:.5em}  /* phones: "Solution:" no longer runs into the text */
+  .chapter-plate{margin-left:0}
+  .t-row2{gap:.5rem}.t-leaves{gap:.3rem}.tree{font-size:.82em}
+}
+
+.chapter-title{background:var(--plate);position:relative;padding:.35em .6em 1.5em 2.2em;margin:.5em 0 2.8em}
+.chapter-title .ch{font:700 2.6em/1.1 var(--serif)}
+.chapter-title .plate{position:absolute;right:14%;bottom:-1.05em;margin:0;background:var(--navy);color:#fff;font:400 1.6em/1.2 var(--serif);padding:.25em .9em;text-wrap:balance}
+.qed{float:right;margin:.3em 0 0 1em;display:inline-block;width:.55em;height:.8em;background:currentColor;vertical-align:-.05em}
+.hang.mk{min-width:0}
+.float.icon{width:4.6em}
+@media (max-width:640px){.chapter-title .plate{right:auto;left:1rem;font-size:1.3em}.chapter-title{padding-left:1rem}}
+/* normalized lists */
+.li .mk{display:inline-block;width:1.9em;text-indent:0}
+.li-row{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5em}
+.li-row .li{padding-left:1.9em !important}
+.kvl{display:inline-block;width:6.5em;text-indent:0}
+.sol-lab{display:inline-block;width:calc(5.4*var(--u));text-indent:0}
+.sol-pl{display:inline-block;width:2.2em;text-indent:0}
+.kvl.stepl{width:4.4em}
+.tab2{display:grid;align-items:baseline;grid-template-columns:auto 1fr;column-gap:3.6em;row-gap:.15em;margin:0}.tab2>div{min-width:0}.tab2>.sp{height:.6em}
+@media (max-width:640px){.tab2{grid-template-columns:1fr;column-gap:0}}
+p.tkp{text-align:center;padding:0;text-indent:0;margin:.4em 0}p.tkp img{max-width:100%;height:auto}
+.datarow span{display:inline-block;min-width:3.1em;text-indent:0}
+.datarow.dense span{min-width:1.7em}
+.sol-eq{text-indent:0}
+.has-qed{display:flow-root}
+.qed-only{clear:both}
+.after-qed{height:3em}
+.after-figure{height:1.5em;clear:both}
+/* subject subheadings inside a section */
+article .subhead{font:700 1.3em/1.25 var(--serif);color:var(--navy);margin:1.6em 0 .2em;padding-left:calc(1.8*var(--u));padding-bottom:.2em;border-bottom:1px solid var(--navy-tint)}
+.after-qed + .subhead{margin-top:.4em}
+/* one line of space between a box and a box that directly follows it */
+.box + .box{margin-top:2.4em}
+/* Tip badge */
+.tip-badge{position:absolute;left:.45em;top:.3em;width:4.4em;text-align:center;z-index:2}
+.tip-badge img{width:3.5em !important;display:block;margin:0 auto}
+.tip-word{display:block;font:700 1.25em/1.1 var(--serif);color:#C65A2C;margin-top:.1em;letter-spacing:.02em}
+.box.with-tip{min-height:5.9em}
+.box.with-tip > p,.box.with-tip > .box-head{padding-left:5.6em !important;text-indent:0 !important}
+.box.with-tip .hang{min-width:0 !important;padding-right:0}
+@media (max-width:640px){.li-row{grid-template-columns:1fr}}
+/* Word tables */
+.tblwrap{overflow-x:auto;margin:.6em 0;clear:none}
+.tblwrap.center table{margin:0 auto}
+.tbl-pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1em 2em;margin:.6em 0}
+.tbl-pair .tblwrap{margin:0}
+.tbl-pair table.wt{margin:0}
+.callout-row math{font-size:1.2em}
+img.tkwide{max-width:min(1060px,calc(100vw - 32px));display:block;position:relative;left:50%;transform:translateX(-50%);text-indent:0}
+@media (max-width:640px){img.tkwide{left:auto;transform:none;max-width:100%}.mw{display:inline-block;max-width:100%;text-indent:0;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.eqs{display:block;max-width:100%;text-indent:0;overflow-x:auto;overflow-y:hidden}
+.check-inline{width:1.35em;height:auto;vertical-align:-.3em;margin-left:.3em}
+@media (min-width:601px){th.nowrap{white-space:nowrap}}
+.photo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:1em 3em;margin:.8em 0}
+.photo-cred{margin:0;text-align:center}.photo-cred img{display:block;margin:0 auto .3em}.photo-cred figcaption{font-size:1em;line-height:1.3}
+table.wt{border-collapse:collapse;font-size:.95em;margin-left:calc(5.4*var(--u))}
+.tblwrap.center table.wt{margin:0 auto}
+table.wt td,table.wt th{border:1px solid #000;padding:.12em .5em;vertical-align:top}
+table.wt th{font-weight:inherit;text-align:inherit}
+table.wt.even{table-layout:fixed;width:calc(var(--n,4)*4.2em)}
+table.wt td p,table.wt th p{padding:0 !important;text-indent:0 !important;margin:0}
+table.wt td .li,table.wt th .li{padding-left:0 !important}
+/* side notes that were text boxes in Word */
+.callout{max-width:15em;border:1.5px solid var(--purple);background:var(--purple-tint);padding:.35em .6em;font-size:.88em;margin:.2em 0 .6em 1.2em}
+.callout p{padding:0 !important;text-indent:0 !important}
+.wchart{display:block;margin:.6em auto}
+.wchart svg{width:100%;height:auto;display:block}
+/* Figure 2.19-style grid of labelled graphs */
+.shape-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6em 1.4em;margin:1em 0 .4em calc(1.8*var(--u));clear:both}
+.shape-cell{margin:0;text-align:center;min-width:0}
+.shape-label{display:inline-block;background:var(--purple-tint);border:1.5px solid var(--purple);padding:.1em .9em;margin-bottom:.35em;font-size:.95em}
+.shape-cell img{display:block;width:100% !important;height:auto}
+@media (max-width:640px){.shape-grid{gap:1em .6em;margin-left:0}.shape-label{font-size:.8em}}
+@media (max-width:640px){math.eq-ind{margin-left:0}.tbox-arrow{transform:rotate(90deg)}}
+/* Chapter 3 number lines: drawing with its note beside it (below it on phones) */
+figure.numline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6em 1em;margin:1em 0;max-width:none !important;overflow-x:auto}
+figure.numline svg{flex:0 1 auto;max-width:100%;height:auto}
+.nl-note{display:block;max-width:15em;background:#E6D5FF;border:1px solid #7F7F7F;padding:.35em .7em;text-align:center;font-size:.92em;line-height:1.35}
+.nl-arrow{font-size:2em;color:#7F6FB0}
+@media (max-width:640px){figure.numline{flex-direction:column}.nl-arrow{transform:rotate(90deg);line-height:1}}
+/* two figures side by side, captions above (Ch 2 Figures 2.28 and 2.29) */
+.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;align-items:start;margin:1em 0 .4em calc(1.8*var(--u));clear:both}
+.fig-cell{margin:0;min-width:0}
+.fig-cell p{padding:0 !important;text-indent:0 !important;margin:0 0 .6em}
+.fig-cell img,.fig-cell .wchart{display:block;width:100% !important;max-width:none !important;height:auto;margin:0}
+@media (max-width:640px){.fig-pair{grid-template-columns:1fr;margin-left:0}}
+/* Ch 1 GOOD!/BAD! lines: icons and word in one row */
+.verdict{display:flex;align-items:center;justify-content:center;gap:.25em;padding:.3em 0 .5em;margin:0;line-height:1;font-weight:700;font-family:var(--serif)}
+.verdict span{display:inline-flex;align-items:center}
+.verdict img{width:min(122px,17vw) !important;height:auto}
+/* note boxes with arrows, beside a table row or a picture */
+.tbl-note{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin:.6em 0;clear:both}
+.tbl-note .tblwrap{grid-column:2}.tbl-note .tn-side{grid-column:3}
+.tbl-note .tblwrap{margin:0}
+.tn-side{display:flex;align-items:flex-end;margin-left:.2em}
+.tn-side .note-arrow{width:3.4em;height:1em;flex:none;margin-bottom:.45em}
+.side-note{max-width:13em;margin:0;border:1.5px solid var(--purple);background:var(--purple-tint);padding:.35em .6em;font-size:.88em}
+.side-note p{padding:0 !important;text-indent:0 !important;margin:0}
+.note-fig{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.8em 0 .2em;clear:both}
+.note-fig .note-arrow{width:3.6em;height:1em;flex:none}
+.note-fig img{flex:none;max-width:55%}
+@media (max-width:640px){.tbl-note{display:flex;flex-direction:column;align-items:center}.tn-side{margin:.5em 0 0}.tn-side .note-arrow{display:none}.note-fig{flex-wrap:wrap}.note-fig .note-arrow{transform:rotate(90deg)}}
+/* tables with note boxes, arrows and braces beside them (positions set by the script at the end of the page) */
+.anno{position:relative;margin:.8em 0;clear:both}
+.anno-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:2.8em;align-items:start}
+.anno-l,.anno-r{position:relative;min-width:0}
+.anno-t .tblwrap{margin:0}
+.anno-t table.wt{margin:0 !important}
+.anno-note{position:absolute;top:0;width:max-content;max-width:min(13.5em,100%);border:1.5px solid var(--purple);background:var(--purple-tint);padding:.35em .6em;font-size:.88em;line-height:1.35}
+.anno-l .anno-note{right:0}.anno-r .anno-note{left:0}
+.anno-note p{margin:0;padding:0 !important;text-indent:0 !important}
+.anno-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+@media (max-width:640px){.anno-row{display:flex;flex-direction:column;align-items:center}.anno-t{order:-1}
+ .anno-l,.anno-r{max-width:100%;align-self:stretch}.anno-note{position:static;margin:.5em auto 0;width:auto;max-width:100%}.anno-svg{display:none}}
+/* a picture with a horizontal brace and a note under it */
+.brace-fig{margin:.8em auto .4em;text-align:center;clear:both}
+.brace-fig img{display:block;width:100%;height:auto}
+.brace-fig .hbrace{display:block;width:96%;height:22px;margin:2px auto 0}
+.brace-note{display:inline-block;max-width:18em;margin-top:.3em;font-size:1em !important;border:1.5px solid var(--purple);background:var(--purple-tint);padding:.4em .7em;font-size:.9em;text-align:center}
+.brace-note p{margin:0;padding:0 !important;text-indent:0 !important}
+/* accessibility */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.transcript{clear:both;margin:.4em 0 1.2em calc(1.8*var(--u));border:1.5px solid var(--purple);padding:.3em .8em;font-size:.95em}
+.transcript summary{cursor:pointer;font:600 .92rem/1.6 var(--sans);color:var(--purple)}
+.transcript p{margin:.35em 0;padding:0 !important;text-indent:0 !important}
+.transcript .tr-title{font-weight:700}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.callout-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1em 4em;margin:.6em 0}.callout-row>aside.callout{float:none;margin:0;max-width:none}.wl{margin:.6em 0}.wl-pics{max-width:100%;margin:0 auto}.wl.wide .wl-pics{max-width:min(1060px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}.wl-pic{display:block;max-width:100%;height:auto}.wl-flow{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}@media (max-width:600px){.wl-pics{display:none}.wl-flow{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal}}.runhead .toollink{flex:none;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;border:1px solid var(--navy);border-radius:999px;padding:.12rem .6rem;color:var(--navy);text-decoration:none}.runhead .toollink:hover{background:var(--navy);color:var(--paper);text-decoration:none}.runhead .toollink .tl-beta{font:700 .62rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:#E9A23B;color:#1d1d1d;border-radius:3px;padding:.15rem .3rem}.runhead .where{margin-left:auto}@media (max-width:640px){.runhead .toollink .tl-name{font-size:.78rem}}/*site-chrome*/.site-foot{clear:both;margin-top:3rem;padding:1.1rem 0 0;border-top:1px solid var(--rule);font:400 .84rem/1.5 var(--sans);color:var(--muted)}.site-foot p{margin:0 0 .5rem}.site-foot a{color:var(--navy)}.site-foot img{vertical-align:middle}.site-foot .pending{background:#fff3cd;color:#5c4a00;padding:0 .2em}@media print{body{background:none}.wrap{box-shadow:none}}/*site-chrome*/
+/* webfix: hypothesis lines, conclusion diagrams */
+p.hyp{text-indent:0;margin:.15em 0;line-height:1.5}
+p.hyp + p.hyp{margin-top:0}
+p.hypfig{text-align:center;padding-left:0!important;text-indent:0;margin:.6em 0}
+p.hypfig img{max-width:100%;height:auto}
+/* webfix: side notes keep their second bullet level; tip icon under the badge; each step starts below the previous step's note */
+.snote .fbox p.li.l2,.gfig .fbox p.li.l2{padding-left:2.3em!important}
+.with-tip .icon-abs.hand{left:1.55em;top:1.3em;width:2.2em}
+div.stepclr{clear:right}
+math.calc34{margin-left:2.2em}
+figure.diagram .shape-text p.fl-num{padding-left:1.3em!important;text-indent:-1.3em!important;text-align:left}
+figure.diagram .shape-text p.fl-cont{padding-left:1.3em!important;text-indent:0!important;text-align:left}
+figure.diagram .shape-text p.fl-head{padding-left:0!important;text-indent:0!important;text-align:left}
+figure.diagram .shape-text p.fl-bul{padding-left:2.6em!important;text-indent:-1.1em!important;text-align:left}
+figure.diagram .shape-text .fl-n{display:inline-block;width:1.3em;text-indent:0}
+figure.diagram .shape-text .fl-m{display:inline-block;width:1.1em;text-indent:0}
+img.shrug{height:2.9em;width:auto;vertical-align:top;margin-left:-.25em}
+@media (min-width:641px){.gfig:has(> .sn){align-items:flex-start}.gfig > .sn{margin-top:.2em}}
+figure.photo img{max-width:100%;height:auto}
+.tblwrap.tblup{clear:both;margin-top:1em}
+.picnote{display:flex;justify-content:center;align-items:flex-start;gap:1.6em;flex-wrap:wrap;margin:.8em 0;clear:both}
+.picnote figure{margin:0;text-align:center;max-width:100%}.picnote figure img{max-width:100%;height:auto}
+.picnote .src{font-size:.8em;margin-top:.2em}
+.callout.boxed{float:none;border:1px solid #222!important;max-width:15em;margin:0;padding:.5em .7em}
+.callout.boxed.under{max-width:none;margin:.3em 0 0;font-size:.95em}
+.callout.boxed span[style*="font-size"]{font-size:inherit!important}
+.picnote .callout.boxed{margin-top:1.5em}
+p.boxpic img{max-width:calc(100% - 5ch)!important;height:auto!important}
+.snote.s1,.snote.s2{width:27em;max-width:62%}
+.snote.s1 .fbox p.li{padding-left:1.4em!important;text-indent:-1.4em!important}
+figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margin-left:calc(50% - min(var(--fw),calc(100vw - 48px))/2)}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../unit-3/index.html" title="Unit 3: Inferential Statistics">Unit 3</a><span class="sep" aria-hidden="true">›</span><a href="index.html">Chapter 11: Further Inference</a></nav><span class="where">Section 11.3</span><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main><article>
+<h1 class="hl1" style="padding-left:calc(1.8*var(--u))"><span class="b" style="font-size:1.4em">Section </span><span class="b" style="font-size:1.4em">11.3</span><span class="b" style="font-size:1.4em">: </span><span class="b" style="font-size:1.4em">Inference for Population Variance and Standard Deviation</span></h1>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h2 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">Learning Objectives</span></h2>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">1.</span>Find and interpret confidence intervals for population variance and standard deviation.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">2.</span>Conduct hypothesis tests for population variance and standard deviation.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));text-indent:calc(1.8*var(--u));background:#EAF1DD"></p></div>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">In chapters 8 and 9, we studied methods of inference for population proportions and population means.  In this section we will use hypothesis testing to determine if sample data have a different variance (or standard deviation) than what we assume in a null hypothesis.  We will also use confidence intervals to estimate the population variance and standard deviation from sample data.  </p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">Conducting tests or estimating variance are not as common as testing or estimating proportions or means, which is partly why this topic was not covered in chapters 8 and 9.  So why do we study variance and standard deviation?  Recall that when variance and standard deviation are small, the data are more consistently grouped around the mean.  If variance and standard deviation are larger, there is more variation in the data.  When consistency is a concern, we need to consider variance and standard deviation.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">For example, you may read that the average starting salary for a new college graduate is $55,000.  That is a measure of the center but doesn’t tell you how much variability there is in starting salary.  As you look for your first job you may wish to have a better estimate of your income.  If you know that the standard deviation is relatively small, say $2000, you can expect a salary reasonably close to $55,000.  But if the standard deviation is larger, say $15,000, then you are less certain about your starting salary.  It may be much higher (or lower) then $55,000.  So, an estimate of these parameters gives us insight into how consistent, or inconsistent, the data are with respect to the population.  In this section we will investigate these matters.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(3.6*var(--u))"><img src="images/image26.jpg" alt="Close-up of a handshake of people." style="width:303px" class=""></p>
+<p style="text-align:center;padding-left:calc(3.6*var(--u));text-indent:calc(-1*calc(1.8*var(--u)))"><span style="font-size:0.8em">Photo by </span><a href="https://unsplash.com/@cytonn_photography?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener"><span style="font-size:0.8em">Cytonn Photography</span><span class="vh"> (opens in a new tab)</span></a><span style="font-size:0.8em"> on </span><a href="https://unsplash.com/photos/vWchRczcQwM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener"><span style="font-size:0.8em">Unsplash</span><span class="vh"> (opens in a new tab)</span></a></p>
+<p class="empty"></p>
+<p style="padding-left:calc(1.8*var(--u))"><span class="b">Confidence intervals for Population Variance and Standard Deviation</span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">The key to inference for population variance is the chi-square distribution.    </p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">The Chi-Square Statistic</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">Suppose that random samples of size <span class="i">n</span> are taken from a population that is normally distributed with population mean <math><mi>μ</mi></math> and population standard deviation <math><mi>σ</mi></math>.  If <span class="i">s</span> is the <span class="i">sample </span>standard deviation, then the statistic </p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><msup><mi>χ</mi><mn>2</mn></msup></mtd><mtd><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">Follows a chi-square distribution with <math><mi>n</mi><mo>−</mo><mn>1</mn></math> degrees of freedom.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">First, note that because the chi-square distribution is not symmetric, we cannot find a confidence interval of the form “<span class="i">point estimate</span> <math><mo>±</mo><mtext> margin of error</mtext><mo>"</mo></math>. Instead, we will have to find the values of the chi-square variable that separate <math><mi>α</mi><mo>/</mo><mn>2</mn></math> into each of the left and the right tails. </p>
+<p class="empty"></p>
+<div class="box" style="--bc:#7030A0;background:#E3D8EF"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#7030A0"><span style="color:#FFFFFF">Definition 1  </span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#E3D8EF">Assume that we wish to find a <span class="mw"><math><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><mo>)</mo></mrow><mo>×</mo><mn>100</mn><mo>%</mo></math></span> confidence interval for a population variance.  Let <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> be the value of the chi-square distribution with area to the <span class="b">left </span>equal to <math><mi>α</mi><mo>/</mo><mn>2</mn></math>.  Let <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math> be the value of the chi-square distribution with area to the <span class="b">right</span> equal to <math><mi>α</mi><mo>/</mo><mn>2</mn></math>.  See <span class="b">figure 11.10</span>.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#E3D8EF"></p></div>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))"><span class="b">Figure 11.10</span> shows that because the chi-square distribution is not symmetric, the mean is not halfway between <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> and <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math>.  This is why we cannot simply calculate a margin of error as we have for means and proportions and use it to determine the lower and upper limits.   We must use the chi-square calculator to find the values of the chi-square variable that determine the tails with area <math><mi>α</mi><mo>/</mo><mn>2</mn></math> separately.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(3.6*var(--u))"><img src="images/image27.png" alt="A picture of a chi-square graph with left and right tails cut off to create a confidence interval." style="width:830px" class=""></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u));text-indent:calc(-1*calc(1.8*var(--u)))"></p>
+<p style="text-align:center;padding-left:calc(1.8*var(--u))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">10</span>:  Chi-square distribution with <math><mi>α</mi><mo>/</mo><mn>2</mn></math> area in each tail.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<p style="padding-left:calc(3.6*var(--u))">We will develop the formula for the confidence interval in example 1 using a sample of size <span class="i">n</span> = 8 and 95% confidence.  However, the same approach will work for any level of confidence and degrees of freedom.  </p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span class="b" style="color:#FFFFFF;background:#365F91">Example </span><span class="b" style="color:#FFFFFF;background:#365F91">1</span><span class="b" style="color:#FFFFFF">:  </span><span class="b" style="color:#FFFFFF">Finding a Confidence interval for a Population Variance and Standard Deviation</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">Assume that we have a sample of size </span><span class="i" style="background:#DBE5F1">n</span><span style="background:#DBE5F1"> = 8 that is drawn from a normal population.  The sample has a sample mean equal to 35.2 and a sample variance 7.84.  Find the 95% confidence interval for the population variance and the 95% confidence interval for the population standard deviation.</span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>First, we find the values of the chi-square variable with 8 – 1 = 7 degrees of freedom that gives us 95% of the area in the middle, which means there will be 2.5% in each of the left and right tails.  See <span class="b">figure 11.11</span>.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Because we have access to technology, we use the Chi-square Calculator in STATBELT to find the values of the chi-square variable that separates the lowest 2.5% and the highest 2.5% from the rest, <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> and <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math>.</p>
+<p class="empty"></p>
+<p style="text-align:center;padding-left:calc(3.6*var(--u))"><img src="images/image28.png" alt="A picture of a chi-square graph with left and right tails with area 2.5% cut off to create a 95% confidence interval." style="width:830px" class=""></p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(1.8*var(--u))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">11</span>:  Chi-square distribution with 7 degrees of freedom and 0.025 area in each tail.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Open the STATBELT Chi-square Calculator and type 8 – 1 = 7 for the degrees of freedom.  Under “Find a value from an area,” choose “P(_ &lt; χ² &lt; _) = a: two values for a given middle area” and type 0.95 for the middle area.  STATBELT finds both values at once: the lower value is the left value, and the upper value is the right value.  See figure 11.12.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="tkp"><img src="images/tk_tk11_chi7_mid.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 7, Find a value from an area P(_ &lt; χ² &lt; _) = a: two values for a given middle area, and middle area 0.95 are each boxed in red with a note. The chi-square curve is shaded purple between 1.6899 and 16.0128. The results table shows the area in each tail 0.025, lower value 1.6899 (note: The left value is 1.6899) and upper value 16.0128 (note: The right value is 16.0128)." style="width:830px" class="tkcol"></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">12</span>:  STATBELT Utility computation of <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> and <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math>.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">So, we obtain the values <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup><mo>=</mo><mn>1.6899</mn></math> and <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup><mo>=</mo><mn>16.0128</mn></math>.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">So, we now have 95% of the area under the chi-square distribution with 7 degrees of freedom is between <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup><mo>=</mo><mn>1.6899</mn></math> and <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup><mo>=</mo><mn>16.0128</mn></math>.  Since the variable is <span class="mw"><math><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac></math></span>, this means that we have a tri-linear inequality of the form:</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></mtd><mtd><mo>≤</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>≤</mo><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">To find the lower and upper bounds for the confidence interval, we use algebra to rewrite the inequality so that <math><msup><mi>σ</mi><mn>2</mn></msup></math> is in the middle.  The result is</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></mfrac></mtd><mtd><mo>≤</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≤</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></mfrac></mtd></mtr></mtable></math></span></p>
+<p class="empty"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">This gives us the formula for the lower and upper limits for the confidence interval.  If we substitute <span class="i" style="color:#7030A0">n</span><span style="color:#7030A0"> = 8</span>, <span class="mw"><math><msubsup><mi style="color:#093700">χ</mi><mi style="color:#093700">L</mi><mn style="color:#093700">2</mn></msubsup><mrow style="color:#093700"><mo>=</mo><mn>1.6899</mn></mrow><mo>,</mo></math></span> and <span class="mw"><math><msubsup><mi style="color:#C00000">χ</mi><mi style="color:#C00000">R</mi><mn style="color:#C00000">2</mn></msubsup><mrow style="color:#C00000"><mo>=</mo><mn>16.0128</mn></mrow></math></span>, and <span class="mw"><math><msup><mi style="color:#002060">s</mi><mn style="color:#002060">2</mn></msup><mrow style="color:#002060"><mo>=</mo><mn>7.84</mn></mrow><mo>,</mo></math></span> we get the 95% confidence interval as</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mfrac><mrow><mrow><mo>(</mo><mrow><mn style="color:#7030A0">8</mn><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi style="color:#002060">s</mi><mn style="color:#002060">2</mn></msup></mrow><mn style="color:#C00000">16.0128</mn></mfrac></mtd><mtd><mo>≤</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≤</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn style="color:#7030A0">8</mn><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi style="color:#002060">s</mi><mn style="color:#002060">2</mn></msup></mrow><mn style="color:#093700">1.6899</mn></mfrac></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mfrac><mrow><mn>7</mn><mo stretchy="false">(</mo><mn style="color:#002060">7.84</mn><mo stretchy="false">)</mo></mrow><mn style="color:#C00000">16.0128</mn></mfrac></mtd><mtd><mo>≤</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≤</mo><mfrac><mrow><mn>7</mn><mo stretchy="false">(</mo><mn style="color:#002060">7.84</mn><mo stretchy="false">)</mo></mrow><mn style="color:#093700">1.6899</mn></mfrac></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mn>3.4273</mn></mtd><mtd><mo>≤</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≤</mo><mn>32.4753</mn></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">So, we are 95% confident that the population variance is between 3.42 and 32.48.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">To find the 95% confidence interval for the population <span class="i">standard deviation</span>, we square root each part of the trilinear inequality.</p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mrow><msqrt style="font-size:85%"><mrow style="font-size:117.6%"><mpadded height="0.72em" depth="0"><mn>3.4273</mn></mpadded></mrow></msqrt></mrow></mtd><mtd><mo>≤</mo><msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt><mo>≤</mo><mrow><msqrt style="font-size:85%"><mrow style="font-size:117.6%"><mpadded height="0.72em" depth="0"><mn>32.4753</mn></mpadded></mrow></msqrt></mrow></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mn>1.85</mn></mtd><mtd><mo>≤</mo><mi>σ</mi><mo>≤</mo><mn>5.70</mn></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">So, we are 95% confident that the population standard deviation is between 1.85 and 5.70.</p>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">Confidence Intervals for Population Variance and Standard Deviation</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">Assume that a random sample of size <span class="i">n</span> is taken from a normal population with mean <math><mi>μ</mi></math> and standard deviation <math><mi>σ</mi></math>.  Then the <span class="mw"><math><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><mo>)</mo></mrow><mo>×</mo><mn>100</mn><mo>%</mo></math></span> confidence interval for the population variance has </p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="hang" style="min-width:calc(4.5*var(--u))"></span>Lower Limit:  <span class="mw"><math><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></mfrac></math></span> where <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math> determines the right tail with area <math><mi>α</mi><mo>/</mo><mn>2</mn></math>; and</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="hang" style="min-width:calc(4.5*var(--u))"></span>Upper Limit:  <span class="mw"><math><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></mfrac></math></span> where <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> determines the left tail with area <math><mi>α</mi><mo>/</mo><mn>2</mn></math></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">To find the lower and upper limits for the confidence interval for a standard deviation, take the square root of the limits.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">*Note that the <math><msubsup><mi>χ</mi><mi>R</mi><mn>2</mn></msubsup></math> (the right value) is used for the <span class="b">lower limit</span>, and <math><msubsup><mi>χ</mi><mi>L</mi><mn>2</mn></msubsup></math> (the left value) is used for the <span class="b">upper limit</span>. This may seem backwards, but it results because dividing by the larger value gives the smaller number.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p></div>
+<p class="empty"></p>
+<div class="ianchor"><div class="icon-abs hand"><p style="padding-left:calc(0.45*var(--u))"><img src="images/image13.svg" alt="" style="width:72px" class=""></p></div></div>
+<div class="box with-hand" style="--bc:#7030A0;background:#E3D8EF"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#7030A0"><span class="b" style="color:#FFFFFF">Important Point!</span><span style="color:#FFFFFF"> </span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#E3D8EF">It is <span class="i">very</span> important that the population we draw samples from follows a normal distribution.  If the population is not normal, the results we obtain using this method would not be valid and could be misleading.  This procedure is <span class="b">not robust</span>!  (See section 8.3 for the definition of robust.)</p></div>
+<p class="empty"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">STATBELT Utility- Confidence Interval for a Population Variance</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">To find the confidence interval for a population variance or standard deviation using STATBELT, select</p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">Inference → Inference for Variation → One sample → Estimate a standard deviation or variance.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">1.</span>Under “Where are the data?” choose “Summarized data” and type the sample standard deviation (not the variance!) and the sample size (not the degrees of freedom!).  If you know the sample variance, type its square root.  Or choose “Column data from the main spreadsheet” and choose the column.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">2.</span>Type the desired level of confidence.  (The default is 95%.)</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">3.</span>The confidence interval appears as soon as you type.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">4.</span>Click “Compute!”</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">The output from STATBELT will include the lower and upper limits of the confidence interval for the population variance, and also for the population standard deviation (the square roots of the limits).</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p></div>
+<p class="empty"></p>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span style="color:#FFFFFF;background:#365F91">Example 2:  Finding a Confidence interval for a Population Variance Using STATBELT</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">Assume that we have a sample of size </span><span class="i" style="background:#DBE5F1">n</span><span style="background:#DBE5F1"> = 8 that is drawn from a normal population.  The sample has a sample mean equal to 35.2 and a sample variance 7.84.  Find the 95% confidence interval for the population variance </span><span class="i" style="background:#DBE5F1">using STATBELT</span><span style="background:#DBE5F1">.</span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>Open STATBELT Utility and select Inference → Inference for Variation → One sample → Estimate a standard deviation or variance.  Choose “Summarized data.”  STATBELT asks for the sample standard deviation, so type 2.8, the square root of the sample variance 7.84, and type 8 for the sample size.  Leave the confidence level at 95%.  The results are shown in figure 11.13.  STATBELT gives a lower limit of 3.43 and upper limit of 32.48, rounded to two decimal places.  These results agree with our previous calculations in example 1.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(5.4*var(--u)))"></p>
+<p class="tkp"><img src="images/tk_tk11_vc_opts.png" alt="STATBELT Utility Estimate a standard deviation or variance panel. Summarized data is chosen, with a note. Sample standard deviation 2.8 (note: Type 2.8 for the sample standard deviation, the square root of 7.84), sample size 8 and confidence level 95% are each boxed in red with a note." style="width:830px" class="tkcol"></p>
+<p class="tkp"><img src="images/tk_tk11_vc_out.png" alt="STATBELT Utility output, 95% Confidence Interval for a Standard Deviation or Variance: sample size 8, sample standard deviation 2.8, sample variance 7.84, degrees of freedom 7, variance lower limit 3.4273, variance upper limit 32.4759, standard deviation lower limit 1.8513 and upper limit 5.6988. Notes point to the lower and upper limits for σ²." style="width:778px" class="tkcol"></p>
+<p class="empty"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))">Figure 11.13:  STATBELT Utility window and results for a confidence interval for population variance.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+<p style="padding-left:calc(1.8*var(--u))"><span class="b">Hypothesis Tests for Population Variance and Standard Deviation</span></p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">Next, we consider hypothesis testing population variances and standard deviations.  In these situations, we can use the hypothesis test presented here only when samples of size <span class="i">n</span> are randomly selected from a population that follows a <span class="b">normal distribution</span>.  If the population is not normal, this procedure may not be used!  (Recall that we use the phrase <span class="i">not robust</span> to refer to procedures that strictly require normality, else the results are unreliable.)</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">Conducting a hypothesis test for a variance or standard deviation follows the usual six-step process for conducting any hypothesis test.  But make sure that you express the hypothesis in terms of variance, not standard deviation.  If the standard deviation is given, you must square it and use variance.  The details for a hypothesis test for a population variance are filled in below.  </p>
+<p class="empty"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">Hypothesis Testing Population Variance and Standard Deviation Details</span></h3>
+<p style="padding-left:calc(2.25*var(--u));text-indent:calc(-1*calc(1.8*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">1</span>:</span>The null hypothesis is <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mo>*</mo></math></span>.  The alternative hypothesis is </p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">•</span><span class="mw"><math><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>&lt;</mo><mo>*</mo></math></span> for a left tailed test</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">•</span><span class="mw"><math><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>&gt;</mo><mo>*</mo></math></span>  for a right tailed test</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">•</span>or <span class="mw"><math><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≠</mo><mo>*</mo></math></span> for a two-tailed test</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 2</span>:</span>Identify the significance level <math><mi>α</mi></math> to use.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 3</span>:</span>To conduct a hypothesis test for a population variance or standard deviation, we need to know that samples of size <span class="i">n</span> are randomly selected from a population that follows a normal distribution.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 4</span>:</span>The test statistic follows a chi-square distribution with <span class="i">n</span> – 1 degrees of freedom.  (<math><msup><mi>σ</mi><mn>2</mn></msup></math> is the value assumed true in the null hypothesis.)</p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mtext>Test Statistic</mtext><mo>:</mo><mspace width="0.25em"></mspace><msup><mi>χ</mi><mn>2</mn></msup></mtd><mtd><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">5</span>:</span>The P-Value computation uses the chi-square calculator with <span class="i">n</span> – 1 degrees of freedom.   The probability depends on the type of test.</p>
+<p class="empty" style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"></p>
+<p class="boxpic" style="text-align:center;padding-left:0;background:#EAF1DD"><img src="images/image33.png" alt="A picture of left, right, and two-tailed tests for variance using the chi-square graph." style="width:830px" class=""></p>
+<p class="empty" style="text-align:center;padding-left:calc(2.25*var(--u));text-indent:calc(-1*calc(1.8*var(--u)));background:#EAF1DD"></p>
+<p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">6</span>:</span>If the P-Value is less than the significance level <math><mi>α</mi></math>, reject the null hypothesis.  If the P-Value is not less than <math><mi>α</mi></math>, do not reject the null hypothesis.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="padding-left:calc(3.6*var(--u))">As usual, STATBELT will do most of the calculations for you.  Here are the steps to follow when conducting a hypothesis test for a population variance using STATBELT.</p>
+<p class="empty"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#4F6228"><span style="color:#FFFFFF">STATBELT Utility- Hypothesis Testing Population Variance and Standard Deviation</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">To conduct a hypothesis test for a variance, select Inference → Inference for Variation → One sample → Hypothesis test.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">1.</span>For “Test for,” choose “Variance σ².”</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">2.</span>Under “Where are the data?” choose “Summarized data” and type the sample variance (not the standard deviation!) and the sample size (not the degrees of freedom!), or choose “Column data from the main spreadsheet” and choose the column containing the data.</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">3.</span>Type the variance σ₀² from the null hypothesis for “Hypothesized variance.”</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">4.</span>Choose the type of test for the alternative hypothesis (left-tailed, right-tailed, or two-tailed).</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">5.</span>The results appear as soon as you type.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD">The output from STATBELT will include the sample variance, degrees of freedom, test statistic, and P-value.  If you wish to test a population standard deviation, square the population standard deviation, and use a test for variance.  (STATBELT can also test the standard deviation directly: choose “Standard deviation σ” for “Test for.”)</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#EAF1DD"></p></div>
+<p class="empty"></p>
+<div class="box with-tip" style="--bc:#C65A2C;background:#FDE9D9"><div class="ianchor"><div class="tip-badge"><img src="images/image5.svg" alt=""><span class="tip-word">Tip!</span></div></div><p style="padding-left:calc(0.45*var(--u));text-indent:calc(7.2*var(--u));background:#FDE9D9"><span class="b">Equivalent Hypotheses about Variance and Standard Deviation</span><span class="b">:</span></p>
+<p style="padding-left:calc(0.45*var(--u));background:#FDE9D9"><span class="hang" style="min-width:calc(7.2*var(--u))"></span>If we wish to test a claim about a standard deviation, we must express the claim in terms  of the variance, which is the standard deviation squared!  For example, if <math><mi>σ</mi><mo>=</mo><mn>4</mn></math>, then <span class="mw"><math><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>16</mn></math></span>.  So, the following hypotheses <span class="b">are equivalent</span>!</p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">•</span><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>4</mn></math> about the population standard deviation, and </p>
+<p class="li" style="padding-left:calc(1.6*var(--u) + 1.90em);text-indent:-1.9em"><span class="mk">•</span><span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></math></span> about the population variance </p>
+<p style="padding-left:calc(0.45*var(--u));background:#FDE9D9">If you reject <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></math></span>, then you also reject <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>4</mn></math>.  If you fail to reject <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></math></span>, you also fail to reject <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>4</mn></math>.</p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#FDE9D9"></p></div>
+<p class="empty"></p>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span class="b" style="color:#FFFFFF;background:#365F91">Example </span><span class="b" style="color:#FFFFFF;background:#365F91">3</span><span class="b" style="color:#FFFFFF">:  </span><span class="b" style="color:#FFFFFF">Conducting a Hypothesis Test for a Standard Deviation</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">Assume that the standard deviation for the cost of course materials (books, electronic subscriptions, etc.) was known to be $258 in 2020.  Now, with more access to free resources, we believe that not only has the cost decreased, but that course costs have a lower standard deviation.  In other words, we believe that the costs are more consistent.  A random sample of 48 students has a sample standard deviation of $207.  Based on past data, we believe that course materials are normally distributed.  Use STATBELT to test the claim that the standard deviation of the cost of course materials is lower than $258.  Use significance level 0.05.</span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>First of all, since this example is about standard deviation, we will need to put it in the context of variance.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 1</span>:</span>Identify the hypotheses.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">The null hypothesis is the statement of no change, or status quo.  Thus, the null hypothesis is that the standard deviation remains $258.  The alternative is that the standard deviation is less than $258.</p>
+<p class="hyp" style="padding-left:calc(5.4*var(--u) + 2.2em)"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>258</mn></math></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))"><math><msub><mi>H</mi><mi>A</mi></msub></math>: <math><mi>σ</mi><mo>&lt;</mo><mn>258</mn></math></p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">But we need to put these hypotheses into equivalent terms involving variance to use the test.  Since the variance is the square of the standard deviation, and <math><msup><mn>258</mn><mn>2</mn></msup><mo>=</mo><mn>66,564</mn></math>, we can restate the hypotheses as</p>
+<p class="hyp" style="padding-left:calc(5.4*var(--u) + 2.2em)"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>66,564</mn></math></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))"><math><msub><mi>H</mi><mi>A</mi></msub></math>: <math><mi>σ</mi><mo>&lt;</mo><mn>66,564</mn></math></p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">This is a left tailed test.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="b">Step 2:  </span>Identify the significance level <math><mi>α</mi></math>.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">We are asked to conduct the test at the 0.05 significance level.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 3</span>:</span>Verify the assumptions.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">We are told that we have a random sample of <span class="i">n</span> = 48 taken from a normal population.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 4</span>:</span>The test statistic follows a chi-square distribution with <span class="i">n</span> – 1 degrees of freedom.  (<math><msup><mi>σ</mi><mn>2</mn></msup></math> is the value assumed true in the null hypothesis.)</p>
+<p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mtext>Test Statistic</mtext><mo>:</mo><mspace width="0.25em"></mspace><msup><mi>χ</mi><mn>2</mn></msup></mtd><mtd><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac></mtd></mtr></mtable></math></span></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Here, <span class="i" style="color:#7030A0">n</span><span style="color:#7030A0"> = 48</span>, <span class="i" style="color:#093700">s</span><span style="color:#093700"> = 207</span>, and <span class="mw"><math><msup><mi style="color:#C00000">σ</mi><mn style="color:#C00000">2</mn></msup><mrow style="color:#C00000"><mo>=</mo><mn>66,564</mn></mrow></math></span>.  Substituting into the formula for the test statistic, we get</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-eq" style="padding-left:calc(5.4*var(--u))"><span class="eqs"><math display="block" class="eq eq-center"><mtable class="eqa" displaystyle="true"><mtr><mtd><mspace width="0.25em"></mspace><msup><mi>χ</mi><mn>2</mn></msup></mtd><mtd><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi style="color:#7030A0">n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi style="color:#C00000">σ</mi><mn style="color:#C00000">2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn style="color:#7030A0">48</mn><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><msup><mrow><mo stretchy="false">(</mo><mn style="color:#093700">207</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mn style="color:#C00000">66,564</mn></mfrac><mo>=</mo><mfrac><mrow><mn>47</mn><mrow><mo>(</mo><mrow><mn>42,849</mn></mrow><mo>)</mo></mrow></mrow><mn style="color:#C00000">66,564</mn></mfrac><mo>=</mo><mn>30.2551</mn></mtd></mtr></mtable></math></span></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">5</span>:</span>Compute the P-Value using the chi-square calculator with <span class="i">n</span> – 1 degrees of freedom.   </p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Open the STATBELT Chi-square Calculator and type 47 for the degrees of freedom.  Choose “P(χ² &lt; a): area to the left of a value” and type 30.2551 for the value a.  The output is shown in figure 11.14.</p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">6</span>:</span>If the P-Value is less than the significance level <math><mi>α</mi></math>, reject the null hypothesis.  If the P-Value is not less than <math><mi>α</mi></math>, do not reject the null hypothesis.</p></div>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">The P-Value is given as 0.0275.  Since this is less than the significance level 0.05, we will reject the null hypothesis, <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>66,564</mn></math></span>.  The data suggest that the population variance is smaller than 66,564.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">In terms of the standard deviation, the equivalent alternative hypothesis is <math><msub><mi>H</mi><mi>A</mi></msub></math>: <math><mi>σ</mi><mo>&lt;</mo><mn>258</mn></math>.  So, in context, the data support the claim that the standard deviation for the cost of course materials is lower than $258.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="tkp"><img src="images/tk_tk11_chi47.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 47, boxed in red with a note: Type 47 for the degrees of freedom. Under Find a probability, P(χ² &lt; a): area to the left of a value is chosen, with a note. The value a is 30.2551, with a note. The chi-square curve is shaded purple, and the results table shows P(χ² &lt; 30.2551) = 0.0275 (The P-value is 0.0275), boxed with a note." style="width:830px" class="tkcol"></p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">14</span>:  STATBELT Utility calculator for the chi-square test statistic and P-Value.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span style="color:#FFFFFF;background:#365F91">Example 4:  Conducting a Hypothesis Test for a Standard Deviation using STATBELT</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">Let’s redo example 3 using STATBELT.  Assume that the standard deviation for the cost of course materials (books, electronic subscriptions, etc.) was known to be $258 in 2020.  Now, with more access to free resources, we believe that not only has the cost decreased, but that course costs have a lower standard deviation.  In other words, we believe that the costs are more consistent.  A random sample of 48 students has a sample standard deviation of $207.  Based on past data, we believe that course materials are normally distributed.  Use STATBELT to test the claim that the standard deviation of the cost of course materials is lower than $258.  Use significance level 0.05.</span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>Steps 1 through 3 are the same.  For steps 4 and 5, open STATBELT Utility and select</p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Inference → Inference for Variation → One sample → Hypothesis test.  For “Test for,” choose “Variance σ².”  Choose “Summarized data.”  For the sample variance, type in 42849 (that is, 207²).  For the sample size, type in 48.  Type 66564 for the hypothesized variance, and choose “Left-tailed” for the type of test.  The output is shown in figure 11.15.</p>
+<p class="tkp"><img src="images/tk_tk11_vt_opts.png" alt="STATBELT Utility Hypothesis test for a standard deviation panel. Test for Variance σ², Summarized data, sample variance 42849, sample size 48, hypothesized variance 66564 and Left-tailed are each boxed in red with a note telling you to choose or type it." style="width:830px" class="tkcol"></p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p class="tkp"><img src="images/tk_tk11_vt_out4.png" alt="STATBELT Utility Variation Test Results: sample size 48, sample standard deviation 207, sample variance 42849, degrees of freedom 47, test statistic 30.2551, P-value 0.0275. Notes point to the degrees of freedom, the test statistic and the P-value." style="width:666px" class="tkcol"></p>
+<p class="empty" style="text-align:center;padding-left:calc(1.8*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">15</span>:  STATBELT Utility output for the test for a population variance.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">The STATBELT output gives us the degrees of freedom equal to 47, test statistic 30.2551, and P-value 0.0275, in agreement with our results from example 3.</p>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span style="color:#FFFFFF;background:#365F91">Example 5:  Conducting a Hypothesis Test for a Standard Deviation using STATBELT</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">In 2019, Americans spent an average of $276 on impulse spending with a standard deviation of $62.  A random sample of monthly spending on impulse purchases from 2022 is given in Table 13.  Assume that monthly impulse spending is normally distributed.  Do the data show that consumers have more varied impulse spending in 2022? Test the claim at the 0.05 significance level.  You can open the </span><a href="/d/impulse-spending/" target="_blank" rel="noopener"><span class="u" style="color:#0000FF;background:#DBE5F1">monthly impulse spending data</span><span class="vh"> (opens in a new tab)</span></a> in STATBELT (<a href="/data/impulse-spending.csv" download>download CSV</a>)<span style="background:#DBE5F1">.</span></p>
+<p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<div class="tblwrap center"><table class="wt even" style="--n:6"><colgroup><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"></colgroup><tr><th colspan="6" class="nowrap" scope="colgroup" style="background:#E7E6E6;border-top:1.0px solid #000;border-left:1.0px solid #000;border-bottom:0;border-right:1.0px solid #000000;vertical-align:middle"><p><span style="color:#C00000">Table 13</span>:  Monthly Impulse Spending</p></th></tr><tr><td style="border-top:1.0px solid #000;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">311</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">334</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">249</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">251</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">255</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">271</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">392</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">354</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">350</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">437</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">218</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">339</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">246</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">387</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">157</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">192</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">329</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">193</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">142</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">194</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">264</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">326</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">333</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">214</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">292</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">261</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">345</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">163</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">299</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">238</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">449</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">314</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">343</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">281</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">275</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">288</p></td></tr></table></div>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>In this problem, we interpret “more varied impulse spending” as having a larger standard deviation and a larger variance.</p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 1</span>:</span>Identify the hypotheses.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">The null hypothesis is the statement of no change, or status quo.  Thus, the null hypothesis is that the standard deviation remains $62.  The alternative is that the standard deviation is more than $62.</p>
+<p class="hyp" style="padding-left:calc(5.4*var(--u) + 2.2em)"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>62</mn></math></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))"><math><msub><mi>H</mi><mi>A</mi></msub></math>: <math><mi>σ</mi><mo>&gt;</mo><mn>62</mn></math></p>
+<p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Since the variance is the square of the standard deviation, and <math><msup><mn>62</mn><mn>2</mn></msup><mo>=</mo><mn>3,844</mn></math>, we can restate the hypothesis as</p>
+<p class="hyp" style="padding-left:calc(5.4*var(--u) + 2.2em)"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>3,844</mn></math></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))"><math><msub><mi>H</mi><mi>A</mi></msub></math>: <math><mi>σ</mi><mo>&gt;</mo><mn>3,844</mn></math></p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">This is a right tailed test.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(0.45*var(--u));background:#EAF1DD"><span class="b">Step 2:  </span>Identify the significance level <math><mi>α</mi></math>.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">We are asked to conduct the test at the 0.05 significance level.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step 3</span>:</span>Verify the assumptions.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">We are told that we have a random sample Americans, and that impulse spending is normally distributed.</p>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(7.2*var(--u))"><span class="b">Step</span><span class="b">s </span><span class="b">4</span><span class="b"> and 5</span>:</span>Use STATBELT to calculate the test statistic and P-value.</p></div>
+<p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Open the monthly impulse spending data in STATBELT Utility from the link, or type the data into a column.  Select</p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Inference → Inference for Variation → One sample → Hypothesis test.  For “Test for,” choose “Variance σ².”  Choose “Column data from the main spreadsheet,” and choose the column “Monthly Impulse Spending.”  Type 3844 for the hypothesized variance and choose “Right-tailed” for the alternative hypothesis.  The output is shown in figure 11.16.</p>
+<p class="tkp"><img src="images/tk_tk11_vt_opts5.png" alt="STATBELT Utility Hypothesis test for a standard deviation panel. Test for Variance σ², Column data, column Monthly Impulse Spending (36 values, variance 5595.5778), hypothesized variance 3844 and Right-tailed are each boxed in red with a note." style="width:830px" class="tkcol"></p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="tkp"><img src="images/tk_tk11_vt_out5.png" alt="STATBELT Utility Variation Test Results: sample size 36, sample standard deviation 74.8036, sample variance 5595.5778, degrees of freedom 35, test statistic 50.9483, P-value 0.0398. Notes point to the sample variance, the test statistic and the P-value." style="width:615px" class="tkcol"></p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">16</span>:  STATBELT Utility output for example 5.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<div class="box" style="--bc:#4F6228;background:#EAF1DD"><p style="padding-left:calc(4.05*var(--u));text-indent:calc(-1*calc(3.6*var(--u)));background:#EAF1DD"><span class="hang" style="min-width:calc(3.6*var(--u))"><span class="b">Step </span><span class="b">6</span>:</span>If the P-Value is less than the significance level <math><mi>α</mi></math>, reject the null hypothesis.  If the P-Value is not less than <math><mi>α</mi></math>, do not reject the null hypothesis.</p></div>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">The P-Value is given as 0.0398.  Since this is less than the significance level 0.05, we will reject the null hypothesis, <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>3,844</mn></math></span>, and the equivalent null hypothesis <span class="mw"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>σ</mi><mo>=</mo><mn>62</mn><mo>.</mo></math></span>  The data suggest that the population standard deviation is larger than $62.  In context, this means that evidence supports the claim Americans had more varied impulse spending habits in 2022.</p>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+<div class="box" style="--bc:#365F91;background:#DBE5F1"><h3 class="box-head" style="padding-left:calc(0.45*var(--u));background:#365F91"><span style="color:#FFFFFF;background:#365F91">Example 6:  Confidence Interval for a Standard Deviation using STATBELT</span></h3>
+<p style="padding-left:calc(0.45*var(--u));background:#DBE5F1"><span style="background:#DBE5F1">In 2019, Americans spent an average of $276 on impulse spending with a standard deviation of $62.  A random sample of monthly spending on impulse purchases from 2022 is given in Table 13.  Assume that monthly impulse spending is normally distributed.  In example 5 we showed that the standard deviation was larger in 2022.  Use a 90% confidence interval to estimate the standard deviation in 2022.  You can open the </span><a href="/d/impulse-spending/" target="_blank" rel="noopener"><span class="u" style="color:#0000FF;background:#DBE5F1">monthly impulse spending data</span><span class="vh"> (opens in a new tab)</span></a> in STATBELT (<a href="/data/impulse-spending.csv" download>download CSV</a>)<span style="background:#DBE5F1">.</span></p></div>
+<div class="tblwrap center"><table class="wt even" style="--n:6"><colgroup><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"></colgroup><tr><th colspan="6" class="nowrap" scope="colgroup" style="background:#E7E6E6;border-top:1.0px solid #000;border-left:1.0px solid #000;border-bottom:0;border-right:1.0px solid #000000;vertical-align:middle"><p><span style="color:#C00000">Table 13</span>:  Monthly Impulse Spending</p></th></tr><tr><td style="border-top:1.0px solid #000;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">311</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">334</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">249</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">251</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">255</p></td><td style="border-top:1.0px solid #000;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">271</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">392</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">354</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">350</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">437</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">218</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">339</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">246</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">387</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">157</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">192</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">329</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">193</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">142</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">194</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">264</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">326</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">333</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">214</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">292</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">261</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">345</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">163</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:0;vertical-align:middle"><p style="text-align:center">299</p></td><td style="border-top:0;border-left:0;border-bottom:0;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">238</p></td></tr><tr><td style="border-top:0;border-left:1.0px solid #000;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">449</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">314</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">343</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">281</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:0;vertical-align:middle"><p style="text-align:center">275</p></td><td style="border-top:0;border-left:0;border-bottom:1.0px solid #000;border-right:1.0px solid #000;vertical-align:middle"><p style="text-align:center">288</p></td></tr></table></div>
+<p class="empty"></p>
+<p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>We have already opened the monthly impulse spending data in STATBELT.  Next, select Inference → Inference for Variation → One sample → Estimate a standard deviation or variance.  Choose “Column data from the main spreadsheet” and choose the column “Monthly Impulse Spending.”  Set the confidence level to 90%.  The results are shown in figure 11.17.  STATBELT gives a lower limit for the variance of 3932.4889 and upper limit of 8717.7872.</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
+<p class="tkp"><img src="images/tk_tk11_vc_out6.png" alt="STATBELT Utility output, 90% Confidence Interval for a Standard Deviation or Variance: sample size 36, sample standard deviation 74.8036, sample variance 5595.5778, degrees of freedom 35, variance lower limit 3932.4889, variance upper limit 8717.7872, standard deviation lower limit 62.7096 and upper limit 93.3691. Notes point to the four limits." style="width:830px" class="tkcol"></p>
+<p class="empty" style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"></p>
+<p style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">17</span>:  STATBELT Utility output for example 6, a confidence interval for variance and standard deviation.</p>
+<div class="after-figure" aria-hidden="true"></div>
+<p class="empty"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">But since we want a 90% confidence interval for the <span class="i">standard deviation</span>, we need to find the square roots of the lower and upper limits.  (STATBELT shows these square roots in its last two columns.)</p>
+<p class="empty" style="padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(5.4*var(--u)))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">Lower limit = <math><mrow><msqrt style="font-size:85%"><mrow style="font-size:117.6%"><mpadded height="0.72em" depth="0"><mn>3932.4889</mn></mpadded></mrow></msqrt></mrow><mo>=</mo><mn>62.71</mn></math> Upper limit = <math><mrow><msqrt style="font-size:85%"><mrow style="font-size:117.6%"><mpadded height="0.72em" depth="0"><mn>8717.7872</mn></mpadded></mrow></msqrt></mrow><mo>=</mo><mn>93.37</mn></math></p>
+<p class="empty" style="padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(5.4*var(--u)))"></p>
+<p class="sol-text" style="padding-left:calc(5.4*var(--u))">So, we are 90% confident that the population standard deviation is somewhere between $62.71 and $93.37.</p>
+<p class="sol-text has-qed qed-only" style="padding-left:calc(5.4*var(--u))"><span class="qed" role="img" aria-label="end of solution"></span></p>
+<div class="after-qed" aria-hidden="true"></div>
+
+</article>
+<nav class="pager" aria-label="Section navigation"><a class="prev" href="section-11-2.html"><small>Previous</small>11.2 Tests For Independence and Homogeneity of Proportions</a><a class="next" href="section-11-4.html"><small>Next</small>11.4 One-way Analysis of Variance (ANOVA)</a></nav></main><footer class="site-foot"><p class="lic-text">© 2026 Terrill W. Mead II, Contra Costa College. Except where otherwise noted, this textbook is licensed under <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0<span class="vh"> (opens in a new tab)</span></a>: free to use, copy, share and adapt for non-commercial purposes with credit to this work, and any adapted version must carry the same license. It may not be sold or bundled into a commercial product.</p>
+<p class="lic-credits">Photos, figures and data from other sources are credited where they appear and keep their own licenses (for example, Unsplash photos are under the Unsplash License and Dan Kernler’s sampling diagrams are under CC BY-NC-SA 3.0). Fonts: STIX Two Math, Tinos and Source Sans 3 (SIL Open Font License and Apache 2.0). Background art: pencil sketches from <em>The Adventures of Stat-Man and Data!</em> by Terrill W. Mead II.</p></footer></div>
+</body></html>
