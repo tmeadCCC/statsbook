@@ -3818,6 +3818,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const v=cur==='var';
     fields.forEach(id=>{const l=document.querySelector(`label[for="${id}"]`);if(l)l.textContent=l.textContent.replace(/^Sample (?:standard deviation|variance) s([₀-₉]*)²?$/,(m0,sb)=>v?`Sample variance s${sb}²`:`Sample standard deviation s${sb}`);});
     if(s0){const l=document.querySelector(`label[for="${s0}"]`);if(l)l.textContent=v?'Hypothesized variance σ₀²':'Hypothesized standard deviation σ₀';}
+    {const TT={vt1:['Hypothesis test for a standard deviation: one sample','Hypothesis test for a variance: one sample'],vt2:['Hypothesis test for two standard deviations','Hypothesis test for two variances']}[k];if(TT){const b=document.querySelector(`.dd button[data-sec="t-${k}"]`);if(b)b.dataset.title=TT[v?1:0];if(el.classList.contains('on'))$('opttitle').textContent=TT[v?1:0];}}
     el.querySelectorAll('input[type=radio][value=sum]').forEach(r=>{const t=[...r.parentNode.childNodes].find(n=>n.nodeType===3&&/^Summarized data: type the (?:standard deviation|variance) and sample size$/.test(n.textContent));if(t)t.textContent=`Summarized data: type the ${v?'variance':'standard deviation'} and sample size`;});
     const sd=$(k+'-side');[...sd.options].forEach(o=>{o.textContent=o.textContent.replace(/H_A: [^ ]+ ([<>≠]|&lt;|&gt;) [^)]+/,(m0,sg)=>`H_A: ${sideSyms[v?1:0][0]} ${sg} ${sideSyms[v?1:0][1]}`);});
     return v;
