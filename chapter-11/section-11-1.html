@@ -295,10 +295,13 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 .ptr-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;z-index:2}
 .ptr-row{display:flex;flex-wrap:wrap;gap:1em 2.5em;margin:.4em 0 1em}
 .ptr-row .callout{float:none;margin:0;max-width:none}
+.ptr-abs{position:relative;margin:.4em 0 1em;min-height:3.5em}
+.ptr-abs .callout{position:absolute;top:0}
 .ptr-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1em 3em;margin:.6em 0}
 .ptr-side .tblwrap{margin:0}
 .ptr-side .callout{float:none;margin:0;max-width:12em}
 .eqchain{position:relative}
+.lt7 .mwrap{display:inline-block;margin:.35em 0;line-height:1.3}
 .eqchain .callout{position:absolute;right:0;top:4.2em;float:none;margin:0}
 @media (max-width:700px){.eqchain .callout{position:static;margin:.4em 0 .4em auto}}
 </style>
@@ -337,7 +340,7 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 <p class="empty" style="padding-left:calc(0.45*var(--u));background:#DBE5F1"></p></div>
 <p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
 <p class="sol-line" style="padding-left:calc(5.4*var(--u));text-indent:calc(-5.4*var(--u))"><span class="sol-lab b">Solution:</span><span class="b"></span>Open STATBELT Utility and select Calculators → Chi-square Calculator.  Type 14 for the degrees of freedom.  Under “Find a probability,” choose “P(χ² &gt; a): area to the right of a value,” and type 18.4 for the value a.  The probability appears as soon as you type.</p>
-<p class="tkp"><img src="images/tk_tk11_chi14.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 14, boxed in red with a note: Type 14 for the degrees of freedom. Under Find a probability, P(χ² &gt; a): area to the right of a value is chosen, with a note. The value a is 18.4, with a note. The chi-square curve is shaded purple, and the results table shows P(χ² &gt; 18.4) = 0.1892 (The probability is 0.1892), boxed with a note." style="width:747px" class="tkcol"></p>
+<p class="tkp" style="padding-left:calc(1.8*var(--u))"><img src="images/tk_tk11_chi14.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 14, boxed in red with a note: Type 14 for the degrees of freedom. Under Find a probability, P(χ² &gt; a): area to the right of a value is chosen, with a note. The value a is 18.4, with a note. The chi-square curve is shaded purple, and the results table shows P(χ² &gt; 18.4) = 0.1892 (The probability is 0.1892), boxed with a note." style="width:747px" class="tkcol"></p>
 <p class="empty"></p>
 <p style="text-align:center;padding-left:calc(1.8*var(--u))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">2</span>:  Chi-square probability calculator with 14 degrees of freedom.</p>
 <div class="after-figure" aria-hidden="true"></div>
@@ -475,7 +478,7 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 <p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
 <p class="sol-text" style="padding-left:calc(5.4*var(--u))">Open the STATBELT Chi-square Calculator and type 2 for the degrees of freedom.  Choose “P(χ² &gt; a)” and type 4.758836 for the value a.  The P-value is the probability given.  See figure 11.3.</p>
 <p class="empty" style="padding-left:calc(3.6*var(--u))"></p>
-<p class="tkp"><img src="images/tk_tk11_chi2_gof.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 2, boxed in red with a note: Type 2 for the degrees of freedom. Under Find a probability, P(χ² &gt; a): area to the right of a value is chosen, with a note. The value a is 4.758836, with a note. The chi-square curve is shaded purple, and the results table shows P(χ² &gt; 4.758836) = 0.0926 (The P-value is 0.0926), boxed with a note." style="width:747px" class="tkcol"></p>
+<p class="tkp" style="padding-left:calc(1.8*var(--u))"><img src="images/tk_tk11_chi2_gof.png" alt="STATBELT Utility Chi-square Calculator. Degrees of freedom 2, boxed in red with a note: Type 2 for the degrees of freedom. Under Find a probability, P(χ² &gt; a): area to the right of a value is chosen, with a note. The value a is 4.758836, with a note. The chi-square curve is shaded purple, and the results table shows P(χ² &gt; 4.758836) = 0.0926 (The P-value is 0.0926), boxed with a note." style="width:747px" class="tkcol"></p>
 <p class="empty" style="text-align:center;padding-left:calc(3.6*var(--u));text-indent:calc(-1*calc(1.8*var(--u)))"></p>
 <p style="text-align:center;padding-left:calc(1.8*var(--u))"><span class="b">Figure </span><span class="b">11</span><span class="b">.</span><span class="b">3</span>:  Chi-square probability calculator with 2 degrees of freedom.</p>
 <div class="after-figure" aria-hidden="true"></div>
@@ -514,7 +517,7 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 <p class="empty" style="padding-left:calc(5.4*var(--u))"></p>
 <p class="sol-text" style="padding-left:calc(5.4*var(--u))">In this case, the decision to fail to reject the null hypothesis is the same as in example 4.</p>
 <p class="empty"></p>
-<p class="tkp"><img src="images/tk_tk11_gof_out5.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: 2-year observed 137, proportion 0.37, expected 148; 4-year 94, 0.26, expected 104; No college 169, 0.37, expected 148; total 400 and contributions total 4.7588. The expected counts are boxed with a note: The expected counts are calculated by STATBELT. Goodness-of-fit test results: sample size 400, degrees of freedom 2, test statistic 4.7588, P-value 0.0926. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:672px" class="tkcol"></p>
+<p class="tkp" style="padding-left:calc(1.8*var(--u))"><img src="images/tk_tk11_gof_out5.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: 2-year observed 137, proportion 0.37, expected 148; 4-year 94, 0.26, expected 104; No college 169, 0.37, expected 148; total 400 and contributions total 4.7588. The expected counts are boxed with a note: The expected counts are calculated by STATBELT. Goodness-of-fit test results: sample size 400, degrees of freedom 2, test statistic 4.7588, P-value 0.0926. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:710px" class="tkcol"></p>
 <p class="empty" style="text-align:center;padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(3.6*var(--u)))"></p>
 <p style="text-align:center;padding-left:calc(1.8*var(--u))">Figure 11.4:  Goodness-of-fit test results from STATBELT Utility.</p>
 <div class="after-figure" aria-hidden="true"></div>
@@ -539,7 +542,7 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 <p class="empty" style="padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(5.4*var(--u)))"></p>
 <p class="sol-text" style="padding-left:calc(5.4*var(--u))">Select Inference → Goodness-of-Fit → Chi-square goodness-of-fit.  Choose “Destination” for the column of categories and “Observed” for the column of observed counts.  For “Hypothesized proportions,” choose “Select a column of percents or proportions,” then choose “Percent.”  See figure 11.5.</p>
 <p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
-<p class="tkp"><img src="images/tk_tk11_gof_out6.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: University of California 48 and 53.6, California State Universities 92 and 96.48, 2-Yr Colleges 339 and 305.52, Private In-state Colleges 19 and 21.44, Out of State Colleges 38 and 58.96; total 536 and contributions total 12.1908. The expected counts are boxed with a note. Goodness-of-fit test results: sample size 536, degrees of freedom 4, test statistic 12.1908, P-value 0.0160. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:796px" class="tkcol"></p>
+<p class="tkp" style="padding-left:calc(1.8*var(--u))"><img src="images/tk_tk11_gof_out6.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: University of California 48 and 53.6, California State Universities 92 and 96.48, 2-Yr Colleges 339 and 305.52, Private In-state Colleges 19 and 21.44, Out of State Colleges 38 and 58.96; total 536 and contributions total 12.1908. The expected counts are boxed with a note. Goodness-of-fit test results: sample size 536, degrees of freedom 4, test statistic 12.1908, P-value 0.0160. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:830px" class="tkcol"></p>
 <p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
 <p style="text-align:center;padding-left:calc(1.8*var(--u))">Figure 11.5:  Goodness-of-fit test results from STATBELT Utility.</p>
 <div class="after-figure" aria-hidden="true"></div>
@@ -575,7 +578,7 @@ figure.diagram.wide{max-width:none;width:min(var(--fw),calc(100vw - 48px));margi
 <p class="empty" style="padding-left:calc(5.4*var(--u));text-indent:calc(-1*calc(5.4*var(--u)))"></p>
 <p class="sol-text" style="padding-left:calc(5.4*var(--u))">Select Inference → Goodness-of-Fit → Chi-square goodness-of-fit.  Choose “Race/Ethnicity” for the column of categories and “Observed in 2022” for the column of observed counts.  For “Hypothesized proportions,” choose “Select a column of percents or proportions,” then choose the column with the percentages from the year 2000, “2000 (percent).”  See figure 11.6.</p>
 <p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
-<p class="tkp"><img src="images/tk_tk11_gof_out7.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: Black 30 and 28.75, Hispanic 32 and 18.5, Asian 11 and 6, White 169 and 191, Other 8 and 5.75; total 250 and contributions total 17.4868. The expected counts are boxed with a note. Goodness-of-fit test results: sample size 250, degrees of freedom 4, test statistic 17.4868, P-value 0.0016. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:664px" class="tkcol"></p>
+<p class="tkp" style="padding-left:calc(1.8*var(--u))"><img src="images/tk_tk11_gof_out7.png" alt="STATBELT Utility goodness-of-fit output. Observed and expected counts: Black 30 and 28.75, Hispanic 32 and 18.5, Asian 11 and 6, White 169 and 191, Other 8 and 5.75; total 250 and contributions total 17.4868. The expected counts are boxed with a note. Goodness-of-fit test results: sample size 250, degrees of freedom 4, test statistic 17.4868, P-value 0.0016. Notes point to the degrees of freedom, the chi-square test statistic and the P-value." style="width:701px" class="tkcol"></p>
 <p class="empty" style="padding-left:calc(1.8*var(--u))"></p>
 <p style="text-align:center;padding-left:calc(1.8*var(--u))">Figure 11.6:  Goodness-of-fit test results from STATBELT Utility.</p>
 <div class="after-figure" aria-hidden="true"></div>
