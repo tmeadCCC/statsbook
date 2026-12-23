@@ -544,6 +544,11 @@ details.m>summary{display:none}
         </details>
       </div>
       <div id="o-dot" hidden><p class="small">Each dot is one value. Equal values stack.</p>
+        <div class="checks"><label><input type="checkbox" id="dmulti">Graph several columns</label></div>
+        <div id="dcolbox" hidden><h3 style="margin:4px 0 6px;font-size:13px">Columns to plot</h3>
+        <div class="row"><button id="dA">All columns</button><button id="dN">No columns</button></div>
+        <div class="checks" id="dcolchecks"></div>
+        <p class="small">Select 2 or more columns. Their dot plots are stacked above one common horizontal axis so you can compare them.</p></div>
         <div class="checks" style="margin-top:6px"><label><input type="checkbox" id="dmean">Show mean (x̄) in green</label><label><input type="checkbox" id="dmed">Show median (M) in red</label></div>
         <div class="row" style="margin-top:8px"><button id="dotclear">Clear selection</button></div>
         <p class="small" id="dotinfo"></p></div>
@@ -1230,8 +1235,8 @@ function drawGraph(){
   const t=$('gtype').value;
   if(t==='box'&&!$('ggroup').value){const sc=boxCols();if(sc.length) $('gcol').value=sc[0];}
   const c=+$('gcol').value;
-  const hm=hMulti();$('hcolbox').hidden=!hm;$('ggrpwrap').hidden=hm;if(hm&&$('ggroup').value!=='')$('ggroup').value='';
-  $('gcolrow').hidden=(t==='ts'||(t==='box'&&!$('ggroup').value)||hm);
+  const hm=hMulti(),dm=dMulti();$('hcolbox').hidden=!hm;$('dcolbox').hidden=!dm;$('ggrpwrap').hidden=hm||dm;if((hm||dm)&&$('ggroup').value!=='')$('ggroup').value='';
+  $('gcolrow').hidden=(t==='ts'||(t==='box'&&!$('ggroup').value)||hm||dm);
   $('bcolbox').hidden=!!$('ggroup').value;
   $('hstackrow').hidden=!(t==='hist'&&$('ggroup').value!=='');
   placeGroup(t);
@@ -1244,6 +1249,11 @@ function drawGraph(){
     const cs=histCols();window.lastHot=null;window.lastSc=null;window.lastBins=null;
     if(cs.length<2){w.innerHTML='<div class="empty">Select 2 or more columns to plot.</div>';return;}
     const f=gHistCols(cs);w.innerHTML=f.err?`<div class="empty">${f.err}</div>`:f.svg;cap.textContent=f.err?'':(f.cap||'');return;
+  }
+  if(dm){
+    const cs=dotCols();window.lastHot=null;window.lastSc=null;window.lastBins=null;
+    if(cs.length<2){w.innerHTML='<div class="empty">Select 2 or more columns to plot.</div>';return;}
+    const f=gDotCols(cs);w.innerHTML=f.err?`<div class="empty">${f.err}</div>`:f.svg;cap.textContent=f.err?'':(f.cap||'');return;
   }
   if(t!=='ts'&&!v.length){w.innerHTML='<div class="empty">Choose a column that has numbers in it.</div>';return;}
   const f=t==='ts'?gTs():{hist:gHist,box:gBox,stem:gStem,dot:gDot,qq:gQQ}[t](v,names[c]);
@@ -1734,8 +1744,15 @@ function setupSc(p,g,cv){
 }
 $('mkgraph').onclick=async()=>{
   const ge=$('gerr');
-  if($('ggroup').value!==''&&!hMulti()){await makeGrouped(ge);return;}
+  if($('ggroup').value!==''&&!hMulti()&&!dMulti()){await makeGrouped(ge);return;}
   drawGraph();
+  if(dMulti()){
+    const bad=$('gwrap').querySelector('.empty');if(bad){ge.textContent=bad.textContent;return;}
+    const cs=dotCols(),f=gDotCols(cs);GS=SCHEMES[$('gcolor').value]||SCHEMES.purple;
+    try{const g={title:`Dot plots of ${cs.map(i=>names[i]).join(', ').slice(0,70)}`,cap:f.cap,edit:snapGraph(),svg:f.svg,gh:f.gh};makePop(g,await pngCanvas(g));ge.textContent='Opened. The dot plots share one horizontal axis.';}
+    catch(e){ge.textContent='The graph could not be drawn. Please try again.';}
+    return;
+  }
   if(hMulti()){
     const bad=$('gwrap').querySelector('.empty');if(bad){ge.textContent=bad.textContent;return;}
     const cs=histCols(),edit=snapGraph(),batch=++batchN;GS=SCHEMES[$('gcolor').value]||SCHEMES.purple;
@@ -1996,6 +2013,20 @@ $('hA').onclick=()=>{for(let i=0;i<COLS;i++)hSel[i]=isQuant(i);fillHistChecks();
 $('hN').onclick=()=>{hSel.fill(false);fillHistChecks();drawGraph();};
 $('hmulti').addEventListener('change',()=>{if($('hmulti').checked){if(!histCols().length){const c=$('gcol').value;if(c!=='')hSel[+c]=true;}fillHistChecks();}});
 (window.colHooks=window.colHooks||[]).push(()=>{if($('hcolchecks'))fillHistChecks();});
+var dSel=Array(COLS).fill(false);
+const dMulti=()=>$('gtype').value==='dot'&&$('dmulti').checked;
+function dotCols(){return [...Array(COLS).keys()].filter(i=>dSel[i]&&isQuant(i)&&colVals(i).length);}
+function fillDotChecks(){
+  for(let i=0;i<COLS;i++)if(dSel[i]&&!isQuant(i))dSel[i]=false;
+  const L=names.map((n,i)=>isQuant(i)?`<label><input type="checkbox" data-i="${i}"${dSel[i]?' checked':''}>${E(n)}</label>`:'').join('');
+  $('dcolchecks').innerHTML=L||'<span class="small">No columns with numbers yet.</span>';
+}
+$('dcolchecks').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;dSel[+i]=e.target.checked;});
+$('dA').onclick=()=>{for(let i=0;i<COLS;i++)dSel[i]=isQuant(i);fillDotChecks();drawGraph();};
+$('dN').onclick=()=>{dSel.fill(false);fillDotChecks();drawGraph();};
+$('dmulti').addEventListener('change',()=>{if($('dmulti').checked){if(!dotCols().length){const c=$('gcol').value;if(c!=='')dSel[+c]=true;}fillDotChecks();}});
+(window.colHooks=window.colHooks||[]).push(()=>{if($('dcolchecks'))fillDotChecks();});
+function gDotCols(cs){return gDotStack(cs.map(i=>[names[i],colVals(i)]),hAxis(cs));}
 const hAxis=cs=>{const j=cs.map(i=>names[i]).join(', ');return j.length<=50?j:'Values';};
 function gHistCols(cs){return gHistStack(cs.map(i=>[names[i],colVals(i)]),hAxis(cs));}
 
@@ -2078,8 +2109,8 @@ var editTarget=null;
 const snapC=el=>{const s={};el.querySelectorAll('input,select').forEach(e=>{if(e.id)s[e.id]=e.type==='checkbox'?e.checked:e.value;});return s;};
 const applyC=s=>Object.entries(s).forEach(([id,v])=>{const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=v;else e.value=v;});
 function snapGraph(){
-  const s=snapC($('gopts')),bs=[...bSel],bm=[...bManual],tsA=[...tSel],tmA=[...tManual],gt=$('gtype').value,hs=[...hSel];
-  return {sec:'gopts',title:TYPES[gt],gt,restore(){applyC(s);bs.forEach((v,i)=>bSel[i]=v);bm.forEach((v,i)=>bManual[i]=v);fillBoxChecks();hs.forEach((v,i)=>hSel[i]=v);fillHistChecks();tsA.forEach((v,i)=>tSel[i]=v);tmA.forEach((v,i)=>tManual[i]=v);fillTsChecks();}};
+  const s=snapC($('gopts')),bs=[...bSel],bm=[...bManual],tsA=[...tSel],tmA=[...tManual],gt=$('gtype').value,hs=[...hSel],ds=[...dSel];
+  return {sec:'gopts',title:TYPES[gt],gt,restore(){applyC(s);bs.forEach((v,i)=>bSel[i]=v);bm.forEach((v,i)=>bManual[i]=v);fillBoxChecks();hs.forEach((v,i)=>hSel[i]=v);fillHistChecks();ds.forEach((v,i)=>dSel[i]=v);fillDotChecks();tsA.forEach((v,i)=>tSel[i]=v);tmA.forEach((v,i)=>tManual[i]=v);fillTsChecks();}};
 }
 function snapBins(){
   const s=snapC($('binopts'));
@@ -3970,13 +4001,21 @@ function discCustomCalc(pairs,mode,a,b,d){
     const grid=`<table class="avgrid gfbox"><thead><tr><th>Group name</th><th>Mean</th><th>Standard deviation</th><th>Sample size</th></tr></thead><tbody>${defs.map((df,i)=>`<tr id="av-r${i+1}"${i>=3?' hidden':''}><td><input type="text" id="av-g${i+1}" value="${df[0]}" aria-label="Group ${i+1} name"></td><td><input type="number" step="any" id="av-m${i+1}" value="${df[1]}" aria-label="Group ${i+1} mean"></td><td><input type="number" step="any" min="0" id="av-s${i+1}" value="${df[2]}" aria-label="Group ${i+1} standard deviation"></td><td><input type="number" step="1" min="2" id="av-n${i+1}" value="${df[3]}" aria-label="Group ${i+1} sample size"></td></tr>`).join('')}</tbody></table>`;
     const body=`<fieldset class="srcset"><legend>Where are the data?</legend>
       <label><input type="radio" name="av-src" value="sum" checked>Summarized data: type the mean, standard deviation and sample size of each group</label>
-      <label><input type="radio" name="av-src" value="col">Column data from the main spreadsheet (each checked column is one group)</label></fieldset>
+      <label><input type="radio" name="av-src" value="col">Column data from the main spreadsheet (each checked column is one group)</label>
+      <label><input type="radio" name="av-src" value="stk">Values in one column and groups in another column of the main spreadsheet</label></fieldset>
       <div id="av-sum"><div class="cl"><label for="av-k">Number of groups</label>${dsel('av-k',2,AVMAX,3)}</div>${grid}</div>
-      <div id="av-col" hidden><p class="small" style="margin:0 0 4px">Check the columns to compare.</p><div id="av-colbox" class="checks"></div></div>`+ALPHA('av')
+      <div id="av-col" hidden><p class="small" style="margin:0 0 4px">Check the columns to compare.</p><div id="av-colbox" class="checks"></div></div>
+      <div id="av-stk" hidden><div class="cl"><label for="av-vc">Column of values</label><select id="av-vc"></select></div><div class="cl"><label for="av-gc">Column of groups</label><select id="av-gc"></select></div><p class="small" id="av-ginfo" style="margin:0 0 4px">Each category in the groups column is one group.</p></div>`+ALPHA('av')
       +`<p class="small" style="margin:6px 0">The test uses F = MSB / MSW, the variation between the group means divided by the variation within the groups.</p>`;
     const sync=()=>{
-      const col=document.querySelector('input[name="av-src"]:checked').value==='col';
-      $('av-sum').hidden=col;$('av-col').hidden=!col;
+      const src=document.querySelector('input[name="av-src"]:checked').value,col=src==='col',stk=src==='stk';
+      $('av-sum').hidden=src!=='sum';$('av-col').hidden=!col;$('av-stk').hidden=!stk;
+      if(stk){const has=colsWithData(),sig=has.join(',')+'|'+has.map(c=>names[c]).join('|'),vs=$('av-vc'),gs=$('av-gc');
+        if(vs.dataset.sig!==sig){const ov=vs.value,og=gs.value,first=vs.dataset.sig===undefined;vs.dataset.sig=sig;
+          const q=has.filter(c=>isQuant(c)),ct=has.filter(c=>!isQuant(c));
+          vs.innerHTML=q.map(c=>`<option value="${c}">${E(names[c])}</option>`).join('');gs.innerHTML=has.map(c=>`<option value="${c}">${E(names[c])}</option>`).join('');
+          if(!first&&[...vs.options].some(o=>o.value===ov))vs.value=ov;
+          if(!first&&[...gs.options].some(o=>o.value===og))gs.value=og;else{const nc=c=>new Set(data.map(r=>String(r[c]).trim()).filter(t=>t!=='')).size,ok=ct.find(c=>nc(c)>=2&&nc(c)<=20);if(ok!==undefined)gs.value=String(ok);else if(ct.length)gs.value=String(ct[0]);}}}
       const kk=+$('av-k').value;for(let i=1;i<=AVMAX;i++)$('av-r'+i).hidden=i>kk;
       if(col){const has=colsWithData(),box=$('av-colbox'),sig=has.join(',')+'|'+has.map(c=>names[c]).join('|');
         if(box.dataset.sig!==sig){const on=new Set([...box.querySelectorAll('input:checked')].map(x=>x.value)),first=box.dataset.sig===undefined;box.dataset.sig=sig;
@@ -3991,6 +4030,17 @@ function discCustomCalc(pairs,mode,a,b,d){
           if(!(s>=0))return {err:`Enter the standard deviation for ${nm} as 0 or more.`};
           if(!(Number.isInteger(n)&&n>=2))return {err:`Enter the sample size for ${nm} as a whole number of at least 2.`};
           g.push({name:nm,n,mean:m,sd:s});}
+      }else if(document.querySelector('input[name="av-src"]:checked').value==='stk'){
+        const vc=$('av-vc').value,gc=$('av-gc').value;$('av-ginfo').textContent='Each category in the groups column is one group.';
+        if(vc===''||gc==='')return {err:'Choose a column of values and a column of groups.'};
+        if(vc===gc)return {err:'Choose two different columns: one of values and one of groups.'};
+        const m=new Map();
+        data.forEach(r=>{const g=String(r[+gc]).trim(),v=String(r[+vc]).trim();if(g===''||!isNum(v))return;if(!m.has(g))m.set(g,[]);m.get(g).push(Number(v));});
+        const ks=sortKeys([...m.keys()]);
+        if(ks.length<2)return {err:'The groups column needs at least two categories with values.'};
+        if(ks.length>20)return {err:`The groups column has ${ks.length} categories. Choose a column with 20 or fewer groups.`};
+        $('av-ginfo').textContent=`${ks.length} groups: ${ks.join(', ').slice(0,200)}.`;
+        for(const k of ks){const a=m.get(k);if(a.length<2)return {err:`The group ${k} needs at least 2 values.`};const r=msd(a);g.push({name:k,n:r.n,mean:r.mean,sd:r.sd});}
       }else{
         const cs=[...document.querySelectorAll('#av-colbox input:checked')].map(x=>+x.value);
         if(cs.length<2)return {err:'Check at least two columns to compare.'};
@@ -4176,7 +4226,7 @@ function discCustomCalc(pairs,mode,a,b,d){
       const small=E_.flat().filter(v=>v<5),warn=small.length?`Condition not met: ${small.length} of ${r*c} expected counts ${small.length===1?'is':'are'} below 5 (smallest = ${fmtX(Math.min(...E_.flat()),2)}). The chi-square approximation may be unreliable. Consider combining categories.`:'';
       const ind=$('gi-type').value==='ind';
       const summary=[['Null hypothesis H₀',ind?'The two variables are independent (not associated)':'The distribution of the column variable is the same in every row group'],['Alternative hypothesis H_A',ind?'The two variables are associated (not independent)':'The distribution of the column variable is different for at least one row group'],['Significance level α',cfx(al)],['Test statistic','χ² = Σ (O − E)² / E'],['Table size',`${r} rows by ${c} columns`],['Sample size n',String(N)]];
-      return Object.assign(chiFig(chi,df,cut),{pv,summary,html,warn,popTable:{head:hd,rows:pop,wrap:true},prePop:['Table cells show observed count (expected count).',`χ² = ${fmtX(chi,d)}, df = ${df}, P-value = ${fmtP(pv,d)}, Cramér’s V = ${fmtX(V,4)}`],side:'right',
+      return Object.assign(chiFig(chi,df,cut),{pv,summary,html,warn,popTable:{head:hd,rows:pop,wrap:true},popTable2:{title:'Chi-square test results',head:['n','Degrees of freedom','Test statistic χ²','P-value','Cramér’s V'],rows:[[String(N),String(df),fmtX(chi,d),fmtP(pv,d),fmtX(V,4)]]},prePop:['Table cells show observed count (expected count).'],side:'right',
         note:`The conditions are random sampling (or random assignment) and every expected count at least 5. Cramér’s V measures the strength of the association from 0 (none) to 1 (perfect). A significant result shows that ${ind?'the variables are associated':'the groups differ'}; the contributions table shows which cells differ most from what H₀ predicts.`,
         decision:mkDecV(rej,pv,al,chi,{lo:0,hi:cut},'right',d,ind?'the two variables are associated':'the distribution of the column variable is different for at least one row group','χ²')});
     },'Test of Independence or Homogeneity Results',{pre:sync});
