@@ -43,7 +43,7 @@
   <h1>Investigate One-way ANOVA</h1>
   <p class="sim-goes">Goes with <a href="../../chapter-11/section-11-4.html">Section 11.4 One-way Analysis of Variance (ANOVA)</a></p>
 </header>
-<p class="sim-intro">Two samples come from normal populations with the same variance. Drag each group’s mean left or right; its data values move with it, so its spread stays the same. Watch what happens to the combined data, MSG, MSE, the <i>F</i> statistic and the P-value.</p>
+<p class="sim-intro">Two small samples come from normal populations with the same variance. Drag each group’s mean left or right; its data values move with it, so its spread stays the same. Watch what happens to the combined data, MSG, MSE, the <i>F</i> statistic and the P-value.</p>
 
 <section class="sim" aria-label="Investigate One-way ANOVA">
   <div class="howto">
@@ -100,9 +100,11 @@
   let raw = [[], []], shift = [0, 0];
   function newData(){
     for (;;){
-      raw = [0, 1].map(() => { const n = 10 + Math.floor(Math.random() * 3); return Array.from({length: n}, () => Math.round(randn() * 4.5)); });
+      // 5 to 7 values in each group, about 12 in all
+      const n1 = 5 + Math.floor(Math.random() * 3), n2 = Math.max(5, Math.min(7, 12 - n1 + Math.floor(Math.random() * 3) - 1));
+      raw = [n1, n2].map(n => Array.from({length: n}, () => Math.round(randn() * 4.5)));
       const s = raw.map(a => Math.sqrt(vari(a))), span = raw.map(a => Math.max(...a) - Math.min(...a));
-      if (Math.min(...s) >= 3.4 && Math.max(...s) <= 5.6 && Math.max(...s) / Math.min(...s) < 1.35 && Math.max(...span) <= 22) break;
+      if (Math.min(...s) >= 3.2 && Math.max(...s) <= 5.8 && Math.max(...s) / Math.min(...s) < 1.4 && Math.max(...span) <= 22) break;
     }
     // start with the means close together, so F is near 1
     shift = [Math.round(59 - mean(raw[0])), Math.round(61 - mean(raw[1]))];
@@ -160,8 +162,8 @@
     const l1 = v[0].map(x => [x, RED]), l2 = v[1].map(x => [x, BLUE]);
     const l3 = l1.concat(l2).sort((a, b) => a[0] - b[0] || (a[1] === RED ? -1 : 1));
     // keep the rows the same height while dragging, so nothing below jumps
-    const rg = Math.max(3, stack(raw[0].map(x => [x])), stack(raw[1].map(x => [x])));
-    const rc = Math.max(5, stack(raw[0].concat(raw[1]).map(x => [x])) + 1, stack(l3));
+    const rg = Math.max(2, stack(raw[0].map(x => [x])), stack(raw[1].map(x => [x])));
+    const rc = Math.max(4, stack(raw[0].concat(raw[1]).map(x => [x])) + 1, stack(l3));
     if (!last.rc || rc > last.rc || last.fresh) last.rc = rc;
     plot($('p1'), l1, mean(v[0]), RED, rg, 'Group 1');
     plot($('p2'), l2, mean(v[1]), BLUE, rg, 'Group 2');
