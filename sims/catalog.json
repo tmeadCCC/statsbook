@@ -148,7 +148,7 @@
    "sections": [
     "11.4"
    ],
-   "blurb": "Drag the means of two small groups (red and blue, 5 to 7 values each) left or right. Each group's variance stays the same, but the combined data spread out as the means separate, and MSG, MSE, the F statistic and the P-value change with them. Open the data in STATBELT to run the test yourself.",
+   "blurb": "Drag the means of two small groups (red and blue, 5 to 7 values each) left or right. Each group's variance stays the same, but the combined data spread out as the means separate, and MSB, MSW, the F statistic and the P-value change with them. Open the data in STATBELT to run the test yourself.",
    "statbelt": true
   }
  ]

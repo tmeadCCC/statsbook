@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Investigate One-way ANOVA – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Drag the means of two groups apart and together and watch the combined variance, MSG, MSE, the F statistic and the P-value change.">
+<meta name="description" content="Drag the means of two groups apart and together and watch the combined variance, MSB, MSW, the F statistic and the P-value change.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../sim.css">
 <style>
@@ -43,7 +43,7 @@
   <h1>Investigate One-way ANOVA</h1>
   <p class="sim-goes">Goes with <a href="../../chapter-11/section-11-4.html">Section 11.4 One-way Analysis of Variance (ANOVA)</a></p>
 </header>
-<p class="sim-intro">Two small samples come from normal populations with the same variance. Drag each group’s mean left or right; its data values move with it, so its spread stays the same. Watch what happens to the combined data, MSG, MSE, the <i>F</i> statistic and the P-value.</p>
+<p class="sim-intro">Two small samples come from normal populations with the same variance. Drag each group’s mean left or right; its data values move with it, so its spread stays the same. Watch what happens to the combined data, MSB, MSW, the <i>F</i> statistic and the P-value.</p>
 
 <section class="sim" aria-label="Investigate One-way ANOVA">
   <div class="howto">
@@ -54,7 +54,7 @@
   <div class="grp"><svg id="p2" class="drag" tabindex="0" role="slider" aria-label="Group 2 mean. Use the arrow keys to move it."></svg><div class="st g2" id="s2"></div></div>
   <div class="grp"><svg id="p3" role="img" aria-label="Dot plot of the combined data"></svg><div class="st g3" id="s3"></div></div>
   <table class="av" aria-live="polite"><caption class="vh">One-way ANOVA</caption>
-    <thead><tr><th>MSG</th><th>MSE</th><th><i>F</i> statistic</th><th>P-value</th></tr></thead>
+    <thead><tr><th>MSB</th><th>MSW</th><th><i>F</i> statistic</th><th>P-value</th></tr></thead>
     <tbody><tr><td id="msg"></td><td id="mse"></td><td id="f" class="big"></td><td id="p" class="big"></td></tr></tbody>
   </table>
   <div class="sim-statbelt">
@@ -65,7 +65,7 @@
 
 <aside class="sim-notice">
   <p class="t">What to notice</p>
-  <p>When the two means are close, the combined data have about the same variation as each group, so MSG is close to MSE, the <i>F</i> statistic is close to 1 and the P-value is large. Drag the means apart: each group’s variance stays the same, but the combined data spread out, MSG grows much larger than MSE, the <i>F</i> statistic grows and the P-value gets small. That is how one-way ANOVA uses variance to test whether means are different.</p>
+  <p>When the two means are close, the combined data have about the same variation as each group, so MSB is close to MSW, the <i>F</i> statistic is close to 1 and the P-value is large. Drag the means apart: each group’s variance stays the same, but the combined data spread out, MSB grows much larger than MSW, the <i>F</i> statistic grows and the P-value gets small. That is how one-way ANOVA uses variance to test whether means are different.</p>
 </aside>
 <p class="sim-back"><a href="../index.html">All simulations and games</a></p>
 </main></div>
@@ -172,12 +172,12 @@
     [0, 1].forEach(g => { const s = $('p' + (g + 1)); s.setAttribute('aria-valuenow', f1(mean(v[g]))); s.setAttribute('aria-valuetext', 'mean ' + f1(mean(v[g]))); s.setAttribute('aria-valuemin', LO); s.setAttribute('aria-valuemax', HI); });
     // one-way ANOVA with k = 2 groups
     const n1 = v[0].length, n2 = v[1].length, N = n1 + n2, m = mean(all), m1 = mean(v[0]), m2 = mean(v[1]);
-    const MSG = (n1 * (m1 - m) ** 2 + n2 * (m2 - m) ** 2) / 1;
-    const MSE = ((n1 - 1) * vari(v[0]) + (n2 - 1) * vari(v[1])) / (N - 2);
-    const F = MSG / MSE, P = fUpper(F, 1, N - 2);
-    $('msg').textContent = f2(MSG); $('mse').textContent = f2(MSE); $('f').textContent = f2(F);
+    const MSB = (n1 * (m1 - m) ** 2 + n2 * (m2 - m) ** 2) / 1;
+    const MSW = ((n1 - 1) * vari(v[0]) + (n2 - 1) * vari(v[1])) / (N - 2);
+    const F = MSB / MSW, P = fUpper(F, 1, N - 2);
+    $('msg').textContent = f2(MSB); $('mse').textContent = f2(MSW); $('f').textContent = f2(F);
     $('p').textContent = P < 0.0001 ? '< 0.0001' : P.toFixed(4);
-    window.__state = () => ({n1, n2, m1, m2, v1: vari(v[0]), v2: vari(v[1]), vAll: vari(all), MSG, MSE, F, P, shift: shift.slice()});
+    window.__state = () => ({n1, n2, m1, m2, v1: vari(v[0]), v2: vari(v[1]), vAll: vari(all), MSB, MSW, F, P, shift: shift.slice()});
   }
 
   /* ---------- dragging ---------- */
