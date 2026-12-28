@@ -140,6 +140,16 @@
    ],
    "blurb": "Slide the sample size n from 1 to 100 and the confidence level from 70% to 99% and watch a confidence interval for a mean (x̄ = 50, s = 10) shrink or grow on a fixed scale.",
    "statbelt": false
+  },
+  {
+   "id": "anova",
+   "title": "Investigate One-way ANOVA",
+   "kind": "Interactive",
+   "sections": [
+    "11.4"
+   ],
+   "blurb": "Drag the means of two groups (red and blue) left or right. Each group's variance stays the same, but the combined data spread out as the means separate, and MSG, MSE, the F statistic and the P-value change with them.",
+   "statbelt": false
   }
  ]
 }

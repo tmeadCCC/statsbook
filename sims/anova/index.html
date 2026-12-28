@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Investigate One-way ANOVA – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Drag the means of two groups apart and together and watch the combined variance, MSG, MSE, the F statistic and the P-value change.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sim.css">
+<style>
+/* page-specific styles for this simulation */
+.howto{margin:0 0 .5rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;justify-content:space-between}
+.howto p{margin:0;color:var(--muted)}
+.howto p b{color:var(--ink)}
+.howto .btn{min-height:38px;padding:.45rem .8rem}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) 9.6rem;gap:.2rem .8rem;align-items:center;border-top:1px solid #eef0f4;padding:.15rem 0}
+.grp:first-of-type{border-top:0}
+.grp svg{display:block;width:100%;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.grp svg.drag{cursor:grab}
+.grp svg.drag.on{cursor:grabbing}
+.grp svg:focus{outline:none}
+.grp svg:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.st{font-variant-numeric:tabular-nums;font-size:.92rem;line-height:1.35;border-left:4px solid var(--c);background:var(--t);padding:.3rem .55rem;border-radius:0 6px 6px 0}
+.st .h{font-weight:700;color:var(--c)}
+.st i{font-family:var(--serif)}
+.st span{white-space:nowrap}
+.g1{--c:#C8312B;--t:#FBEDEC}.g2{--c:#2F6FD0;--t:#EAF1FB}.g3{--c:#7030A0;--t:#F3ECFA}
+.av{margin:.55rem 0 0;max-width:30rem}
+.av td{text-align:center!important;font-weight:400!important;font-size:1.02rem}
+.av td.big{font-weight:700!important}
+@media (max-width:600px){
+  .grp{grid-template-columns:1fr;gap:0}
+  .st{display:flex;flex-wrap:wrap;gap:0 .8rem;font-size:.86rem;padding:.15rem .5rem}
+  .st .h{width:auto}
+  .st .lw,.st br{display:none}
+  .av{max-width:none}
+}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>Investigate One-way ANOVA</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main>
+<header class="sim-head">
+  <p class="sim-kind">Interactive</p>
+  <h1>Investigate One-way ANOVA</h1>
+  <p class="sim-goes">Goes with <a href="../../chapter-11/section-11-4.html">Section 11.4 One-way Analysis of Variance (ANOVA)</a></p>
+</header>
+<p class="sim-intro">Two samples come from normal populations with the same variance. Drag each group’s mean left or right; its data values move with it, so its spread stays the same. Watch what happens to the combined data, MSG, MSE, the <i>F</i> statistic and the P-value.</p>
+
+<section class="sim" aria-label="Investigate One-way ANOVA">
+  <div class="howto">
+    <p><b>Drag the red and blue groups</b> left or right by their triangles or dots.</p>
+    <button class="btn alt" id="new">New samples</button>
+  </div>
+  <div class="grp"><svg id="p1" class="drag" tabindex="0" role="slider" aria-label="Group 1 mean. Use the arrow keys to move it."></svg><div class="st g1" id="s1"></div></div>
+  <div class="grp"><svg id="p2" class="drag" tabindex="0" role="slider" aria-label="Group 2 mean. Use the arrow keys to move it."></svg><div class="st g2" id="s2"></div></div>
+  <div class="grp"><svg id="p3" role="img" aria-label="Dot plot of the combined data"></svg><div class="st g3" id="s3"></div></div>
+  <table class="av" aria-live="polite"><caption class="vh">One-way ANOVA</caption>
+    <thead><tr><th>MSG</th><th>MSE</th><th><i>F</i> statistic</th><th>P-value</th></tr></thead>
+    <tbody><tr><td id="msg"></td><td id="mse"></td><td id="f" class="big"></td><td id="p" class="big"></td></tr></tbody>
+  </table>
+</section>
+
+<aside class="sim-notice">
+  <p class="t">What to notice</p>
+  <p>When the two means are close, the combined data have about the same variation as each group, so MSG is close to MSE, the <i>F</i> statistic is close to 1 and the P-value is large. Drag the means apart: each group’s variance stays the same, but the combined data spread out, MSG grows much larger than MSE, the <i>F</i> statistic grows and the P-value gets small. That is how one-way ANOVA uses variance to test whether means are different.</p>
+</aside>
+<p class="sim-back"><a href="../index.html">All simulations and games</a></p>
+</main></div>
+<script src="../sim.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const RED = '#C8312B', BLUE = '#2F6FD0', PURPLE = '#7030A0', AXIS = '#222';
+  const LO = 35, HI = 85;                     // the axis
+  const COL = [RED, BLUE];
+
+  /* F-distribution right tail through the regularized incomplete beta function */
+  function lgamma(x){ const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5];
+    let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y; return -t + Math.log(2.5066282746310005 * ser / x); }
+  function betacf(a, b, x){ let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d;
+    for (let m = 1; m <= 300; m++){ const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; }
+    return h; }
+  function ibeta(a, b, x){ if (x <= 0) return 0; if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+  const fUpper = (f, d1, d2) => f <= 0 ? 1 : ibeta(d2 / 2, d1 / 2, d2 / (d2 + d1 * f));   // P(F > f)
+
+  function randn(){ let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const vari = a => { const m = mean(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1); };
+  const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+
+  /* raw[g] are whole numbers around 0; the group's values are raw + shift[g] */
+  let raw = [[], []], shift = [0, 0];
+  function newData(){
+    for (;;){
+      raw = [0, 1].map(() => { const n = 10 + Math.floor(Math.random() * 3); return Array.from({length: n}, () => Math.round(randn() * 4.5)); });
+      const s = raw.map(a => Math.sqrt(vari(a))), span = raw.map(a => Math.max(...a) - Math.min(...a));
+      if (Math.min(...s) >= 3.4 && Math.max(...s) <= 5.6 && Math.max(...s) / Math.min(...s) < 1.35 && Math.max(...span) <= 22) break;
+    }
+    // start with the means close together, so F is near 1
+    shift = [Math.round(59 - mean(raw[0])), Math.round(61 - mean(raw[1]))];
+    shift = shift.map((s, g) => clampShift(g, s));
+    render();
+  }
+  function clampShift(g, s){ const a = raw[g]; return Math.max(LO + 1 - Math.min(...a), Math.min(HI - 1 - Math.max(...a), s)); }
+  const vals = g => raw[g].map(x => x + shift[g]);
+
+  /* ---------- drawing ---------- */
+  let W = 600, R = 5, plotL = 10, plotR = 10;
+  const X = v => plotL + (v - LO) / (HI - LO) * (W - plotL - plotR);
+  const unit = () => (W - plotL - plotR) / (HI - LO);
+  function sizes(){
+    W = Math.max(280, Math.round($('p1').getBoundingClientRect().width || 600));
+    R = Math.max(2.8, Math.min(5.6, unit() * .46));
+  }
+  function axis(y){
+    let s = `<line x1="${X(LO) - 4}" x2="${X(HI) + 4}" y1="${y}" y2="${y}" stroke="${AXIS}" stroke-width="1.6"/>`;
+    const lab = W < 420 ? 10 : 5;
+    for (let v = LO; v <= HI; v += 5){
+      s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y - 3}" y2="${y + 4}" stroke="${AXIS}"/>`;
+      if (v % lab === 0) s += `<text x="${X(v)}" y="${y + 27}" text-anchor="middle" font-size="12.5" fill="#333">${v}</text>`;
+    }
+    return s;
+  }
+  function dots(list, y0){     // list of [value, colour]; stacked upward from y0
+    const k = new Map(); let s = '';
+    list.forEach(([v, c]) => { const i = k.get(v) || 0; k.set(v, i + 1);
+      s += `<circle cx="${X(v)}" cy="${y0 - R - 1.5 - i * (2 * R + 1.2)}" r="${R}" fill="${c}"/>`; });
+    return {s, top: Math.max(1, ...k.values())};
+  }
+  function marker(m, yTop, yAxis, c, label, big){
+    const x = X(m), t = 6;
+    return `<line x1="${x}" x2="${x}" y1="${yTop}" y2="${yAxis}" stroke="${c}" stroke-width="2.2" stroke-dasharray="5 3"/>` +
+      `<path d="M${x} ${yAxis}L${x - t} ${yAxis + 2 * t - 1}L${x + t} ${yAxis + 2 * t - 1}Z" fill="${c}" stroke="#fff" stroke-width="1"/>` +
+      `<text x="${Math.min(Math.max(x, 70), W - 70)}" y="${yTop - 4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${label}</text>`;
+  }
+  function plot(svg, list, m, c, rows, title){
+    const H = 22 + rows * (2 * R + 1.2) + 32, yA = H - 32;
+    let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;   // so the whole row can be grabbed
+    s += axis(yA) + dots(list, yA).s + marker(m, 18, yA, c, title + ':  x̄ = ' + f1(m));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = s;
+  }
+  function stack(list){ const k = new Map(); list.forEach(([v]) => k.set(v, (k.get(v) || 0) + 1)); return Math.max(1, ...k.values()); }
+  function statBox(el, name, a){
+    const v = vari(a);
+    el.innerHTML = `<span class="h">${name}</span> <span><i>n</i> = ${a.length}</span><br class="w"> <span><span class="lw">Variance </span><i>s</i>² = ${f2(v)}</span><br class="w"> <span><span class="lw">Std. dev. </span><i>s</i> = ${f2(Math.sqrt(v))}</span>`;
+  }
+
+  let last = {};
+  function render(){
+    sizes();
+    const v = [vals(0), vals(1)], all = v[0].concat(v[1]);
+    const l1 = v[0].map(x => [x, RED]), l2 = v[1].map(x => [x, BLUE]);
+    const l3 = l1.concat(l2).sort((a, b) => a[0] - b[0] || (a[1] === RED ? -1 : 1));
+    // keep the rows the same height while dragging, so nothing below jumps
+    const rg = Math.max(3, stack(raw[0].map(x => [x])), stack(raw[1].map(x => [x])));
+    const rc = Math.max(5, stack(raw[0].concat(raw[1]).map(x => [x])) + 1, stack(l3));
+    if (!last.rc || rc > last.rc || last.fresh) last.rc = rc;
+    plot($('p1'), l1, mean(v[0]), RED, rg, 'Group 1');
+    plot($('p2'), l2, mean(v[1]), BLUE, rg, 'Group 2');
+    plot($('p3'), l3, mean(all), PURPLE, last.rc, 'Combined');
+    statBox($('s1'), 'Group 1', v[0]); statBox($('s2'), 'Group 2', v[1]); statBox($('s3'), 'Combined', all);
+    [0, 1].forEach(g => { const s = $('p' + (g + 1)); s.setAttribute('aria-valuenow', f1(mean(v[g]))); s.setAttribute('aria-valuetext', 'mean ' + f1(mean(v[g]))); s.setAttribute('aria-valuemin', LO); s.setAttribute('aria-valuemax', HI); });
+    // one-way ANOVA with k = 2 groups
+    const n1 = v[0].length, n2 = v[1].length, N = n1 + n2, m = mean(all), m1 = mean(v[0]), m2 = mean(v[1]);
+    const MSG = (n1 * (m1 - m) ** 2 + n2 * (m2 - m) ** 2) / 1;
+    const MSE = ((n1 - 1) * vari(v[0]) + (n2 - 1) * vari(v[1])) / (N - 2);
+    const F = MSG / MSE, P = fUpper(F, 1, N - 2);
+    $('msg').textContent = f2(MSG); $('mse').textContent = f2(MSE); $('f').textContent = f2(F);
+    $('p').textContent = P < 0.0001 ? '< 0.0001' : P.toFixed(4);
+    window.__state = () => ({n1, n2, m1, m2, v1: vari(v[0]), v2: vari(v[1]), vAll: vari(all), MSG, MSE, F, P, shift: shift.slice()});
+  }
+
+  /* ---------- dragging ---------- */
+  [0, 1].forEach(g => {
+    const svg = $('p' + (g + 1));
+    let x0 = null, s0 = 0;
+    const px = e => { const r = svg.getBoundingClientRect(); return (e.clientX - r.left) * W / r.width; };
+    svg.addEventListener('pointerdown', e => { x0 = px(e); s0 = shift[g]; svg.setPointerCapture(e.pointerId); svg.classList.add('on'); e.preventDefault(); });
+    svg.addEventListener('pointermove', e => {
+      if (x0 == null) return;
+      const s = clampShift(g, s0 + Math.round((px(e) - x0) / unit()));
+      if (s !== shift[g]){ shift[g] = s; render(); }
+    });
+    const up = () => { x0 = null; svg.classList.remove('on'); };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    svg.addEventListener('keydown', e => {
+      const d = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1}[e.key];
+      if (!d) return; e.preventDefault();
+      shift[g] = clampShift(g, shift[g] + d * (e.shiftKey ? 5 : 1)); render();
+    });
+  });
+  $('new').addEventListener('click', () => { last.fresh = true; newData(); last.fresh = false; });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 60); });
+  if (new URLSearchParams(location.search).has('selftest')) window.__set = (a, b) => { shift = [clampShift(0, a), clampShift(1, b)]; render(); };
+  last.fresh = true; newData(); last.fresh = false;
+})();
+</script>
+</body></html>
