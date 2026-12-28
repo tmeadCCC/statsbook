@@ -148,8 +148,8 @@
    "sections": [
     "11.4"
    ],
-   "blurb": "Drag the means of two groups (red and blue) left or right. Each group's variance stays the same, but the combined data spread out as the means separate, and MSG, MSE, the F statistic and the P-value change with them.",
-   "statbelt": false
+   "blurb": "Drag the means of two groups (red and blue) left or right. Each group's variance stays the same, but the combined data spread out as the means separate, and MSG, MSE, the F statistic and the P-value change with them. Open the data in STATBELT to run the test yourself.",
+   "statbelt": true
   }
  ]
 }

@@ -23,6 +23,8 @@
 .st span{white-space:nowrap}
 .g1{--c:#C8312B;--t:#FBEDEC}.g2{--c:#2F6FD0;--t:#EAF1FB}.g3{--c:#7030A0;--t:#F3ECFA}
 .av{margin:.55rem 0 0;max-width:30rem}
+.sim-statbelt{margin-top:.6rem;padding-top:.6rem}
+.sim-statbelt .btn{min-height:38px;padding:.45rem .8rem}
 .av td{text-align:center!important;font-weight:400!important;font-size:1.02rem}
 .av td.big{font-weight:700!important}
 @media (max-width:600px){
@@ -55,6 +57,10 @@
     <thead><tr><th>MSG</th><th>MSE</th><th><i>F</i> statistic</th><th>P-value</th></tr></thead>
     <tbody><tr><td id="msg"></td><td id="mse"></td><td id="f" class="big"></td><td id="p" class="big"></td></tr></tbody>
   </table>
+  <div class="sim-statbelt">
+    <button class="btn sb" id="tosb">Open in STATBELT</button>
+    <p>Sends the data as it is now to STATBELT Utility, with Group 1 and Group 2 in two columns. Choose Inference → One-way ANOVA and check both columns to run the test yourself.</p>
+  </div>
 </section>
 
 <aside class="sim-notice">
@@ -191,6 +197,7 @@
       shift[g] = clampShift(g, shift[g] + d * (e.shiftKey ? 5 : 1)); render();
     });
   });
+  $('tosb').addEventListener('click', () => SimKit.openInStatbelt({t: 'Investigate One-way ANOVA', n: ['Group 1', 'Group 2'], c: [vals(0), vals(1)]}));
   $('new').addEventListener('click', () => { last.fresh = true; newData(); last.fresh = false; });
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 60); });
   if (new URLSearchParams(location.search).has('selftest')) window.__set = (a, b) => { shift = [clampShift(0, a), clampShift(1, b)]; render(); };
