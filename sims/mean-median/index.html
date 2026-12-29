@@ -64,6 +64,7 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
 .dots i.fin{border-style:dashed}
 .dots i.fin.on{border-style:solid}
 .final{display:inline-block;background:#E6D5FF;border:1.5px solid #7030A0;color:#4b1f73;border-radius:999px;padding:.05rem .6rem;font-size:.85rem;font-weight:700;margin-right:.4rem}
+.pauserow{margin:.1rem 0 .3rem;text-align:right}.pausebtn{font:600 .85rem/1 var(--sans);padding:.35rem .7rem;min-height:32px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}.pausebtn:hover{background:var(--navy-tint)}.pausebtn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 </style>
 </head><body>
 <header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>Sensitivity of the Mean and Median Game</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
@@ -78,6 +79,7 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
 <section class="sim" aria-label="Sensitivity of the Mean and Median Game">
   <p class="move" id="move" aria-live="polite"></p>
   <div class="nl"><svg id="nl"></svg></div>
+  <p class="pauserow"><button type="button" class="pausebtn" id="pause">Pause animation</button></p>
   <p class="vals" id="vals"></p>
   <div class="qbox">
     <h2 id="q">How does this change in the data values affect the mean and median?</h2>
@@ -232,8 +234,10 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
   const P0 = 900, MV = 1500, P1 = 1100, CYCLE = P0 + MV + P1;   // one direction only: after the pause at the new place it starts again from the original place
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;   // Pause button: show the value at its new place and stop the loop (WCAG 2.2.2)
+  $('pause').addEventListener('click', () => { paused = !paused; $('pause').textContent = paused ? 'Play animation' : 'Pause animation'; if (!paused) t0 = performance.now(); });
   function frac(ms){
-    if (reduce.matches) return 1;
+    if (reduce.matches || paused) return 1;
     const c = ms % CYCLE;
     if (c < P0) return 0;
     if (c < P0 + MV) return ease((c - P0) / MV);

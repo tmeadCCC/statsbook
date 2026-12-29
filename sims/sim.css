@@ -73,3 +73,4 @@ html.embed body{background:transparent}
 html.embed .sim-notice{margin:.8rem 0 0}
 @media (prefers-reduced-motion:no-preference){.rolling>*{animation:shake .25s ease-out}}
 @keyframes shake{0%{transform:rotate(-12deg) scale(.9)}60%{transform:rotate(8deg)}100%{transform:none}}
+@media (max-width:640px){.crumbs a{display:inline-block;padding-block:3px}}

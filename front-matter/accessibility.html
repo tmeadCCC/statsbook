@@ -255,24 +255,26 @@ table.wt td .li,table.wt th .li{padding-left:0 !important}
 <article class="unit-body fm">
 <p>This book is meant to be usable by every student. This page describes what has been checked on the website, the known limits, and how to report a problem.</p>
 <h2 class="subhead">What has been checked</h2>
-<p>The goal is for the website to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. The site has not had a formal audit. These checks were run on the book's home page, unit pages, front matter pages and all 55 chapter and section pages (December 2026). Except for the two items under Known limits, every page passed:</p>
+<p>The goal is for the website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. The site has not had a formal audit. In December 2026 every page of the site was tested with the axe accessibility checker against the WCAG 2.0, 2.1 and 2.2 Level A and AA rules, at a desktop width and a phone width: the home page, unit pages, front matter, all 55 chapter and section pages, all 19 simulations and games, and STATBELT Utility's opening screen and User's Guide. Every page passed, after these fixes were made: text colors darkened in Section 3.3, Section 9.4 and two games; a flowchart in Section 10.4 marked up correctly; the STATBELT guide given a page language and a phone layout; and larger tap targets for the links at the top of each page on phones. The checks cover:</p>
 <ul class="cite" style="list-style:disc;padding-left:1.4em">
 <li>Each page has one main heading, and headings are nested in order, so screen reader users can move through a page by heading.</li>
 <li>Every picture has a text description (alt text), and pictures that only decorate the page are marked so screen readers skip them.</li>
 <li>Every data table has header cells.</li>
 <li>Links say where they go (no “click here”), and links that open a new tab say so to screen readers.</li>
 <li>Text color has enough contrast with its background.</li>
-<li>Pages fit a screen 320 pixels wide without scrolling sideways, so text can be enlarged to 400% and pages work on phones.</li>
-<li>Keyboard focus is shown with a visible outline.</li>
+<li>Pages fit a screen 320 pixels wide without scrolling sideways, so text can be enlarged to 400% and pages work on phones. A wide table or equation that has to scroll sideways can be reached and scrolled with the keyboard.</li>
+<li>Keyboard focus is shown with a visible outline, and buttons and links are large enough to tap.</li>
 <li>Equations are written as real math (MathML), not as pictures, so screen readers that support MathML can read them and they stay sharp when enlarged.</li>
 <li>The Stat-Man and Data comics at the end of chapters each have a text version.</li>
 </ul>
+<h2 class="subhead">Simulations and games</h2>
+<p>Every button and choice in the simulations and games can be used with a keyboard, and results are announced to screen readers. Values that are dragged, such as the line in the Finding Percentiles and Quartiles Game and the group means in Investigate One-way ANOVA, can also be moved with the arrow keys. Moving pictures stop on their own, except the Sensitivity of the Mean and Median Game, which has a Pause animation button. If your device is set to reduce motion, most simulations and games skip their animations and confetti.</p>
 <h2 class="subhead">Known limits</h2>
 <ul class="cite" style="list-style:disc;padding-left:1.4em">
-<li>Some simulations and games use animation, dragging or a drawn graph. They may not work fully with a keyboard alone or a screen reader. The ideas they practice are always explained in the text of the section.</li>
-<li>STATBELT Utility is still being tested, and its accessibility has not been checked as fully as the book's pages.</li>
+<li>Automated checks find many problems but not all of them. The pages have not yet been tested by a screen reader user.</li>
+<li>Some simulations show their results mainly as a moving or changing graph. The graph has a text description, and the ideas are always explained in the text of the section, but a screen reader user may get less from the animation itself.</li>
+<li>STATBELT Utility is still being tested. Its opening screen and User's Guide pass the checks above, but not every tool and result screen has been checked.</li>
 <li>Some photos and drawings sit beside the text, so a screen reader may read them a little before or after the sentence they go with.</li>
-<li>Section 9.4 has one green label with low contrast, and one part of that page needs sideways scrolling on a very narrow screen. These will be fixed.</li>
 <li>The printed book and its Word files are separate from this website and are not covered by these checks.</li>
 </ul>
 <h2 class="subhead">Report a barrier</h2>
@@ -281,4 +283,4 @@ table.wt td .li,table.wt th .li{padding-left:0 !important}
 <nav class="pager" aria-label="Front matter pages"><a class="prev" href="how-to-cite.html"><small>Previous</small>How to Cite This Book</a><a class="next" href="for-instructors.html"><small>Next</small>For Instructors</a></nav>
 </main><footer class="site-foot"><p class="lic-text">© 2026 Terrill W. Mead II, Contra Costa College. Except where otherwise noted, this textbook is licensed under <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0<span class="vh"> (opens in a new tab)</span></a>: free to use, copy, share and adapt for non-commercial purposes with credit to this work, and any adapted version must carry the same license. It may not be sold or bundled into a commercial product.</p>
 <p class="lic-credits">Photos, figures and data from other sources are credited where they appear and keep their own licenses (for example, Unsplash photos are under the Unsplash License and Dan Kernler’s sampling diagrams are under CC BY-NC-SA 3.0). Fonts: STIX Two Math, Tinos and Source Sans 3 (SIL Open Font License and Apache 2.0). Background art: pencil sketches from <em>The Adventures of Stat-Man and Data!</em> by Terrill W. Mead II.</p></footer></div>
-</body></html>
+<script>/*scrollfocus*/(function(){function f(){document.querySelectorAll("main *").forEach(function(e){var o=getComputedStyle(e).overflowX;if(o!="auto"&&o!="scroll"){return}var s=e.scrollWidth>e.clientWidth+1;if(s&&!e.hasAttribute("tabindex")){e.setAttribute("tabindex","0");e.setAttribute("data-sf","");if(!e.getAttribute("role")){e.setAttribute("role","region");e.setAttribute("aria-label",e.querySelector("table")?"Table (scrolls sideways)":"Scrolls sideways")}}else if(!s&&e.hasAttribute("data-sf")){e.removeAttribute("tabindex");e.removeAttribute("data-sf");if(e.getAttribute("role")=="region"){e.removeAttribute("role");e.removeAttribute("aria-label")}}})}window.addEventListener("load",f);window.addEventListener("resize",f)})();</script><style>/*scrollfocus*/@media (max-width:640px){.runhead .crumbs a{display:inline-block;padding-block:3px}}[data-sf]:focus-visible{outline:2px solid #365F91;outline-offset:2px}</style></body></html>
