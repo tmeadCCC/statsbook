@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sampling Technique Identification Game – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Read how an organization plans to collect its data and identify the sampling technique: simple random, stratified, systematic, cluster or convenience.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sim.css">
+<style>
+/* page-specific styles for this game */
+.scen{border:1.5px solid var(--rule);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;background:#F7F9FC;padding:.6rem .85rem;margin:0 0 .7rem}
+.scen .who{margin:0 0 .35rem;font-size:.98rem;line-height:1.4}
+.scen .how{margin:0;font:600 1.08rem/1.4 var(--sans);color:#1d2a4d}
+.scen .how b{display:block;font:700 .75rem/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.scen.in{animation:talk .35s ease-out}
+@keyframes talk{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+.q{font:700 .95rem/1.3 var(--sans);color:var(--navy);margin:0 0 .35rem}
+.choices{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:0 0 .6rem}
+.opt{font:600 .98rem/1.2 var(--sans);text-align:center;padding:.5rem .4rem;min-height:48px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--navy-tint)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#1E7B3A;background:#E6F2E8;color:#14592a}
+.opt.wrong{border-color:#8a2a24;background:#FBEAE8;color:#8a2a24}
+.opt.dim{opacity:.45}
+.sign{position:absolute;inset:-14px 0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.sign.show{display:flex}
+.sign span{background:#1E7B3A;color:#fff;font:800 2.4rem/1 var(--sans);letter-spacing:.02em;padding:.4rem 1.3rem;border-radius:12px;border:4px solid #fff;box-shadow:0 0 0 4px #1E7B3A,0 8px 20px rgba(0,0,0,.25);transform:rotate(-4deg);animation:signpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes signpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sign span,.scen.in{animation:none}}
+@media (max-width:640px){
+  .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt:last-of-type{grid-column:1/3}
+  .scen .how{font-size:1rem}
+  .sign span{font-size:2rem}
+}
+.fb{display:none;margin:0 0 .5rem;padding:.4rem .7rem;border-radius:8px;font-size:.95rem}
+.fb.ok{display:flex;gap:.8rem;align-items:center;background:#E6F2E8;border:1.5px solid #1E7B3A}
+.fb.no{display:block;background:#FBEAE8;border:1.5px solid #8a2a24}
+.fb .big{font:800 1.1rem/1.1 var(--sans);color:#1E7B3A;margin-right:.3rem}
+.fb.ok p{margin:0}
+.fb p{margin:.15rem 0}
+.fb .cheer{font-weight:700;color:#8a2a24;margin-top:.35rem}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fb .badge{animation:none}}
+.sim .sim-row{margin:0}
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin:.5rem 0 0}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);background:#fff;transition:background .2s}
+.dots i.on{background:#E9A23B;border-color:#b87710}
+.streak .lab{color:var(--muted);font-size:.9rem}.streak b{font-size:1.1rem}
+/* the master overlay */
+.master{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(20,24,40,.55);padding:16px}
+.master.show{display:flex}
+.mcard{position:relative;background:#fff;border:3px solid var(--navy);border-radius:14px;max-width:440px;width:100%;padding:1.2rem;text-align:center;animation:popin .5s cubic-bezier(.2,1.5,.4,1)}
+.mcard img{width:150px;height:150px;border-radius:12px;border:3px solid var(--navy);display:block;margin:0 auto .6rem;animation:bob 1.2s ease-in-out .5s 3}
+.bubble{position:relative;background:#FFF4C7;border:2px solid #2C4D94;border-radius:16px;padding:.7rem .9rem;font:700 1.15rem/1.35 var(--sans);color:#1d2a4d;margin:0 0 1rem}
+.bubble::before{content:"";position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #2C4D94}
+.mcard .btns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.confetti{position:fixed;top:-20px;width:10px;height:15px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@keyframes popin{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.mcard,.mcard img{animation:none}}
+.dots i.fin{border-style:dashed}
+.dots i.fin.on{border-style:solid}
+.final{display:inline-block;background:#E6D5FF;border:1.5px solid #7030A0;color:#4b1f73;border-radius:999px;padding:.05rem .6rem;font-size:.85rem;font-weight:700;margin-right:.4rem}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>Sampling Technique Identification Game</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main>
+<header class="sim-head">
+  <p class="sim-kind">Game</p>
+  <h1>Sampling Technique Identification Game</h1>
+  <p class="sim-goes">Goes with <a href="../../chapter-1/section-1-2.html">Section 1.2 Sampling Methods</a></p>
+</header>
+<p class="sim-intro">Read how each group plans to collect its data, then identify the sampling technique. Get 6 right in a row to win. To win, your streak must include all five techniques!</p>
+
+<section class="sim" aria-label="Sampling Technique Identification Game">
+  <div class="scen" id="scen" aria-live="polite"><p class="who" id="who"></p><p class="how"><b>How they collect the data</b><span id="how"></span></p></div>
+  <p class="q">Which sampling technique is this?</p>
+  <div class="choices" id="choices" role="group" aria-label="Sampling technique">
+    <button class="opt" data-k="srs">Simple random</button>
+    <button class="opt" data-k="str">Stratified</button>
+    <button class="opt" data-k="sys">Systematic</button>
+    <button class="opt" data-k="clu">Cluster</button>
+    <button class="opt" data-k="con">Convenience</button>
+    <div class="sign" id="sign" aria-hidden="true"><span>Correct!</span></div>
+  </div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="sim-row">
+    <button class="btn" id="next" hidden>Next</button>
+    <button class="btn alt" id="reset">Start over</button>
+  </div>
+  <div class="streak">
+    <div><span class="lab">Streak</span> <b id="streakn">0</b> <span class="lab">of 6</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lab" id="need"></div>
+  </div>
+</section>
+
+<div class="master" id="master" role="dialog" aria-modal="true" aria-labelledby="mtext">
+  <div class="mcard">
+    <img src="data.jpg" alt="Data, Stat-Man's sidekick, smiling.">
+    <p class="bubble" id="mtext">Congratulations! You can spot every sampling technique!</p>
+    <div class="btns"><button class="btn" id="keep">Keep playing</button><button class="btn alt" id="again">Start over</button></div>
+  </div>
+</div>
+
+<aside class="sim-notice">
+  <p class="t">What to notice</p>
+  <p>Look at <b>how</b> the individuals are chosen. A <b>simple random</b> sample picks individuals at random from one list of everyone. A <b>stratified</b> sample first splits everyone into groups by a shared trait and then takes a random sample from <i>every</i> group. A <b>cluster</b> sample randomly picks <i>some</i> groups and includes <i>everyone</i> in them. A <b>systematic</b> sample starts at a random spot and takes every <i>k</i>th individual. A <b>convenience</b> sample uses whoever is easy to reach or decides to respond, so its results may not be reliable.</p>
+</aside>
+<p class="sim-back"><a href="../index.html">All simulations and games</a></p>
+</main></div>
+<script src="../sim.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const GOAL = 6, KEYS = ['srs', 'str', 'sys', 'clu', 'con'];
+  const NAME = {srs: 'a simple random sample', str: 'a stratified sample', sys: 'a systematic sample', clu: 'a cluster sample', con: 'a convenience sample'};
+  const SHORT = {srs: 'simple random', str: 'stratified', sys: 'systematic', clu: 'cluster', con: 'convenience'};
+  /* Each context: who wants the data, then one plan for each technique, plus the strata and clusters for the explanations.
+     Contexts feature tutoring and learning communities, Black-owned and other small businesses, and social justice work (author, 28 Dec 2026). */
+  const C = [
+    {who: 'A community college Writing Center wants to know how helpful its tutoring sessions are.',
+     srs: 'Make a list of every student who used the Writing Center this semester and randomly select 80 of them to survey.',
+     str: 'Make a list of every student who used the center, divide it by the course they got help with (English, History, Nursing, and so on), and randomly select students from each course.',
+     sys: 'Number every student on the sign-in list, pick a random number from 1 to 25, then survey that student and every 25th student after that.',
+     clu: 'Randomly select 8 of the 40 tutoring hours on the weekly schedule and survey every student who comes in during those hours.',
+     con: 'Leave a stack of surveys on the front desk and use the ones students choose to fill out.',
+     sg: 'courses', cg: 'tutoring hours'},
+    {who: 'A Black-owned bookstore wants to know what its customers think of its new author events.',
+     srs: 'Use the list of all loyalty-card members and have a computer randomly choose 100 of them to email the survey to.',
+     str: 'Split the loyalty-card members into first-time, occasional and frequent customers, and randomly select 30 members from each group.',
+     sys: 'At the register, choose a random number from 1 to 10 and survey that customer and then every 10th customer who checks out.',
+     clu: 'Randomly select 3 of the 15 author events held this year and survey everyone who attended those 3 events.',
+     con: 'Survey the owner’s friends and family because they come in often and are easy to reach.',
+     sg: 'customer types', cg: 'author events'},
+    {who: 'The Puente program at a college wants feedback on its mentoring.',
+     srs: 'Put the names of all Puente students in a spreadsheet and randomly select 40 names.',
+     str: 'Divide the Puente students into first-year and second-year students and randomly select 20 students from each year.',
+     sys: 'List the Puente students alphabetically, choose a random starting point from 1 to 5, and select every 5th student.',
+     clu: 'Randomly select 2 of the 8 mentor families and survey every student in those 2 families.',
+     con: 'Ask the students who stop by the Puente office on Monday morning.',
+     sg: 'years in the program', cg: 'mentor families'},
+    {who: 'A MESA program wants to know how students feel about its STEM workshops.',
+     srs: 'Assign a number to every MESA student and use a random number generator to pick 50 of them.',
+     str: 'Group the MESA students by major (biology, chemistry, computer science, engineering, math) and randomly select 10 students from each major.',
+     sys: 'From the alphabetical roster, choose a random number from 1 to 8 and survey that student and every 8th student after.',
+     clu: 'Randomly select 4 of the 20 workshops from this year and survey every student who attended those 4 workshops.',
+     con: 'Post a survey link in the MESA group chat and use whatever responses come in.',
+     sg: 'majors', cg: 'workshops'},
+    {who: 'An Umoja learning community wants to measure students’ sense of belonging on campus.',
+     srs: 'Randomly draw 35 names from a list of all Umoja students.',
+     str: 'Divide the Umoja students by class standing (first-year, second-year and transfer-ready) and randomly select students from each group.',
+     sys: 'Number the students on the Umoja roster, pick a random start from 1 to 6, then survey every 6th student.',
+     clu: 'Randomly select 3 of the 10 Umoja class sections and survey every student enrolled in those sections.',
+     con: 'Survey the students who are hanging out in the Umoja center during lunch.',
+     sg: 'class standings', cg: 'class sections'},
+    {who: 'A campus food pantry wants to learn how often students skip meals because they can’t afford food.',
+     srs: 'Use the registrar’s list of all enrolled students and randomly select 300 students to survey.',
+     str: 'Divide all enrolled students into full-time and part-time students and randomly select 150 from each group.',
+     sys: 'From the registrar’s list, pick a random number from 1 to 40 and survey that student and every 40th student after.',
+     clu: 'Randomly select 12 class sections from the course schedule and survey every student in those sections.',
+     con: 'Survey the students waiting in line at the pantry this week.',
+     sg: 'full-time and part-time students', cg: 'class sections'},
+    {who: 'A city council wants residents’ opinions about a new affordable housing plan.',
+     srs: 'Randomly select 500 addresses from the list of every household in the city.',
+     str: 'Divide the households by council district and randomly select 100 households from each of the 5 districts.',
+     sys: 'Choose a random number from 1 to 50 on the city’s address list and survey that household and every 50th household after it.',
+     clu: 'Randomly select 10 city blocks and survey every household on those blocks.',
+     con: 'Put the survey on the city’s website and count the responses from residents who visit and choose to answer.',
+     sg: 'council districts', cg: 'city blocks'},
+    {who: 'A Black-owned coffee company with 6 shops wants to know if customers like its new menu.',
+     srs: 'Randomly select 200 customers from the list of everyone who ordered through the app last month.',
+     str: 'Group the app customers by the shop they visit most and randomly select 30 customers from each of the 6 shops.',
+     sys: 'At each register, pick a random number from 1 to 15 and give a survey card to that customer and every 15th customer after.',
+     clu: 'Randomly select 2 of the 6 shops and survey every customer who visits those 2 shops on Saturday.',
+     con: 'Ask the baristas to survey the regulars they already know.',
+     sg: 'shops', cg: 'shops'},
+    {who: 'A voting rights group wants to understand the barriers young people face when registering to vote.',
+     srs: 'Randomly select 250 people from a list of all residents ages 18 to 24 in the county.',
+     str: 'Divide the young residents into those who are in school and those who are not, and randomly select 125 from each group.',
+     sys: 'From the county list of residents ages 18 to 24, choose a random start from 1 to 30 and select every 30th person.',
+     clu: 'Randomly select 5 of the county’s 25 neighborhoods and survey every resident ages 18 to 24 in those neighborhoods.',
+     con: 'Set up a table at a music festival and survey anyone who walks up to it.',
+     sg: 'in-school and out-of-school residents', cg: 'neighborhoods'},
+    {who: 'A school district wants parents’ opinions about its dual-language (bilingual) program.',
+     srs: 'Randomly select 400 parents from the district’s list of all parents.',
+     str: 'Divide the parents by the grade level of their child (elementary, middle and high school) and randomly select parents from each level.',
+     sys: 'From the district’s list of parents, pick a random number from 1 to 20 and survey that parent and every 20th parent after.',
+     clu: 'Randomly select 4 of the district’s 22 schools and survey every parent at those 4 schools.',
+     con: 'Survey the parents who come to the next school board meeting.',
+     sg: 'grade levels', cg: 'schools'},
+    {who: 'A university LGBTQ+ resource center wants to learn how safe and welcome students feel on campus.',
+     srs: 'Randomly select 300 students from a list of every student at the university.',
+     str: 'Divide the students by where they live (on campus, off campus, or with family) and randomly select 100 students from each group.',
+     sys: 'From the student directory, pick a random number from 1 to 60 and survey that student and every 60th student after.',
+     clu: 'Randomly select 15 residence-hall floors and survey every student who lives on those floors.',
+     con: 'Survey the students who attend the center’s Pride week events.',
+     sg: 'living situations', cg: 'residence-hall floors'},
+    {who: 'A community health clinic wants to know how long uninsured patients wait to see a doctor.',
+     srs: 'Randomly select 120 visits from the list of all visits by uninsured patients last year.',
+     str: 'Divide last year’s visits by age group (children, adults, seniors) and randomly select 40 visits from each group.',
+     sys: 'List all visits by date and time, choose a random start from 1 to 12, and record every 12th visit.',
+     clu: 'Randomly select 10 days from last year and record the wait time for every uninsured patient seen on those days.',
+     con: 'Record the wait times of the patients who are in the waiting room when the researcher stops by.',
+     sg: 'age groups', cg: 'days'},
+    {who: 'A collective of Latino-owned food trucks wants customer feedback.',
+     srs: 'Randomly select 150 customers from the list of everyone who signed up for the collective’s text alerts.',
+     str: 'Divide the text-alert customers by the truck they order from most and randomly select 25 customers for each of the 6 trucks.',
+     sys: 'At the order window, pick a random number from 1 to 12 and survey that customer and every 12th customer after.',
+     clu: 'Randomly select 4 of the 20 events the trucks served at this year and survey every customer at those events.',
+     con: 'Add a link to the survey on each receipt and use the responses from customers who decide to fill it out.',
+     sg: 'trucks', cg: 'events'},
+    {who: 'A public library’s adult literacy program wants to know how much its learners’ reading has improved.',
+     srs: 'Randomly select 30 learners from the list of everyone enrolled in the program.',
+     str: 'Divide the learners by their reading level when they started (beginner, intermediate, advanced) and randomly select 10 learners from each level.',
+     sys: 'Number the learners on the enrollment list, pick a random start from 1 to 4, and test every 4th learner.',
+     clu: 'Randomly select 3 of the 12 tutor-learner groups and test every learner in those groups.',
+     con: 'Test the learners who arrive early to class on Thursday.',
+     sg: 'starting reading levels', cg: 'tutor-learner groups'},
+    {who: 'A transit agency wants to know what riders in low-income neighborhoods think of their bus service.',
+     srs: 'Randomly select 300 riders from the list of everyone with a reduced-fare transit card.',
+     str: 'Divide the reduced-fare riders by the bus line they use most and randomly select riders from each line.',
+     sys: 'On every bus, pick a random number from 1 to 10 and survey that boarding rider and every 10th rider after.',
+     clu: 'Randomly select 8 bus stops in those neighborhoods and survey every rider who boards at those stops one morning.',
+     con: 'Post a QR code for the survey on the buses and use the answers from riders who scan it.',
+     sg: 'bus lines', cg: 'bus stops'},
+    {who: 'A first-generation student success program wants feedback on its academic advising.',
+     srs: 'Randomly select 60 students from the list of all first-generation students in the program.',
+     str: 'Divide the students by the number of semesters they have completed (1, 2, 3, or 4 or more) and randomly select 15 students from each group.',
+     sys: 'From the program roster, choose a random number from 1 to 7 and survey that student and every 7th student after.',
+     clu: 'Randomly select 3 of the 9 advisors and survey every student on those advisors’ caseloads.',
+     con: 'Ask the students who come to the program’s pizza night to take the survey.',
+     sg: 'semesters completed', cg: 'advisors’ caseloads'},
+    {who: 'The organizers of a Juneteenth festival want to know how attendees heard about the event.',
+     srs: 'Randomly select 200 people from the list of everyone who registered online for the festival.',
+     str: 'Divide the registered attendees by age group (under 18, 18 to 39, 40 to 64, 65 and over) and randomly select 50 from each group.',
+     sys: 'At the entrance, pick a random number from 1 to 20 and survey that attendee and every 20th attendee who comes in.',
+     clu: 'Randomly select 3 of the 12 hours the festival is open and survey every attendee who arrives during those hours.',
+     con: 'Survey the volunteers working at the festival because they are easy to find.',
+     sg: 'age groups', cg: 'hours'},
+    {who: 'A college Dreamers resource center wants to learn what support undocumented students need most.',
+     srs: 'Randomly select 50 students from the confidential list of students who use the center.',
+     str: 'Divide the students who use the center into full-time and part-time students and randomly select 25 from each group.',
+     sys: 'Number the students on the center’s confidential list, pick a random start from 1 to 5, and survey every 5th student.',
+     clu: 'Randomly select 4 of the center’s 16 weekly workshops and survey every student who attends those workshops.',
+     con: 'Survey the students who reply to a post on the center’s social media page.',
+     sg: 'full-time and part-time students', cg: 'workshops'},
+    {who: 'A tutoring center for high school students in an underserved neighborhood wants to know if tutoring raised students’ grades.',
+     srs: 'Randomly select 40 students from the list of every student who has been tutored this year.',
+     str: 'Divide the tutored students by grade (9th, 10th, 11th and 12th) and randomly select 10 students from each grade.',
+     sys: 'From the list of tutored students, pick a random number from 1 to 6 and check the grades of that student and every 6th student after.',
+     clu: 'Randomly select 3 of the 15 tutoring groups and check the grades of every student in those groups.',
+     con: 'Check the grades of the students whose parents offer to share them.',
+     sg: 'grade levels', cg: 'tutoring groups'},
+    {who: 'A Native American cultural center wants visitors’ opinions about its new exhibit.',
+     srs: 'Randomly select 100 visitors from the list of everyone who bought a ticket online last month.',
+     str: 'Divide last month’s online ticket buyers into members and non-members and randomly select 50 from each group.',
+     sys: 'At the exhibit entrance, pick a random number from 1 to 15 and survey that visitor and every 15th visitor after.',
+     clu: 'Randomly select 4 school field-trip groups that visited and survey everyone in those groups.',
+     con: 'Leave survey cards next to the exhibit and use the ones visitors decide to fill out.',
+     sg: 'members and non-members', cg: 'field-trip groups'}
+  ];
+  const WHY = c => ({
+    srs: 'Individuals are chosen at random from one list of everyone, so every possible sample has the same chance. This is a simple random sample.',
+    str: `Everyone is first divided into groups by a shared trait (the strata are the ${c.sg}), and then a random sample is taken from every group. This is a stratified sample.`,
+    sys: 'It starts at a random spot and then takes every <i>k</i>th individual. This is a systematic sample.',
+    clu: `Some groups (the clusters are the ${c.cg}) are chosen at random, and everyone in those groups is included. This is a cluster sample.`,
+    con: 'It uses people who are easy to reach or who decide for themselves to respond, so the results may not be reliable. This is a convenience sample.'});
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = SimKit.rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ctxBag = [], celebT = null, cur, step, streak = 0, mastered = false, got = new Set(), lastK = null;
+  function needs(){ return KEYS.filter(k => !got.has(k)); }
+  function pick(){
+    let k;
+    const miss = needs(), left = GOAL - streak;
+    if (!mastered && miss.length >= left) k = miss[SimKit.rint(0, miss.length - 1)];   // every remaining round must be a new technique
+    else do { k = KEYS[SimKit.rint(0, 4)]; } while (k === lastK);
+    if (!ctxBag.length) ctxBag = shuffle(C.slice());
+    return {c: ctxBag.pop(), k};
+  }
+  function round(){
+    cur = pick(); lastK = cur.k; step = 1;
+    $('who').textContent = cur.c.who; $('how').textContent = cur.c[cur.k];
+    const s = $('scen'); s.classList.remove('in'); void s.offsetWidth; if (!reduce()) s.classList.add('in');
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = false; o.className = 'opt'; });
+    $('sign').className = 'sign'; $('fb').className = 'fb'; $('fb').innerHTML = ''; $('next').hidden = true;
+    status();
+  }
+  function answer(k){
+    if (step !== 1) return; step = 2;
+    const ok = k === cur.k, why = WHY(cur.c)[cur.k];
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = true;
+      o.className = 'opt ' + (o.dataset.k === cur.k ? 'right' : o.dataset.k === k ? 'wrong' : 'dim'); });
+    if (ok){
+      streak++; got.add(cur.k);
+      $('sign').className = 'sign show';
+      $('fb').className = 'fb ok';
+      $('fb').innerHTML = `<span><p>${why} ${mastered ? `That makes ${streak} in a row.` : streak >= GOAL ? `That makes ${GOAL} in a row!` : `Your streak is ${streak} in a row.`}</p></span>`;
+    } else {
+      streak = 0; got = new Set();
+      $('fb').className = 'fb no';
+      $('fb').innerHTML = `<p><b>Not quite.</b> ${why}</p><p>Your streak starts again from 0. <span class="cheer">Try it again, you've got this!</span></p>`;
+    }
+    $('next').hidden = false; status();
+    if (!mastered && streak >= GOAL){ mastered = true; celebT = setTimeout(celebrate, 700); }
+    else { $('next').focus({preventScroll: true}); showNext(); }
+  }
+  function showNext(){
+    setTimeout(() => $('next').scrollIntoView({block: 'nearest', behavior: SimKit.embed || reduce() ? 'auto' : 'smooth'}), SimKit.embed ? 150 : 0);
+  }
+  function top(){
+    if (SimKit.embed) setTimeout(() => $('scen').scrollIntoView({block: 'nearest'}), 150);
+    else { const r = $('scen').getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) $('scen').scrollIntoView({block: 'start', behavior: reduce() ? 'auto' : 'smooth'}); }
+    document.querySelector('.opt').focus({preventScroll: true});
+  }
+  function status(){
+    $('streakn').textContent = streak;
+    $('dots').innerHTML = Array.from({length: GOAL}, (_, i) => `<i class="${i < Math.min(streak, GOAL) ? 'on' : ''}"></i>`).join('');
+    if (mastered){ $('need').textContent = ''; return; }
+    const miss = needs();
+    $('need').textContent = miss.length ? 'Still needed in this streak: ' + miss.map(k => SHORT[k]).join(', ') : 'Your streak has every technique. Keep going!';
+  }
+  function celebrate(){
+    $('master').classList.add('show'); $('keep').focus({preventScroll: true});
+    if (reduce()) return;
+    const cols = ['#E9A23B', '#C8312B', '#365F91', '#1E7B3A', '#7030A0', '#f2d14c', '#2F6FD0'];
+    for (let i = 0; i < 90; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      const dur = 1.8 + Math.random() * 1.6;
+      c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 1080 - 540}deg;animation-duration:${dur}s;animation-delay:${Math.random() * .6}s`;
+      document.body.appendChild(c); setTimeout(() => c.remove(), (dur + 0.8) * 1000);
+    }
+  }
+  function startOver(){ clearTimeout(celebT); streak = 0; mastered = false; got = new Set(); $('master').classList.remove('show'); round(); }
+  document.querySelectorAll('.opt').forEach(o => o.onclick = () => answer(o.dataset.k));
+  $('next').onclick = () => { round(); top(); };
+  $('reset').onclick = startOver;
+  $('again').onclick = startOver;
+  $('keep').onclick = () => { $('master').classList.remove('show'); round(); top(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('master').classList.contains('show')) $('keep').click(); });
+  if (/[?&]selftest\b/.test(location.search)) window.__state = () => ({k: cur.k, streak, step, mastered, got: [...got], n: C.length});
+  round();
+})();
+</script>
+</body></html>
