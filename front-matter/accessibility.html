@@ -255,7 +255,7 @@ table.wt td .li,table.wt th .li{padding-left:0 !important}
 <article class="unit-body fm">
 <p>This book is meant to be usable by every student. This page describes what has been checked on the website, the known limits, and how to report a problem.</p>
 <h2 class="subhead">What has been checked</h2>
-<p>The goal is for the website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. The site has not had a formal audit. In December 2026 every page of the site was tested with the axe accessibility checker against the WCAG 2.0, 2.1 and 2.2 Level A and AA rules, at a desktop width and a phone width: the home page, unit pages, front matter, all 55 chapter and section pages, all 19 simulations and games, and STATBELT Utility's opening screen and User's Guide. Every page passed, after these fixes were made: text colors darkened in Section 3.3, Section 9.4 and two games; a flowchart in Section 10.4 marked up correctly; the STATBELT guide given a page language and a phone layout; and larger tap targets for the links at the top of each page on phones. The checks cover:</p>
+<p>The goal is for the website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. The site has not had a formal audit. In December 2026 every page of the site was tested with the axe accessibility checker against the WCAG 2.0, 2.1 and 2.2 Level A and AA rules, at a desktop width and a phone width: the home page, unit pages, front matter, all 55 chapter and section pages, all 19 simulations and games, and STATBELT Utility and its User's Guide. Every page passed, after these fixes were made: text colors darkened in Section 3.3, Section 9.4 and two games; a flowchart in Section 10.4 marked up correctly; the STATBELT guide given a page language and a phone layout; and larger tap targets for the links at the top of each page on phones. The checks cover:</p>
 <ul class="cite" style="list-style:disc;padding-left:1.4em">
 <li>Each page has one main heading, and headings are nested in order, so screen reader users can move through a page by heading.</li>
 <li>Every picture has a text description (alt text), and pictures that only decorate the page are marked so screen readers skip them.</li>
@@ -269,11 +269,20 @@ table.wt td .li,table.wt th .li{padding-left:0 !important}
 </ul>
 <h2 class="subhead">Simulations and games</h2>
 <p>Every button and choice in the simulations and games can be used with a keyboard, and results are announced to screen readers. Values that are dragged, such as the line in the Finding Percentiles and Quartiles Game and the group means in Investigate One-way ANOVA, can also be moved with the arrow keys. Moving pictures stop on their own, except the Sensitivity of the Mean and Median Game, which has a Pause animation button. If your device is set to reduce motion, most simulations and games skip their animations and confetti.</p>
+<h2 class="subhead">STATBELT Utility</h2>
+<p>Every STATBELT screen was also checked with axe: each of the 51 screens on its menus and the results windows they open, in light and dark mode, plus a sample of screens in each of the nine color schemes. Every screen passes. Beyond the automated checks:</p>
+<ul class="cite" style="list-style:disc;padding-left:1.4em">
+<li>Every menu, tool and results window works with the keyboard. Arrow keys move through an open menu and Escape closes it. Choosing a tool moves the keyboard focus to that tool's options, and closing a results window returns focus to where you were.</li>
+<li>A “Skip past the data table” link appears when you press Tab, so you don't have to tab through every cell of the data sheet.</li>
+<li>Results windows show their answer as a picture, so it can be copied into a document. Each window also has a text version for screen readers: tables are real tables, graphs list the values they show (such as a boxplot's five-number summary or a histogram's class frequencies), and the window's caption is included.</li>
+<li>Graphs drawn in the calculator and hypothesis test screens are named for screen readers and linked to the caption that explains them.</li>
+<li>In eight of the nine color schemes, the subtitle and the row numbers in the data sheet were darkened slightly so they have enough contrast.</li>
+</ul>
 <h2 class="subhead">Known limits</h2>
 <ul class="cite" style="list-style:disc;padding-left:1.4em">
 <li>Automated checks find many problems but not all of them. The pages have not yet been tested by a screen reader user.</li>
 <li>Some simulations show their results mainly as a moving or changing graph. The graph has a text description, and the ideas are always explained in the text of the section, but a screen reader user may get less from the animation itself.</li>
-<li>STATBELT Utility is still being tested. Its opening screen and User's Guide pass the checks above, but not every tool and result screen has been checked.</li>
+<li>In STATBELT, information shown by hovering over a graph is not available from the keyboard, though the same values are in the window's text version. Results windows can be moved by dragging; the Tile button in the Windows bar arranges them without dragging.</li>
 <li>Some photos and drawings sit beside the text, so a screen reader may read them a little before or after the sentence they go with.</li>
 <li>The printed book and its Word files are separate from this website and are not covered by these checks.</li>
 </ul>
