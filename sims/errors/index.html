@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What’s Wrong With This Conclusion? Game – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Read a survey or study and its conclusion, then identify the non-sampling error, misinterpretation or bias behind it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sim.css">
+<style>
+/* page-specific styles for this game */
+.scen{border:1.5px solid var(--rule);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;background:#F7F9FC;padding:.6rem .85rem;margin:0 0 .7rem}
+.scen .how{margin:0;font:600 1.08rem/1.45 var(--sans);color:#1d2a4d}
+.scen .how b{display:block;font:700 .75rem/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.scen.in{animation:talk .35s ease-out}
+@keyframes talk{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+.q{font:700 .95rem/1.3 var(--sans);color:var(--navy);margin:0 0 .35rem}
+.choices{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:0 0 .6rem}
+.opt{font:600 1rem/1.25 var(--sans);text-align:left;padding:.5rem .75rem;min-height:48px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--navy-tint)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#1E7B3A;background:#E6F2E8;color:#14592a}
+.opt.wrong{border-color:#8a2a24;background:#FBEAE8;color:#8a2a24}
+.opt.dim{opacity:.45}
+.sign{position:absolute;inset:-14px 0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.sign.show{display:flex}
+.sign span{background:#1E7B3A;color:#fff;font:800 2.4rem/1 var(--sans);letter-spacing:.02em;padding:.4rem 1.3rem;border-radius:12px;border:4px solid #fff;box-shadow:0 0 0 4px #1E7B3A,0 8px 20px rgba(0,0,0,.25);transform:rotate(-4deg);animation:signpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes signpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sign span,.scen.in{animation:none}}
+@media (max-width:640px){
+  .choices{grid-template-columns:1fr}
+  .scen .how{font-size:1rem}
+  .sign span{font-size:2rem}
+}
+.fb{display:none;margin:0 0 .5rem;padding:.4rem .7rem;border-radius:8px;font-size:.95rem}
+.fb.ok{display:flex;gap:.8rem;align-items:center;background:#E6F2E8;border:1.5px solid #1E7B3A}
+.fb.no{display:block;background:#FBEAE8;border:1.5px solid #8a2a24}
+.fb .big{font:800 1.1rem/1.1 var(--sans);color:#1E7B3A;margin-right:.3rem}
+.fb.ok p{margin:0}
+.fb p{margin:.15rem 0}
+.fb .cheer{font-weight:700;color:#8a2a24;margin-top:.35rem}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fb .badge{animation:none}}
+.sim .sim-row{margin:0}
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin:.5rem 0 0}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);background:#fff;transition:background .2s}
+.dots i.on{background:#E9A23B;border-color:#b87710}
+.streak .lab{color:var(--muted);font-size:.9rem}.streak b{font-size:1.1rem}
+/* the master overlay */
+.master{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(20,24,40,.55);padding:16px}
+.master.show{display:flex}
+.mcard{position:relative;background:#fff;border:3px solid var(--navy);border-radius:14px;max-width:440px;width:100%;padding:1.2rem;text-align:center;animation:popin .5s cubic-bezier(.2,1.5,.4,1)}
+.mcard img{width:150px;height:150px;border-radius:12px;border:3px solid var(--navy);display:block;margin:0 auto .6rem;animation:bob 1.2s ease-in-out .5s 3}
+.bubble{position:relative;background:#FFF4C7;border:2px solid #2C4D94;border-radius:16px;padding:.7rem .9rem;font:700 1.15rem/1.35 var(--sans);color:#1d2a4d;margin:0 0 1rem}
+.bubble::before{content:"";position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #2C4D94}
+.mcard .btns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.confetti{position:fixed;top:-20px;width:10px;height:15px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@keyframes popin{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.mcard,.mcard img{animation:none}}
+.dots i.fin{border-style:dashed}
+.dots i.fin.on{border-style:solid}
+.final{display:inline-block;background:#E6D5FF;border:1.5px solid #7030A0;color:#4b1f73;border-radius:999px;padding:.05rem .6rem;font-size:.85rem;font-weight:700;margin-right:.4rem}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>What’s Wrong With This Conclusion? Game</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main>
+<header class="sim-head">
+  <p class="sim-kind">Game</p>
+  <h1>What’s Wrong With This Conclusion? Game</h1>
+  <p class="sim-goes">Goes with <a href="../../chapter-1/section-1-4.html">Section 1.4 Types of Error in Statistics</a></p>
+</header>
+<p class="sim-intro">Every survey or study below has a flaw. Read it and identify the cause of the bias or error. Get 5 right in a row to win. To win, your streak must include a cause and effect error, pollster pressure, a self-selected survey, a loaded question and an overgeneralization!</p>
+
+<section class="sim" aria-label="What’s Wrong With This Conclusion? Game">
+  <div class="scen" id="scen" aria-live="polite"><p class="how"><b>The survey or study</b><span id="txt"></span></p></div>
+  <p class="q">What might be a cause of bias or error in this survey or study?</p>
+  <div class="choices" id="choices" role="group" aria-label="Cause of bias or error">
+    <button class="opt"></button>
+    <button class="opt"></button>
+    <button class="opt"></button>
+    <button class="opt"></button>
+    <div class="sign" id="sign" aria-hidden="true"><span>Correct!</span></div>
+  </div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="sim-row">
+    <button class="btn" id="next" hidden>Next</button>
+    <button class="btn alt" id="reset" style="margin-left:auto">Start over</button>
+  </div>
+  <div class="streak">
+    <div><span class="lab">Streak</span> <b id="streakn">0</b> <span class="lab">of 5</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lab" id="need"></div>
+  </div>
+</section>
+
+<div class="master" id="master" role="dialog" aria-modal="true" aria-labelledby="mtext">
+  <div class="mcard">
+    <img src="data.jpg" alt="Data, Stat-Man's sidekick, smiling.">
+    <p class="bubble" id="mtext">Congratulations! You can spot what’s wrong with a conclusion!</p>
+    <div class="btns"><button class="btn" id="keep">Keep playing</button><button class="btn alt" id="again">Start over</button></div>
+  </div>
+</div>
+
+<aside class="sim-notice">
+  <p class="t">What to notice</p>
+  <p>Ask how the data were collected and what was concluded. A link between two variables is not proof that one <b>causes</b> the other; look for a confounding variable. People may not answer honestly under <b>pollster pressure</b>. In a <b>self-selected survey</b>, people with strong opinions choose to respond. A <b>loaded question</b> uses wording that pushes people toward an answer. An <b>overgeneralization</b> applies a result from a smaller group to a larger population.</p>
+</aside>
+<p class="sim-back"><a href="../index.html">All simulations and games</a></p>
+</main></div>
+<script src="../sim.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const GOAL = 5, KEYS = ['cause', 'pressure', 'self', 'loaded', 'over'];
+  const LABEL = {cause: 'Cause and effect error', pressure: 'Pollster pressure', self: 'Self-selected survey', loaded: 'Loaded question',
+    over: 'Overgeneralization', frame: 'Incomplete frame', entry: 'Data entry error', nonresp: 'Nonresponse bias',
+    none: 'There is no source of non-sampling error or bias.'};
+  const SHORT = {cause: 'cause and effect', pressure: 'pollster pressure', self: 'self-selected', loaded: 'loaded question', over: 'overgeneralization'};
+  // wrong choices that could be argued for a kind of scenario are never offered with it
+  const AVOID = {cause: [], pressure: ['loaded'], self: ['nonresp', 'frame'], loaded: ['pressure'], over: ['frame']};
+  /* Every scenario has a flaw (author, 29 Dec 2026). k: the flaw. A winning streak of 5 holds one of each of the five kinds. */
+  const S = [
+    // cause and effect errors
+    {k: 'cause', t: 'In summer months, attendance at National Parks increases, and so does the price of gasoline. A researcher concludes that National Park attendance is causing the gas price to increase.',
+     w: 'The two are linked, but that does not mean one causes the other. The time of year is a confounding variable: summer brings both more park visitors and higher gas prices.'},
+    {k: 'cause', t: 'A study of U.S. cities finds that cities with more public libraries also have more violent crimes. A city council member concludes that building libraries causes crime.',
+     w: 'The link does not show cause and effect. Population size is a confounding variable: bigger cities have both more libraries and more crimes.'},
+    {k: 'cause', t: 'Across a region, neighborhoods with more coffee shops also have higher home prices. A reporter concludes that opening coffee shops makes home prices rise.',
+     w: 'The link does not show cause and effect. The wealth of a neighborhood is a confounding variable: it attracts coffee shops and pushes up home prices.'},
+    {k: 'cause', t: 'On days when a beach sells more ice cream, more people are treated for sunburn. A health blogger concludes that eating ice cream causes sunburn.',
+     w: 'The link does not show cause and effect. Hot, sunny weather is a confounding variable: it leads to more ice cream sales and more sunburns.'},
+    {k: 'cause', t: 'At a community college, students who visit the tutoring center the most have lower average grades than students who never visit. A dean concludes that tutoring lowers grades.',
+     w: 'The link does not show cause and effect. Students who are struggling are the ones most likely to seek tutoring, so the lower grades came first.'},
+    {k: 'cause', t: 'Countries that eat more chocolate per person have more Nobel Prize winners per person. A blogger concludes that eating chocolate makes people smarter.',
+     w: 'The link does not show cause and effect. National wealth is a confounding variable: wealthier countries buy more chocolate and spend more on research.'},
+    {k: 'cause', t: 'Students who sit in the front row of a statistics class earn higher grades on average. The instructor concludes that moving every student to the front row will raise their grades.',
+     w: 'The link does not show cause and effect. Motivation is a confounding variable: motivated students choose the front row and also study more.'},
+    {k: 'cause', t: 'Data show that students who buy their textbooks before the first day of class earn higher grades. The campus bookstore concludes that buying books early causes higher grades.',
+     w: 'The link does not show cause and effect. Students with more money and more time to plan ahead are more likely to buy books early and to have more time to study.'},
+    // pollster pressure
+    {k: 'pressure', t: 'A professor asks students to raise their hands if they have ever cheated on an exam. Only 2 of 40 students raise their hands, so the professor concludes that cheating is rare at the college.',
+     w: 'This is pollster pressure. Few students will admit to cheating in front of their professor and classmates, so the answers are likely untruthful.'},
+    {k: 'pressure', t: 'While patients sit in the dental chair, a dentist asks them how often they floss. 85% say at least once a day, and the dentist concludes that most patients floss daily.',
+     w: 'This is pollster pressure. Patients do not want to admit a bad habit to their dentist, so many will say they floss more than they really do.'},
+    {k: 'pressure', t: 'A company has managers interview their own employees in person about whether they have experienced discrimination at work. 96% say no, so the company concludes that discrimination is not a problem.',
+     w: 'This is pollster pressure. Employees may be afraid to report discrimination to their own manager, so the answers are likely untruthful.'},
+    {k: 'pressure', t: 'A parent asks their teenager’s friends, with their parents in the room, whether they have ever vaped. Every teen says no, so the parent concludes that none of them vape.',
+     w: 'This is pollster pressure. Teens are unlikely to admit vaping in front of their parents, so the answers are likely untruthful.'},
+    {k: 'pressure', t: 'A campus survey asks students to write their name and student ID, then asks whether they have ever copied someone else’s homework. Only 3% say yes, and the college concludes that copying homework is rare.',
+     w: 'This is pollster pressure. With their name and ID on the survey, students have every reason to hide behavior that could get them in trouble.'},
+    {k: 'pressure', t: 'In a face-to-face interview, a clinic nurse asks patients how many alcoholic drinks they have each week. The average answer is 2, so the clinic concludes that heavy drinking is rare among its patients.',
+     w: 'This is pollster pressure. People often understate their drinking to a health care worker to avoid being judged.'},
+    {k: 'pressure', t: 'During a class discussion, an instructor asks each student to say out loud whether they hold any biases against people from other cultures. No one says yes, so the instructor concludes that the class has no biases.',
+     w: 'This is pollster pressure. Almost no one will admit to a bias out loud in front of classmates, so the answers are likely untruthful.'},
+    {k: 'pressure', t: 'During a drought, a city water department calls homes and asks whether they leave the water running while brushing their teeth. 90% say never, so the city concludes that water waste at home is rare.',
+     w: 'This is pollster pressure. During a drought, people do not want to admit wasting water to the city, so many will give the answer they think is expected.'},
+    // self-selected surveys
+    {k: 'self', t: 'A radio talk show asks listeners to call in and say whether the city should build a new sports stadium. 78% of the callers are against it, so the host concludes that most residents oppose the stadium.',
+     w: 'This is a self-selected survey. Listeners decide for themselves whether to call, so people with strong opinions are overcounted and people who don’t care are left out.'},
+    {k: 'self', t: 'A local news website invites readers to vote online on whether the community college should switch to a four-day week. Of the 3,200 votes, 81% say yes, so the site concludes that most students want the change.',
+     w: 'This is a self-selected survey. Anyone who chooses to can vote, and the people who feel strongly are the most likely to take part.'},
+    {k: 'self', t: 'A restaurant prints a QR code on its receipts inviting customers to review their meal online. 70% of the reviews are 1 star, so the owner concludes that most customers are unhappy.',
+     w: 'This is a self-selected survey. Customers choose whether to write a review, and unhappy customers are often the most motivated to do so.'},
+    {k: 'self', t: 'Student government puts a comment box in the library asking students how they feel about the new parking fees. 95% of the comments are angry, so they conclude that nearly all students oppose the fees.',
+     w: 'This is a self-selected survey. Students who are upset about the fees are the most likely to stop and leave a comment.'},
+    {k: 'self', t: 'A podcast about a historic Black-owned business district asks listeners to email whether they would support a monthly street fair. 92% of the emails say yes, so the host concludes that the whole community strongly supports it.',
+     w: 'This is a self-selected survey. Fans of the podcast chose to respond, and they are likely more excited about the district than the community as a whole.'},
+    {k: 'self', t: 'A TV news show asks viewers to text YES or NO on whether the state minimum wage should be raised. 65% of the texts say NO, so the station concludes that most voters oppose a raise.',
+     w: 'This is a self-selected survey. Viewers decide for themselves whether to text, so the results only reflect the people who felt strongly enough to respond.'},
+    {k: 'self', t: 'A popular influencer posts a poll asking followers whether a new phone is worth its price. 88% vote yes, so the influencer concludes that most people think the phone is worth it.',
+     w: 'This is a self-selected survey. Followers choose whether to vote, and fans of the influencer and the phone are the most likely to take part.'},
+    {k: 'self', t: 'A city posts a link on its website asking residents to rate the new bus routes. Of the 400 people who respond, 83% rate them poor, so the city concludes that most riders dislike the new routes.',
+     w: 'This is a self-selected survey. Riders who are frustrated are the most likely to look for the link and respond, while satisfied riders mostly stay quiet.'},
+    // loaded questions
+    {k: 'loaded', t: 'A survey asks, “Do you agree that our hard-working teachers deserve a long-overdue raise?” 89% say yes, so the school district concludes that voters strongly support teacher raises.',
+     w: 'This is a loaded question. Words like “hard-working” and “long-overdue” push people toward answering yes.'},
+    {k: 'loaded', t: 'A flyer asks students, “Should the college stop wasting student fees on a useless new parking structure?” 84% say yes, so the group concludes that students oppose the parking structure.',
+     w: 'This is a loaded question. Calling the fees “wasted” and the structure “useless” pushes people toward answering yes.'},
+    {k: 'loaded', t: 'A political group asks voters, “Do you support the unfair new tax that punishes small businesses?” Only 12% say yes, so the group concludes that voters oppose the tax.',
+     w: 'This is a loaded question. Words like “unfair” and “punishes” push people toward answering no.'},
+    {k: 'loaded', t: 'A tutoring center survey asks, “How much did our excellent tutors improve your grade: a lot, some, or a little?” 91% choose a lot or some, so the center concludes that tutoring raised almost everyone’s grade.',
+     w: 'This is a loaded question. It praises the tutors and assumes the grade improved; there is no way to answer “not at all.”'},
+    {k: 'loaded', t: 'A survey asks, “Should the city finally make our streets safe by adding protected bike lanes?” 87% say yes, so a bike group concludes that residents strongly support bike lanes.',
+     w: 'This is a loaded question. The words “finally” and “make our streets safe” push people toward answering yes.'},
+    {k: 'loaded', t: 'A survey asks, “Do you support protecting innocent children by banning violent video games?” 79% say yes, so a lawmaker concludes that the public supports a ban.',
+     w: 'This is a loaded question. Framing it as “protecting innocent children” makes a no answer sound like you don’t care about children.'},
+    {k: 'loaded', t: 'A poll asks, “Wouldn’t you agree that our dangerous, overcrowded freeways need another lane?” 82% say yes, so the transportation agency concludes that people want the freeway widened.',
+     w: 'This is a loaded question. “Wouldn’t you agree” and the words “dangerous, overcrowded” push people toward answering yes.'},
+    {k: 'loaded', t: 'A campus survey asks, “Shouldn’t the college protect everyone’s health by banning smoking anywhere on campus?” 88% say yes, so the health center concludes that students strongly support a campus-wide ban.',
+     w: 'This is a loaded question. “Shouldn’t” and “protect everyone’s health” push people toward answering yes.'},
+    // overgeneralization
+    {k: 'over', t: 'A survey of 500 students at a California community college finds that 72% support free public transit for students. A news site reports that 72% of all Americans support free public transit.',
+     w: 'This is an overgeneralization. The sample only represents students at one California college, not all Americans.'},
+    {k: 'over', t: 'A drug trial that includes only men ages 25 to 35 shows that a new medicine lowers blood pressure. The company advertises that it works for all adults.',
+     w: 'This is an overgeneralization. The trial only shows the drug works for men 25 to 35. Women and older adults were never tested.'},
+    {k: 'over', t: 'A survey of students in a community college’s Umoja learning community finds that 90% plan to transfer to a four-year university. The college reports that 90% of all its students plan to transfer.',
+     w: 'This is an overgeneralization. The result describes students in one learning community, not every student at the college.'},
+    {k: 'over', t: 'A phone survey of San Francisco residents finds that 68% take public transit to work. A reporter concludes that most Californians take public transit to work.',
+     w: 'This is an overgeneralization. The sample only represents San Francisco, a city with far more public transit than most of California.'},
+    {k: 'over', t: 'Engineers test a new bike tire in a lab at 70°F, and it never fails. The company advertises the tire as reliable in all weather, including snow and ice.',
+     w: 'This is an overgeneralization. The tire was only tested at 70°F, so nothing is known about how it performs in freezing weather.'},
+    {k: 'over', t: 'A survey of first-generation students in a college’s Puente program finds that 80% work at least 20 hours a week. A report concludes that 80% of all community college students work at least 20 hours a week.',
+     w: 'This is an overgeneralization. The result only describes students in one program at one college.'},
+    {k: 'over', t: 'A study of members at a downtown gym finds that 75% eat at least five servings of vegetables a day. A health website concludes that most adults in the city eat five servings of vegetables a day.',
+     w: 'This is an overgeneralization. Gym members are a health-focused subgroup, so their habits don’t represent all adults in the city.'},
+    {k: 'over', t: 'An after-school tutoring program for 4th graders raises math test scores by 15 points. The school board concludes that the same program will raise scores by 15 points for high school students.',
+     w: 'This is an overgeneralization. The program was only shown to work for 4th graders, not for older students.'}
+  ];
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = SimKit.rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let bags = {}, celebT = null, cur, step, streak = 0, mastered = false, got = new Set(), lastK = null;
+  function needs(){ return KEYS.filter(k => !got.has(k)); }
+  function pick(){
+    let k;
+    const miss = needs();
+    if (!mastered) k = miss[SimKit.rint(0, miss.length - 1)];   // a winning streak needs one of each kind
+    else do { k = KEYS[SimKit.rint(0, 4)]; } while (k === lastK);
+    if (!bags[k] || !bags[k].length) bags[k] = shuffle(S.filter(s => s.k === k));
+    return bags[k].pop();
+  }
+  function round(){
+    cur = pick(); lastK = cur.k; step = 1;
+    $('txt').textContent = cur.t;
+    const s = $('scen'); s.classList.remove('in'); void s.offsetWidth; if (!reduce()) s.classList.add('in');
+    const wrong = shuffle(Object.keys(LABEL).filter(k => k !== cur.k && k !== 'none' && !AVOID[cur.k].includes(k))).slice(0, 2);
+    const opts = shuffle([cur.k, ...wrong]).concat('none');
+    document.querySelectorAll('.opt').forEach((o, i) => { o.dataset.k = opts[i]; o.textContent = LABEL[opts[i]]; o.disabled = false; o.className = 'opt'; });
+    $('sign').className = 'sign'; $('fb').className = 'fb'; $('fb').innerHTML = ''; $('next').hidden = true;
+    status();
+  }
+  function answer(k){
+    if (step !== 1) return; step = 2;
+    const ok = k === cur.k;
+    let why = cur.w;
+    if (!ok && k === 'none') why = 'Every scenario in this game has a flaw. ' + why;
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = true;
+      o.className = 'opt ' + (o.dataset.k === cur.k ? 'right' : o.dataset.k === k ? 'wrong' : 'dim'); });
+    if (ok){
+      streak++; got.add(cur.k);
+      $('sign').className = 'sign show';
+      $('fb').className = 'fb ok';
+      $('fb').innerHTML = `<span><p>${why} ${mastered ? `That makes ${streak} in a row.` : streak >= GOAL ? `That makes ${GOAL} in a row!` : `Your streak is ${streak} in a row.`}</p></span>`;
+    } else {
+      streak = 0; got = new Set();
+      $('fb').className = 'fb no';
+      $('fb').innerHTML = `<p><b>Not quite.</b> ${why}</p><p>Your streak starts again from 0. <span class="cheer">Try it again, you've got this!</span></p>`;
+    }
+    $('next').hidden = false; status();
+    if (!mastered && streak >= GOAL){ mastered = true; celebT = setTimeout(celebrate, 700); }
+    else { $('next').focus({preventScroll: true}); showNext(); }
+  }
+  function showNext(){
+    setTimeout(() => $('next').scrollIntoView({block: 'nearest', behavior: SimKit.embed || reduce() ? 'auto' : 'smooth'}), SimKit.embed ? 150 : 0);
+  }
+  function top(){
+    if (SimKit.embed) setTimeout(() => $('scen').scrollIntoView({block: 'nearest'}), 150);
+    else { const r = $('scen').getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) $('scen').scrollIntoView({block: 'start', behavior: reduce() ? 'auto' : 'smooth'}); }
+    document.querySelector('.opt').focus({preventScroll: true});
+  }
+  function status(){
+    $('streakn').textContent = streak;
+    $('dots').innerHTML = Array.from({length: GOAL}, (_, i) => `<i class="${i < Math.min(streak, GOAL) ? 'on' : ''}"></i>`).join('');
+    if (mastered){ $('need').textContent = ''; return; }
+    const miss = needs();
+    $('need').textContent = miss.length ? 'Still needed in this streak: ' + miss.map(k => SHORT[k]).join(', ') : '';
+  }
+  function celebrate(){
+    $('master').classList.add('show'); $('keep').focus({preventScroll: true});
+    if (reduce()) return;
+    const cols = ['#E9A23B', '#C8312B', '#365F91', '#1E7B3A', '#7030A0', '#f2d14c', '#2F6FD0'];
+    for (let i = 0; i < 90; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      const dur = 1.8 + Math.random() * 1.6;
+      c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 1080 - 540}deg;animation-duration:${dur}s;animation-delay:${Math.random() * .6}s`;
+      document.body.appendChild(c); setTimeout(() => c.remove(), (dur + 0.8) * 1000);
+    }
+  }
+  function startOver(){ clearTimeout(celebT); streak = 0; mastered = false; got = new Set(); $('master').classList.remove('show'); round(); }
+  document.querySelectorAll('.opt').forEach(o => o.onclick = () => answer(o.dataset.k));
+  $('next').onclick = () => { round(); top(); };
+  $('reset').onclick = startOver;
+  $('again').onclick = startOver;
+  $('keep').onclick = () => { $('master').classList.remove('show'); round(); top(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('master').classList.contains('show')) $('keep').click(); });
+  if (/[?&]selftest\b/.test(location.search)) window.__state = () => ({k: cur.k, streak, step, mastered, got: [...got], n: S.length});
+  round();
+})();
+</script>
+</body></html>

@@ -180,6 +180,16 @@
    ],
    "blurb": "Decide whether each study is observational or a designed experiment, then name the type of observational study (case-control, cross-sectional or cohort) or the treatment, and decide whether it can establish cause and effect. Win 5 rounds in a row, including each type of observational study and two experiments.",
    "statbelt": false
+  },
+  {
+   "id": "errors",
+   "title": "What’s Wrong With This Conclusion? Game",
+   "kind": "Game",
+   "sections": [
+    "1.4"
+   ],
+   "blurb": "Read a survey or study and its conclusion, then identify the flaw: a cause and effect error, pollster pressure, a self-selected survey, a loaded question or an overgeneralization. Get 5 in a row, including all five, to win.",
+   "statbelt": false
   }
  ]
 }
