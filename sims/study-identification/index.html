@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Study Identification Game – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Decide whether a study is observational or a designed experiment, identify the type of observational study or the treatment, and decide whether it can establish cause and effect.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sim.css">
+<style>
+/* page-specific styles for this game */
+.scen{border:1.5px solid var(--rule);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;background:#F7F9FC;padding:.6rem .85rem;margin:0 0 .6rem}
+.scen p{margin:0;font:500 1.05rem/1.42 var(--sans);color:#1d2a4d}
+.scen.in{animation:talk .35s ease-out}
+@keyframes talk{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+.step{display:none;margin:0 0 .45rem}
+.step.show{display:block}
+.step .q{font:700 .95rem/1.3 var(--sans);color:var(--navy);margin:0 0 .3rem}
+.step .q .n{display:inline-block;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--navy);color:#fff;text-align:center;font-size:.8rem;line-height:1.35rem;margin-right:.35rem}
+.choices{position:relative;display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:.4rem}
+.opt{font:600 .97rem/1.2 var(--sans);text-align:center;padding:.45rem .5rem;min-height:44px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--navy-tint)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#1E7B3A;background:#E6F2E8;color:#14592a}
+.opt.wrong{border-color:#8a2a24;background:#FBEAE8;color:#8a2a24}
+.opt.dim{opacity:.45}
+.note{margin:.25rem 0 0;font-size:.9rem;line-height:1.35;padding:.2rem .55rem;border-radius:6px}
+.note.ok{color:#14592a;background:#E6F2E8}
+.note.no{color:#8a2a24;background:#FBEAE8}
+.note:empty{display:none}
+.res{position:relative}
+.sign{position:absolute;left:0;right:0;top:-70px;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.sign.show{display:flex}
+.sign span{background:#1E7B3A;color:#fff;font:800 2.4rem/1 var(--sans);letter-spacing:.02em;padding:.4rem 1.3rem;border-radius:12px;border:4px solid #fff;box-shadow:0 0 0 4px #1E7B3A,0 8px 20px rgba(0,0,0,.25);transform:rotate(-4deg);animation:signpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes signpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sign span,.scen.in{animation:none}}
+@media (max-width:640px){
+  .choices.c3{grid-template-columns:1fr}
+  .scen p{font-size:1rem}
+  .sign span{font-size:2rem}
+}
+.fb{display:none;margin:0 0 .5rem;padding:.4rem .7rem;border-radius:8px;font-size:.95rem}
+.fb.ok{display:flex;gap:.8rem;align-items:center;background:#E6F2E8;border:1.5px solid #1E7B3A}
+.fb.no{display:block;background:#FBEAE8;border:1.5px solid #8a2a24}
+.fb .big{font:800 1.1rem/1.1 var(--sans);color:#1E7B3A;margin-right:.3rem}
+.fb.ok p{margin:0}
+.fb p{margin:.15rem 0}
+.fb .cheer{font-weight:700;color:#8a2a24;margin-top:.35rem}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fb .badge{animation:none}}
+.sim .sim-row{margin:0}
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin:.5rem 0 0}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);background:#fff;transition:background .2s}
+.dots i.on{background:#E9A23B;border-color:#b87710}
+.streak .lab{color:var(--muted);font-size:.9rem}.streak b{font-size:1.1rem}
+/* the master overlay */
+.master{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(20,24,40,.55);padding:16px}
+.master.show{display:flex}
+.mcard{position:relative;background:#fff;border:3px solid var(--navy);border-radius:14px;max-width:440px;width:100%;padding:1.2rem;text-align:center;animation:popin .5s cubic-bezier(.2,1.5,.4,1)}
+.mcard img{width:150px;height:150px;border-radius:12px;border:3px solid var(--navy);display:block;margin:0 auto .6rem;animation:bob 1.2s ease-in-out .5s 3}
+.bubble{position:relative;background:#FFF4C7;border:2px solid #2C4D94;border-radius:16px;padding:.7rem .9rem;font:700 1.15rem/1.35 var(--sans);color:#1d2a4d;margin:0 0 1rem}
+.bubble::before{content:"";position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #2C4D94}
+.mcard .btns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.confetti{position:fixed;top:-20px;width:10px;height:15px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@keyframes popin{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.mcard,.mcard img{animation:none}}
+.dots i.fin{border-style:dashed}
+.dots i.fin.on{border-style:solid}
+.final{display:inline-block;background:#E6D5FF;border:1.5px solid #7030A0;color:#4b1f73;border-radius:999px;padding:.05rem .6rem;font-size:.85rem;font-weight:700;margin-right:.4rem}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>Study Identification Game</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main>
+<header class="sim-head">
+  <p class="sim-kind">Game</p>
+  <h1>Study Identification Game</h1>
+  <p class="sim-goes">Goes with <a href="../../chapter-1/section-1-3.html">Section 1.3 Observational Studies and Designed Experiments</a></p>
+</header>
+<p class="sim-intro">Read about each study and answer three questions. Get all three right to win the round, and win 3 rounds in a row to win the game.</p>
+
+<section class="sim" aria-label="Study Identification Game">
+  <div class="scen" id="scen" aria-live="polite"><p id="txt"></p></div>
+  <div class="step show" id="s1">
+    <p class="q"><span class="n">1</span>Is this an observational study or a designed experiment?</p>
+    <div class="choices" id="c1"></div><p class="note" id="n1"></p>
+  </div>
+  <div class="step" id="s2">
+    <p class="q" id="q2"></p>
+    <div class="choices" id="c2"></div><p class="note" id="n2"></p>
+  </div>
+  <div class="step" id="s3">
+    <p class="q"><span class="n">3</span>Can a cause and effect relationship be established from this study?</p>
+    <div class="choices" id="c3"></div><p class="note" id="n3"></p>
+  </div>
+  <div class="res"><div class="sign" id="sign" aria-hidden="true"><span>Round won!</span></div>
+    <div class="fb" id="fb" aria-live="polite"></div></div>
+  <div class="sim-row">
+    <button class="btn" id="next" hidden>Next</button>
+    <button class="btn alt" id="reset">Start over</button>
+  </div>
+  <div class="streak">
+    <div><span class="lab">Rounds won in a row</span> <b id="streakn">0</b> <span class="lab">of 3</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="master" id="master" role="dialog" aria-modal="true" aria-labelledby="mtext">
+  <div class="mcard">
+    <img src="data.jpg" alt="Data, Stat-Man's sidekick, smiling.">
+    <p class="bubble" id="mtext">Congratulations! You can tell observational studies from designed experiments!</p>
+    <div class="btns"><button class="btn" id="keep">Keep playing</button><button class="btn alt" id="again">Start over</button></div>
+  </div>
+</div>
+
+<aside class="sim-notice">
+  <p class="t">What to notice</p>
+  <p>In an <b>observational study</b> the researchers only observe and record; they don’t change anything. Looking back at records is <b>case-control</b> (retrospective), collecting data at one point in time is <b>cross-sectional</b>, and following a group into the future is a <b>cohort</b> (prospective) study. In a <b>designed experiment</b> the researchers apply a <b>treatment</b> and measure the response. Only a designed experiment can establish <b>cause and effect</b>; an observational study can show an association, but not cause and effect.</p>
+</aside>
+<p class="sim-back"><a href="../index.html">All simulations and games</a></p>
+</main></div>
+<script src="../sim.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const GOAL = 3;
+  /* k: cc = case-control (retrospective), cs = cross-sectional, co = cohort (prospective), x = designed experiment.
+     For experiments: tr = the treatment, d = [the response variable, a trait of the individuals or another detail].
+     Settings follow the book: tutoring, learning communities, equity, health and community businesses (author, 29 Dec 2026). */
+  const S = [
+    // case-control (retrospective)
+    {k: 'cc', t: 'A college researcher looks through the last 8 years of transcripts to compare the graduation rates of students who were in the Puente program with students who were not.'},
+    {k: 'cc', t: 'Public health researchers interview adults with asthma and adults without asthma and ask about the neighborhoods they grew up in, to see if growing up near a freeway is related to asthma.'},
+    {k: 'cc', t: 'A school district reviews its discipline records from the past 5 years to see whether Black students were suspended more often than other students for the same offenses.'},
+    {k: 'cc', t: 'A tutoring center looks back at last year’s sign-in sheets and final grades to see whether students who came to tutoring more often earned higher grades.'},
+    {k: 'cc', t: 'Researchers study bank records from the 1960s to compare how often home loans were denied in Black neighborhoods and in white neighborhoods.'},
+    {k: 'cc', t: 'A Black-owned business association looks at its members’ sales records from the past 3 years to see whether sales were higher after members began advertising on social media.'},
+    // cross-sectional
+    {k: 'cs', t: 'During one week in March, a college surveys a sample of students about how many hours they work and how many units they are taking.'},
+    {k: 'cs', t: 'In October, a polling organization asks a random sample of Latino voters which issues matter most to them in the upcoming election.'},
+    {k: 'cs', t: 'On one night in January, volunteers count the number of people experiencing homelessness in each neighborhood of a city.'},
+    {k: 'cs', t: 'A student government sends a one-time survey asking students whether they have skipped meals this semester because they could not afford food.'},
+    {k: 'cs', t: 'This month, a campus LGBTQ+ resource center surveys students about how safe and welcome they feel on campus.'},
+    {k: 'cs', t: 'On a single Saturday, a researcher records the price of a gallon of milk at every grocery store in two neighborhoods to compare food prices.'},
+    // cohort (prospective)
+    {k: 'co', t: 'A college identifies 500 first-generation students who start this fall and follows them for 4 years to record whether they transfer to a university.'},
+    {k: 'co', t: 'Researchers enroll 2,000 children born this year in low-income neighborhoods and check their health every year until they turn 18.'},
+    {k: 'co', t: 'A MESA program tracks every student who joins this year for 6 years to see how many earn a STEM degree.'},
+    {k: 'co', t: 'A city follows the families who move into a new affordable housing complex and records their employment every year for the next 10 years.'},
+    {k: 'co', t: 'An Umoja program follows its entering students each semester for the next 3 years to measure how many stay enrolled.'},
+    {k: 'co', t: 'Researchers follow a group of newly hired teachers of color for 5 years to see how many are still teaching.'},
+    // designed experiments
+    {k: 'x', t: 'A professor randomly assigns half of her statistics students to weekly group tutoring and the other half to no tutoring, then compares their final exam scores.', tr: 'Weekly group tutoring', d: ['Final exam scores', 'Taking a statistics course']},
+    {k: 'x', t: 'Researchers randomly assign 200 adults with high blood pressure to either a 30-minute daily walk or no exercise program, then measure their blood pressure after 3 months.', tr: 'A 30-minute daily walk', d: ['Blood pressure after 3 months', 'Having high blood pressure']},
+    {k: 'x', t: 'A community college randomly selects half of its new students to get text-message reminders about registration deadlines. The other half get no texts. The college compares how many in each group register on time.', tr: 'Text-message reminders', d: ['Registering on time', 'Being a new student']},
+    {k: 'x', t: 'In a double-blind study, patients are randomly assigned to get a new medication or a placebo, and researchers record how many days it takes each patient to recover.', tr: 'The new medication', d: ['Days until recovery', 'The placebo']},
+    {k: 'x', t: 'A Black-owned bakery randomly chooses 10 days to give a free cookie with every coffee, then compares its total sales on those days with its sales on the other days.', tr: 'A free cookie with every coffee', d: ['Total sales for the day', 'The day of the week']},
+    {k: 'x', t: 'A school district randomly assigns third-grade classrooms to use either a bilingual reading program or the regular program, then compares reading test scores at the end of the year.', tr: 'The bilingual reading program', d: ['Reading test scores', 'Being in third grade']},
+    {k: 'x', t: 'Each student in a sample takes a statistics pre-test, then completes an online review module, then takes a post-test. Researchers compare each student’s two scores.', tr: 'The online review module', d: ['The post-test score', 'The pre-test']},
+    {k: 'x', t: 'A college randomly assigns students with financial need to receive a free monthly bus pass or no bus pass, then compares their class attendance.', tr: 'A free monthly bus pass', d: ['Class attendance', 'Having financial need']},
+    {k: 'x', t: 'A counselor randomly assigns students with test anxiety to a 4-week mindfulness workshop or a waitlist, then measures everyone’s anxiety scores.', tr: 'The mindfulness workshop', d: ['Anxiety scores', 'Having test anxiety']},
+    {k: 'x', t: 'A public library randomly chooses half of the families who sign up to receive a free children’s book in the mail every month, then compares how many minutes a week the children in each group spend reading.', tr: 'A free children’s book every month', d: ['Minutes spent reading each week', 'The size of the family']},
+    {k: 'x', t: 'A gym randomly assigns half of its new members to free sessions with a personal trainer for their first month, then compares how many in each group are still members 6 months later.', tr: 'Free sessions with a personal trainer', d: ['Still being a member after 6 months', 'Being a new member']},
+    {k: 'x', t: 'A community garden randomly assigns its plots to either a new compost mix or no compost, then compares how many pounds of vegetables each plot grows.', tr: 'The new compost mix', d: ['Pounds of vegetables grown', 'The size of each plot']}
+  ];
+  const TYPE = {cc: 'Case-control (retrospective)', cs: 'Cross-sectional', co: 'Cohort (prospective)'};
+  const TYPEWHY = {
+    cc: 'It looks back in time at records or memories, so it is a case-control (retrospective) study.',
+    cs: 'The data are collected at one point in time, so it is a cross-sectional study.',
+    co: 'It identifies a group and follows it into the future, so it is a cohort (prospective) study.'};
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = SimKit.rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let bagO = [], bagX = [], cur, step, ok, streak = 0, mastered = false, celebT = null, lastX = [];
+
+  function pick(){
+    // about half experiments, never 3 of the same kind in a row
+    let x = Math.random() < .5;
+    if (lastX.length >= 2 && lastX[0] === lastX[1]) x = !lastX[1];
+    lastX = lastX.concat(x).slice(-2);
+    if (x){ if (!bagX.length) bagX = shuffle(S.filter(s => s.k === 'x')); return bagX.pop(); }
+    if (!bagO.length) bagO = shuffle(S.filter(s => s.k !== 'x')); return bagO.pop();
+  }
+  function buttons(id, opts, cols, onpick){
+    const c = $(id); c.style.setProperty('--c', cols); c.classList.toggle('c3', cols === 3);
+    c.innerHTML = opts.map(o => `<button class="opt" data-v="${o.v}">${esc(o.t)}</button>`).join('');
+    c.querySelectorAll('.opt').forEach(b => b.onclick = () => onpick(b.dataset.v));
+  }
+  function mark(id, right, chosen){
+    $(id).querySelectorAll('.opt').forEach(b => { b.disabled = true;
+      b.className = 'opt ' + (b.dataset.v === right ? 'right' : b.dataset.v === chosen ? 'wrong' : 'dim'); });
+  }
+  function note(id, good, text){ $(id).className = 'note ' + (good ? 'ok' : 'no'); $(id).innerHTML = (good ? '✓ ' : '✗ ') + text; }
+
+  function round(){
+    cur = pick(); step = 1; ok = true;
+    $('txt').textContent = cur.t;
+    const s = $('scen'); s.classList.remove('in'); void s.offsetWidth; if (!reduce()) s.classList.add('in');
+    ['n1', 'n2', 'n3'].forEach(n => { $(n).className = 'note'; $(n).innerHTML = ''; });
+    $('s2').className = 'step'; $('s3').className = 'step';
+    $('sign').className = 'sign'; $('fb').className = 'fb'; $('fb').innerHTML = ''; $('next').hidden = true;
+    buttons('c1', [{v: 'o', t: 'Observational study'}, {v: 'x', t: 'Designed experiment'}], 2, answer1);
+    status();
+  }
+  const isX = () => cur.k === 'x';
+  function answer1(v){
+    if (step !== 1) return; step = 2;
+    const right = isX() ? 'x' : 'o', good = v === right; ok = ok && good;
+    mark('c1', right, v);
+    note('n1', good, isX() ? 'The researchers apply a treatment and measure the result, so this is a designed experiment.'
+                           : 'The researchers only observe and record; they don’t change anything. This is an observational study.');
+    // question 2 follows the correct kind of study
+    if (isX()){
+      $('q2').innerHTML = '<span class="n">2</span>What is the treatment in this experiment?';
+      buttons('c2', shuffle([{v: 't', t: cur.tr}, {v: 'r', t: cur.d[0]}, {v: 'o', t: cur.d[1]}]), 3, answer2);
+    } else {
+      $('q2').innerHTML = '<span class="n">2</span>What type of observational study is it?';
+      buttons('c2', ['cc', 'cs', 'co'].map(k => ({v: k, t: TYPE[k]})), 3, answer2);
+    }
+    $('s2').className = 'step show'; show('s2');
+  }
+  function answer2(v){
+    if (step !== 2) return; step = 3;
+    const right = isX() ? 't' : cur.k, good = v === right; ok = ok && good;
+    mark('c2', right, v);
+    note('n2', good, isX() ? `The treatment is ${cur.tr.charAt(0).toLowerCase() + cur.tr.slice(1)}.${v === 'r' ? ` ${cur.d[0]} is the response variable, what is measured.` : ''}`
+                           : TYPEWHY[cur.k]);
+    buttons('c3', [{v: 'y', t: 'Yes'}, {v: 'n', t: 'No'}], 2, answer3);
+    $('s3').className = 'step show'; show('s3');
+  }
+  function answer3(v){
+    if (step !== 3) return; step = 4;
+    const right = isX() ? 'y' : 'n', good = v === right; ok = ok && good;
+    mark('c3', right, v);
+    note('n3', good, isX() ? 'Yes. A designed experiment can establish cause and effect, because the researchers apply the treatment and control the conditions.'
+                           : 'No. An observational study can show an association, but it cannot establish cause and effect.');
+    if (ok){
+      streak++;
+      $('sign').className = 'sign show';
+      $('fb').className = 'fb ok';
+      $('fb').innerHTML = `<span><p><b>All three correct!</b> ${mastered ? `That makes ${streak} rounds in a row.` : streak >= GOAL ? `That makes ${GOAL} rounds in a row!` : `You have won ${streak} round${streak > 1 ? 's' : ''} in a row. ${GOAL - streak} more to go!`}</p></span>`;
+    } else {
+      streak = 0;
+      $('fb').className = 'fb no';
+      $('fb').innerHTML = `<p>You need all three right to win the round. Your streak starts again from 0. <span class="cheer">Try it again, you've got this!</span></p>`;
+    }
+    $('next').hidden = false; status();
+    if (!mastered && streak >= GOAL){ mastered = true; celebT = setTimeout(celebrate, 700); }
+    else { $('next').focus({preventScroll: true}); show('next'); }
+  }
+  function show(id){
+    setTimeout(() => $(id).scrollIntoView({block: 'nearest', behavior: SimKit.embed || reduce() ? 'auto' : 'smooth'}), SimKit.embed ? 150 : 0);
+  }
+  function top(){
+    if (SimKit.embed) setTimeout(() => $('scen').scrollIntoView({block: 'nearest'}), 150);
+    else { const r = $('scen').getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) $('scen').scrollIntoView({block: 'start', behavior: reduce() ? 'auto' : 'smooth'}); }
+    document.querySelector('#c1 .opt').focus({preventScroll: true});
+  }
+  function status(){
+    $('streakn').textContent = streak;
+    $('dots').innerHTML = Array.from({length: GOAL}, (_, i) => `<i class="${i < Math.min(streak, GOAL) ? 'on' : ''}"></i>`).join('');
+  }
+  function celebrate(){
+    $('master').classList.add('show'); $('keep').focus({preventScroll: true});
+    if (reduce()) return;
+    const cols = ['#E9A23B', '#C8312B', '#365F91', '#1E7B3A', '#7030A0', '#f2d14c', '#2F6FD0'];
+    for (let i = 0; i < 90; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      const dur = 1.8 + Math.random() * 1.6;
+      c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 1080 - 540}deg;animation-duration:${dur}s;animation-delay:${Math.random() * .6}s`;
+      document.body.appendChild(c); setTimeout(() => c.remove(), (dur + 0.8) * 1000);
+    }
+  }
+  function startOver(){ clearTimeout(celebT); streak = 0; mastered = false; $('master').classList.remove('show'); round(); }
+  $('next').onclick = () => { round(); top(); };
+  $('reset').onclick = startOver;
+  $('again').onclick = startOver;
+  $('keep').onclick = () => { $('master').classList.remove('show'); round(); top(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('master').classList.contains('show')) $('keep').click(); });
+  if (/[?&]selftest\b/.test(location.search)) window.__state = () => ({k: cur.k, streak, step, mastered});
+  round();
+})();
+</script>
+</body></html>
