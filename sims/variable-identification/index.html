@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Variable Identification Game – Introduction to Statistics with Technology</title><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Stat-Man reads a variable from a card. Classify it as qualitative nominal, qualitative ordinal, quantitative discrete or quantitative continuous, and get 7 in a row to win.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../sim.css">
+<style>
+/* page-specific styles for this game */
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto;gap:.2rem 1.1rem;align-items:end;margin:0 0 .6rem}
+.hero{grid-row:1/3;position:relative;align-self:end}
+.hero img{display:block;width:150px;height:auto;border-radius:10px;border:2px solid var(--navy)}
+.hero .card{position:absolute;right:-10px;top:44%;width:44px;height:30px;background:#fff;border:1.5px solid #8b6a2e;border-radius:3px;transform:rotate(12deg);box-shadow:1px 2px 3px rgba(0,0,0,.25);font:700 .75rem/27px var(--sans);text-align:center;color:#8b6a2e}
+.balloon{position:relative;background:#fff;border:2.5px solid #1d2a4d;border-radius:22px;padding:.7rem 1rem;font:700 1.25rem/1.3 var(--sans);color:#1d2a4d;min-height:3.4rem;display:flex;flex-direction:column;justify-content:center;margin-bottom:.9rem}
+.balloon small{font:600 .78rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+.balloon::before{content:"";position:absolute;left:-2px;bottom:-16px;border-width:16px 0 0 26px;border-style:solid;border-color:#1d2a4d transparent transparent transparent;transform:skewX(-20deg)}
+.balloon::after{content:"";position:absolute;left:2px;bottom:-11px;border-width:12px 0 0 20px;border-style:solid;border-color:#fff transparent transparent transparent;transform:skewX(-20deg)}
+.balloon.in{animation:talk .35s ease-out}
+@keyframes talk{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.choices{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.opt{font:600 1rem/1.2 var(--sans);text-align:left;padding:.55rem .7rem;min-height:48px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.opt small{font-weight:500;font-size:.8rem;color:var(--muted)}
+.opt:hover:not(:disabled){background:var(--navy-tint)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#1E7B3A;background:#E6F2E8;color:#14592a}
+.opt.wrong{border-color:#8a2a24;background:#FBEAE8;color:#8a2a24}
+.opt.dim{opacity:.45}
+.sign{position:absolute;inset:-6px;display:none;align-items:center;justify-content:center;pointer-events:none}
+.sign.show{display:flex}
+.sign span{background:#1E7B3A;color:#fff;font:800 2.6rem/1 var(--sans);letter-spacing:.02em;padding:.45rem 1.4rem;border-radius:12px;border:4px solid #fff;box-shadow:0 0 0 4px #1E7B3A,0 8px 20px rgba(0,0,0,.25);transform:rotate(-4deg);animation:signpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes signpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sign span,.balloon.in{animation:none}}
+@media (max-width:600px){
+  .stage{grid-template-columns:96px minmax(0,1fr)}
+  .hero img{width:96px}
+  .hero .card{width:34px;height:24px;line-height:21px;font-size:.65rem;right:-8px}
+  .balloon{font-size:1.08rem;padding:.55rem .75rem}
+  .choices{grid-column:1/3}
+  .hero{grid-row:1/2}
+  .opt{font-size:.94rem}
+  .sign span{font-size:2.1rem}
+}
+.fb{display:none;margin:0 0 .5rem;padding:.4rem .7rem;border-radius:8px;font-size:.95rem}
+.fb.ok{display:flex;gap:.8rem;align-items:center;background:#E6F2E8;border:1.5px solid #1E7B3A}
+.fb.no{display:block;background:#FBEAE8;border:1.5px solid #8a2a24}
+.balloon{grid-column:2;grid-row:1}.choices{grid-column:2;grid-row:2}
+@media (max-width:600px){.choices{grid-column:1/3}}
+.fb .big{font:800 1.1rem/1.1 var(--sans);color:#1E7B3A;margin-right:.3rem}
+.fb.ok p{margin:0}
+.fb p{margin:.15rem 0}
+.fb .cheer{font-weight:700;color:#8a2a24;margin-top:.35rem}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fb .badge{animation:none}}
+.sim .sim-row{margin:0}
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin:.5rem 0 0}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);background:#fff;transition:background .2s}
+.dots i.on{background:#E9A23B;border-color:#b87710}
+.streak .lab{color:var(--muted);font-size:.9rem}.streak b{font-size:1.1rem}
+/* the master overlay */
+.master{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(20,24,40,.55);padding:16px}
+.master.show{display:flex}
+.mcard{position:relative;background:#fff;border:3px solid var(--navy);border-radius:14px;max-width:440px;width:100%;padding:1.2rem;text-align:center;animation:popin .5s cubic-bezier(.2,1.5,.4,1)}
+.mcard img{width:150px;height:150px;border-radius:12px;border:3px solid var(--navy);display:block;margin:0 auto .6rem;animation:bob 1.2s ease-in-out .5s 3}
+.bubble{position:relative;background:#FFF4C7;border:2px solid #2C4D94;border-radius:16px;padding:.7rem .9rem;font:700 1.15rem/1.35 var(--sans);color:#1d2a4d;margin:0 0 1rem}
+.bubble::before{content:"";position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #2C4D94}
+.mcard .btns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.confetti{position:fixed;top:-20px;width:10px;height:15px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@keyframes popin{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.mcard,.mcard img{animation:none}}
+.dots i.fin{border-style:dashed}
+.dots i.fin.on{border-style:solid}
+.final{display:inline-block;background:#E6D5FF;border:1.5px solid #7030A0;color:#4b1f73;border-radius:999px;padding:.05rem .6rem;font-size:.85rem;font-weight:700;margin-right:.4rem}
+</style>
+</head><body>
+<header class="runhead"><div class="in"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Introduction to Statistics with Technology</a><span class="sep" aria-hidden="true">›</span><a href="../index.html">Simulations and Games</a><span class="sep" aria-hidden="true">›</span><span>Variable Identification Game</span></nav><a class="toollink" href="/statbelt/" target="_blank" rel="noopener"><span class="tl-name">STATBELT Utility</span><span class="tl-beta">beta</span><span class="vh"> (opens in a new tab)</span></a></div></header>
+<div class="wrap"><main>
+<header class="sim-head">
+  <p class="sim-kind">Game</p>
+  <h1>Variable Identification Game</h1>
+  <p class="sim-goes">Goes with <a href="../../chapter-1/section-1-1.html">Section 1.1 Populations, Samples, and Terminology</a></p>
+</header>
+<p class="sim-intro">Stat-Man reads a variable from a card. Decide what type of variable it is. Get 7 right in a row to win. To win, your streak must include all four types and at least one tricky one!</p>
+
+<section class="sim" aria-label="Variable Identification Game">
+  <div class="stage" id="stage">
+    <div class="hero"><img src="statman.jpg" alt="Stat-Man holding up a card."><span class="card" aria-hidden="true">?</span></div>
+    <p class="balloon" id="balloon" aria-live="polite"><small>Stat-Man reads the card</small><span id="var"></span></p>
+    <div class="choices" id="choices" role="group" aria-label="Type of variable">
+      <button class="opt" data-k="nom">Qualitative Nominal<small>a category, no order</small></button>
+      <button class="opt" data-k="ord">Qualitative Ordinal<small>a category with an order</small></button>
+      <button class="opt" data-k="dis">Quantitative Discrete<small>a number you count</small></button>
+      <button class="opt" data-k="con">Quantitative Continuous<small>a number you measure</small></button>
+      <div class="sign" id="sign" aria-hidden="true"><span>Correct!</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="sim-row">
+    <button class="btn" id="next" hidden>Next</button>
+    <button class="btn alt" id="reset">Start over</button>
+  </div>
+  <div class="streak">
+    <div><span class="lab">Streak</span> <b id="streakn">0</b> <span class="lab">of 7</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lab" id="need"></div>
+  </div>
+</section>
+
+<div class="master" id="master" role="dialog" aria-modal="true" aria-labelledby="mtext">
+  <div class="mcard">
+    <img src="data.jpg" alt="Data, Stat-Man's sidekick, smiling.">
+    <p class="bubble" id="mtext">Congratulations! You can classify any variable Stat-Man throws at you!</p>
+    <div class="btns"><button class="btn" id="keep">Keep playing</button><button class="btn alt" id="again">Start over</button></div>
+  </div>
+</div>
+
+<aside class="sim-notice">
+  <p class="t">What to notice</p>
+  <p>First ask: is it a number that counts or measures something? If not, it is <b>qualitative</b>. A qualitative variable is <b>ordinal</b> if its categories have a natural order (like small, medium and large) and <b>nominal</b> if they do not. A quantitative variable is <b>discrete</b> if you count it and <b>continuous</b> if you measure it. Watch out for numbers that are really names, like zip codes, phone numbers and student ID numbers. Doing math with them makes no sense, so they are qualitative and nominal.</p>
+</aside>
+<p class="sim-back"><a href="../index.html">All simulations and games</a></p>
+</main></div>
+<script src="../sim.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const GOAL = 7;
+  const NAME = {nom: 'qualitative nominal', ord: 'qualitative ordinal', dis: 'quantitative discrete', con: 'quantitative continuous'};
+  const WHY = {
+    nom: 'It is a name or category with no natural order, so it is qualitative and nominal.',
+    ord: 'It is a category, and the categories have a natural order, so it is qualitative and ordinal.',
+    dis: 'It is a number that we count, so it is quantitative and discrete.',
+    con: 'It is a number that we measure, so it is quantitative and continuous.'};
+  const TRICK = 'It looks like a number, but it is just a numerical name. Doing math with it makes no sense because it doesn’t count or measure anything, so it is qualitative and nominal.';
+  /* [variable, type]; type 'trick' = a number that is really a name (nominal) */
+  const BANK = [
+    ['Eye color of a student', 'nom'], ['Major of a college student', 'nom'], ['Favorite pizza topping', 'nom'], ['City of birth', 'nom'],
+    ['Make of a car (Toyota, Ford, Honda, …)', 'nom'], ['Blood type', 'nom'], ['Political party', 'nom'], ['Favorite streaming service', 'nom'],
+    ['Language spoken at home', 'nom'], ['Brand of phone', 'nom'], ['Marital status', 'nom'], ['How a student gets to campus (car, bus, bike, walk)', 'nom'],
+    ['Type of pet', 'nom'], ['Hair color', 'nom'], ['Applicant name', 'nom'], ['Favorite music genre', 'nom'],
+    ['Letter grade in a course (A, B, C, D, F)', 'ord'], ['T-shirt size (S, M, L, XL)', 'ord'], ['Class standing (freshman, sophomore, junior, senior)', 'ord'],
+    ['Customer satisfaction (very unhappy to very happy)', 'ord'], ['Pain level (mild, moderate, severe)', 'ord'], ['Amazon star rating (1 to 5 stars)', 'ord'],
+    ['Highest level of education completed', 'ord'], ['Spice level of a salsa (mild, medium, hot)', 'ord'], ['Finishing place in a race (1st, 2nd, 3rd, …)', 'ord'],
+    ['Agreement with a statement (strongly disagree to strongly agree)', 'ord'], ['Coffee size (small, medium, large)', 'ord'], ['Hurricane category (1 to 5)', 'ord'],
+    ['Number of siblings', 'dis'], ['Number of texts you get in a day', 'dis'], ['Number of customers at a coffee shop', 'dis'], ['Number of goals in a soccer game', 'dis'],
+    ['Number of cars in a parking lot', 'dis'], ['Number of pets in a residence', 'dis'], ['Number of students absent today', 'dis'], ['Number of emails in your inbox', 'dis'],
+    ['Number of heads in 10 coin flips', 'dis'], ['Number of books read this year', 'dis'], ['Number of free throws made in a game', 'dis'], ['Number of apps on a phone', 'dis'],
+    ['Number of cookies in a box', 'dis'], ['Number of people in a household', 'dis'], ['Number of times you went to the gym this week', 'dis'], ['Number of classes you are taking', 'dis'],
+    ['Height of a tree', 'con'], ['Weight of a cookie', 'con'], ['Time to finish a quiz', 'con'], ['Distance to work', 'con'],
+    ['Length of a movie', 'con'], ['Amount of rain in a day', 'con'], ['Speed of a baseball pitch', 'con'], ['Temperature outside', 'con'],
+    ['Amount of coffee in a cup', 'con'], ['Battery life of a laptop', 'con'], ['Time spent studying last night', 'con'], ['Length of a fish', 'con'],
+    ['Body temperature', 'con'], ['Gallons of gas used on a road trip', 'con'], ['Height of a student', 'con'], ['Commute time to campus', 'con'],
+    ['Zip code', 'trick'], ['Social security number', 'trick'], ['Student ID number', 'trick'], ['Employee ID number', 'trick'],
+    ['Telephone number', 'trick'], ['Jersey number of a basketball player', 'trick'], ['Area code', 'trick'], ['Bank account number', 'trick'],
+    ['Driver’s license number', 'trick'], ['Course section number', 'trick'], ['Credit card number', 'trick'], ['Flight number', 'trick']
+  ].map(([t, k]) => ({t, k: k === 'trick' ? 'nom' : k, trick: k === 'trick'}));
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = SimKit.rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bags = {};
+  const draw = key => {       // key: nom, ord, dis, con or trick; each bag cycles through its items
+    if (!bags[key] || !bags[key].length) bags[key] = shuffle(BANK.filter(b => key === 'trick' ? b.trick : b.k === key && !b.trick));
+    return bags[key].pop();
+  };
+  let celebT = null, item, step, streak = 0, best = 0, mastered = false, got = new Set(), gotTrick = false, lastKey = null;
+
+  /* what this streak still needs before it can be a winning streak of 7 */
+  function needs(){
+    const miss = ['nom', 'ord', 'dis', 'con'].filter(k => !got.has(k));
+    if (!gotTrick) return {list: ['trick'].concat(miss.filter(k => k !== 'nom')), miss, trick: true};
+    return {list: miss, miss, trick: false};
+  }
+  function pick(){
+    if (!mastered){
+      const n = needs(), left = GOAL - streak;
+      if (n.list.length >= left) return draw(n.list[SimKit.rint(0, n.list.length - 1)]);   // every remaining round must fill a need
+    }
+    // otherwise: mostly the four types, with a tricky one about 1 round in 6, and never the same type twice in a row
+    let key;
+    do { key = Math.random() < 1 / 6 ? 'trick' : ['nom', 'ord', 'dis', 'con'][SimKit.rint(0, 3)]; } while (key === lastKey);
+    return draw(key);
+  }
+  function round(){
+    item = pick(); lastKey = item.trick ? 'trick' : item.k; step = 1;
+    $('var').textContent = item.t;
+    const b = $('balloon'); b.classList.remove('in'); void b.offsetWidth; if (!reduce()) b.classList.add('in');
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = false; o.className = 'opt'; });
+    $('sign').className = 'sign'; $('fb').className = 'fb'; $('fb').innerHTML = ''; $('next').hidden = true;
+    status();
+  }
+  function answer(k){
+    if (step !== 1) return; step = 2;
+    const ok = k === item.k;
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = true;
+      o.className = 'opt ' + (o.dataset.k === item.k ? 'right' : o.dataset.k === k ? 'wrong' : 'dim'); });
+    if (ok){
+      streak++; best = Math.max(best, streak); got.add(item.k); if (item.trick) gotTrick = true;
+      $('sign').className = 'sign show';
+      $('fb').className = 'fb ok';
+      $('fb').innerHTML = `<span><p><b>${item.t}</b> is ${NAME[item.k]}. ${item.trick ? 'Nice, you caught a tricky one! ' : ''}${mastered ? `That makes ${streak} in a row.` : streak >= GOAL ? `That makes ${GOAL} in a row!` : `Your streak is ${streak} in a row.`}</p></span>`;
+    } else {
+      streak = 0; got = new Set(); gotTrick = false;
+      $('fb').className = 'fb no';
+      $('fb').innerHTML = `<p><b>Not quite.</b> <b>${item.t}</b> is ${NAME[item.k]}. ${item.trick ? TRICK : WHY[item.k]}</p><p>Your streak starts again from 0. <span class="cheer">Try it again, you've got this!</span></p>`;
+    }
+    $('next').hidden = false; status();
+    if (!mastered && streak >= GOAL){ mastered = true; celebT = setTimeout(celebrate, 700); }
+    else { $('next').focus({preventScroll: true}); showNext(); }
+  }
+  function showNext(){   // keep the feedback and the Next button on screen
+    setTimeout(() => $('next').scrollIntoView({block: 'nearest', behavior: SimKit.embed || reduce() ? 'auto' : 'smooth'}), SimKit.embed ? 150 : 0);
+  }
+  function top(){        // after Next, bring Stat-Man's balloon back into view if it scrolled away
+    if (SimKit.embed) setTimeout(() => $('stage').scrollIntoView({block: 'nearest'}), 150);
+    else { const r = $('stage').getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) $('stage').scrollIntoView({block: 'start', behavior: reduce() ? 'auto' : 'smooth'}); }
+    document.querySelector('.opt').focus({preventScroll: true});
+  }
+  function status(){
+    $('streakn').textContent = streak;
+    $('dots').innerHTML = Array.from({length: GOAL}, (_, i) => `<i class="${i < Math.min(streak, GOAL) ? 'on' : ''}"></i>`).join('');
+    if (mastered){ $('need').textContent = ''; return; }
+    const n = needs(), parts = n.miss.map(k => NAME[k].replace(/^\w+ /, ''));
+    if (n.trick) parts.push('a tricky one');
+    $('need').textContent = parts.length ? 'Still needed in this streak: ' + parts.join(', ') : 'Your streak has every type. Keep going!';
+  }
+  function celebrate(){
+    $('master').classList.add('show'); $('keep').focus({preventScroll: true});
+    if (reduce()) return;
+    const cols = ['#E9A23B', '#C8312B', '#365F91', '#1E7B3A', '#7030A0', '#f2d14c', '#2F6FD0'];
+    for (let i = 0; i < 90; i++){
+      const c = document.createElement('i'); c.className = 'confetti';
+      const dur = 1.8 + Math.random() * 1.6;
+      c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 1080 - 540}deg;animation-duration:${dur}s;animation-delay:${Math.random() * .6}s`;
+      document.body.appendChild(c); setTimeout(() => c.remove(), (dur + 0.8) * 1000);
+    }
+  }
+  function startOver(){ clearTimeout(celebT); streak = 0; best = 0; mastered = false; got = new Set(); gotTrick = false; $('master').classList.remove('show'); round(); }
+  document.querySelectorAll('.opt').forEach(o => o.onclick = () => answer(o.dataset.k));
+  $('next').onclick = () => { round(); top(); };
+  $('reset').onclick = startOver;
+  $('again').onclick = startOver;
+  $('keep').onclick = () => { $('master').classList.remove('show'); round(); top(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('master').classList.contains('show')) $('keep').click(); });
+  if (/[?&]selftest\b/.test(location.search)) window.__state = () => ({k: item.k, trick: item.trick, t: item.t, streak, step, mastered, got: [...got], gotTrick});
+  round();
+})();
+</script>
+</body></html>
