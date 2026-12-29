@@ -160,6 +160,16 @@
    ],
    "blurb": "Stat-Man reads a variable from a card. Classify it as qualitative nominal, qualitative ordinal, quantitative discrete or quantitative continuous. Get 7 in a row, including all four types and at least one tricky one like a zip code, to win.",
    "statbelt": false
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling Technique Identification Game",
+   "kind": "Game",
+   "sections": [
+    "1.2"
+   ],
+   "blurb": "Read how a tutoring center, learning community, Black-owned business or community group plans to collect its data, and identify the technique: simple random, stratified, systematic, cluster or convenience. Get 6 in a row, including all five techniques, to win.",
+   "statbelt": false
   }
  ]
 }
