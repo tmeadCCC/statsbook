@@ -70,7 +70,7 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
   <h1>What’s Wrong With This Conclusion? Game</h1>
   <p class="sim-goes">Goes with <a href="../../chapter-1/section-1-4.html">Section 1.4 Types of Error in Statistics</a></p>
 </header>
-<p class="sim-intro">Every survey or study below has a flaw. Read it and identify the cause of the bias or error. Get 5 right in a row to win. To win, your streak must include a cause and effect error, pollster pressure, a self-selected survey, a loaded question and an overgeneralization!</p>
+<p class="sim-intro">Every survey or study below has a flaw. Read it and identify the cause of the bias or error. Get 5 right in a row to win.</p>
 
 <section class="sim" aria-label="What’s Wrong With This Conclusion? Game">
   <div class="scen" id="scen" aria-live="polite"><p class="how"><b>The survey or study</b><span id="txt"></span></p></div>
@@ -90,7 +90,6 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
   <div class="streak">
     <div><span class="lab">Streak</span> <b id="streakn">0</b> <span class="lab">of 5</span></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
-    <div class="lab" id="need"></div>
   </div>
 </section>
 
@@ -104,7 +103,7 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
 
 <aside class="sim-notice">
   <p class="t">What to notice</p>
-  <p>Ask how the data were collected and what was concluded. A link between two variables is not proof that one <b>causes</b> the other; look for a confounding variable. People may not answer honestly under <b>pollster pressure</b>. In a <b>self-selected survey</b>, people with strong opinions choose to respond. A <b>loaded question</b> uses wording that pushes people toward an answer. An <b>overgeneralization</b> applies a result from a smaller group to a larger population.</p>
+  <p>Ask how the data were collected and what was concluded. A link between two variables is not proof that one <b>causes</b> the other; look for a confounding variable. People may not answer honestly under <b>pollster pressure</b>. In a <b>self-selected survey</b>, people with strong opinions choose to respond. A <b>loaded question</b> uses wording that pushes people toward an answer. An <b>overgeneralization</b> applies a result from a smaller group to a larger population. <b>Nonresponse bias</b> happens when the people who don’t respond differ from those who do. An <b>incomplete frame</b> leaves part of the population off the list, so those individuals can never be chosen.</p>
 </aside>
 <p class="sim-back"><a href="../index.html">All simulations and games</a></p>
 </main></div>
@@ -112,14 +111,13 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const GOAL = 5, KEYS = ['cause', 'pressure', 'self', 'loaded', 'over'];
+  const GOAL = 5, KEYS = ['cause', 'pressure', 'self', 'loaded', 'over', 'nonresp', 'frame'];
   const LABEL = {cause: 'Cause and effect error', pressure: 'Pollster pressure', self: 'Self-selected survey', loaded: 'Loaded question',
     over: 'Overgeneralization', frame: 'Incomplete frame', entry: 'Data entry error', nonresp: 'Nonresponse bias',
     none: 'There is no source of non-sampling error or bias.'};
-  const SHORT = {cause: 'cause and effect', pressure: 'pollster pressure', self: 'self-selected', loaded: 'loaded question', over: 'overgeneralization'};
   // wrong choices that could be argued for a kind of scenario are never offered with it
-  const AVOID = {cause: [], pressure: ['loaded'], self: ['nonresp', 'frame'], loaded: ['pressure'], over: ['frame']};
-  /* Every scenario has a flaw (author, 29 Dec 2026). k: the flaw. A winning streak of 5 holds one of each of the five kinds. */
+  const AVOID = {cause: [], pressure: ['loaded'], self: ['nonresp', 'frame'], loaded: ['pressure'], over: ['frame'], nonresp: ['self', 'frame'], frame: ['over', 'self', 'nonresp']};
+  /* Every scenario has a flaw (author, 29 Dec 2026). k: the flaw. A winning streak of 5 holds 5 different kinds, from any of the 7 (not told to the student). */
   const S = [
     // cause and effect errors
     {k: 'cause', t: 'In summer months, attendance at National Parks increases, and so does the price of gasoline. A researcher concludes that National Park attendance is causing the gas price to increase.',
@@ -205,18 +203,50 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
     {k: 'over', t: 'A study of members at a downtown gym finds that 75% eat at least five servings of vegetables a day. A health website concludes that most adults in the city eat five servings of vegetables a day.',
      w: 'This is an overgeneralization. Gym members are a health-focused subgroup, so their habits don’t represent all adults in the city.'},
     {k: 'over', t: 'An after-school tutoring program for 4th graders raises math test scores by 15 points. The school board concludes that the same program will raise scores by 15 points for high school students.',
-     w: 'This is an overgeneralization. The program was only shown to work for 4th graders, not for older students.'}
+     w: 'This is an overgeneralization. The program was only shown to work for 4th graders, not for older students.'},
+    // nonresponse bias
+    {k: 'nonresp', t: 'A college emails a survey about food insecurity to a random sample of 1,000 students. Only 150 respond, and 5% of them report skipping meals to save money. The college concludes that food insecurity is rare on campus.',
+     w: 'This is nonresponse bias. Students juggling jobs and money worries have the least time to answer, so the people who did not respond likely differ from those who did.'},
+    {k: 'nonresp', t: 'A city mails a 20-page housing survey to randomly selected households. Only 12% return it, most of them retirees who own their homes. The city concludes that residents are satisfied with housing costs.',
+     w: 'This is nonresponse bias. Renters and busy working families were less likely to finish a long survey, so the people who responded are not like those who didn’t.'},
+    {k: 'nonresp', t: 'A researcher calls randomly chosen phone numbers between 10 a.m. and 2 p.m. on weekdays to ask about work schedules. Most people who answer are retired or work from home, so the researcher concludes that most adults have flexible schedules.',
+     w: 'This is nonresponse bias. People with fixed work hours were at work and did not answer, so their schedules were left out of the results.'},
+    {k: 'nonresp', t: 'A company randomly selects 200 employees for a survey about workload. Many with the heaviest workloads say they have no time to fill it out, and only 40% respond. The company concludes that workloads are manageable.',
+     w: 'This is nonresponse bias. The busiest employees were the least likely to respond, and they are exactly the people with the heaviest workloads.'},
+    {k: 'nonresp', t: 'A professor contacts a random sample of 50 students who dropped her course to ask why they left. Only 9 reply, and most say it was for personal reasons. She concludes that the course itself was not the problem.',
+     w: 'This is nonresponse bias. Students who were unhappy with the course may not want to explain that to the professor, so the 41 who didn’t reply may have had very different reasons.'},
+    {k: 'nonresp', t: 'A health department randomly selects 500 residents for an in-person health interview. 45% decline, mostly people who are sick or working long hours. The department concludes that its residents are healthier than the state average.',
+     w: 'This is nonresponse bias. The people who declined were more likely to be sick or overworked, so the residents who took part look healthier than the whole county.'},
+    {k: 'nonresp', t: 'A college mails a career survey to a random sample of 300 graduates. Only 35% return it, and 90% of those report a high salary. The college advertises that its graduates earn high salaries.',
+     w: 'This is nonresponse bias. Graduates with successful careers are proud to respond, while those who are struggling are less likely to reply.'},
+    {k: 'nonresp', t: 'A survey printed only in English is mailed to a random sample of homes in a neighborhood where many residents speak Spanish. Only 25% respond, and most support the new park design. The city concludes that the neighborhood supports the design.',
+     w: 'This is nonresponse bias. Residents who read only Spanish could not respond, so their opinions are missing from the results.'},
+    // incomplete frame
+    {k: 'frame', t: 'To estimate how many county residents have health insurance, a researcher randomly selects people from the patient lists of local doctors’ offices. 97% have insurance, so the researcher concludes that almost everyone in the county is insured.',
+     w: 'This is an incomplete frame. People without insurance are less likely to be on a doctor’s patient list, so they had little chance of being chosen.'},
+    {k: 'frame', t: 'To predict a city election, a pollster randomly dials numbers from the landline phone directory. 62% support the older candidate, so the pollster predicts an easy win for that candidate.',
+     w: 'This is an incomplete frame. Many voters, especially younger voters, have only cell phones and could never be chosen.'},
+    {k: 'frame', t: 'A city wants to know how residents get to work, so it randomly surveys people from the list of registered car owners. 85% say they drive, so the city concludes that most residents drive to work.',
+     w: 'This is an incomplete frame. Residents who don’t own a car are not on the list, and they are the ones most likely to take the bus, bike or walk.'},
+    {k: 'frame', t: 'To learn what county residents need from homeless services, a researcher mails surveys to addresses randomly chosen from county property records. Most say the current services are enough, so the county concludes that no new services are needed.',
+     w: 'This is an incomplete frame. People experiencing homelessness have no address in the property records, so the people the services are for could never be chosen.'},
+    {k: 'frame', t: 'To learn how often adults in a city use the public library, researchers randomly choose people from the list of library card holders. 80% visited in the past month, so they conclude that most adults use the library.',
+     w: 'This is an incomplete frame. Adults who don’t have a library card could never be chosen, and they are the least likely to use the library.'},
+    {k: 'frame', t: 'To measure student satisfaction, a community college randomly samples students from the list of those who completed the spring semester. 88% are satisfied, so the college concludes that nearly all of its students are satisfied.',
+     w: 'This is an incomplete frame. Students who dropped out during the semester are not on the list, and they may be the least satisfied.'},
+    {k: 'frame', t: 'To learn how many families in the city need food assistance, a food bank randomly surveys households from its email newsletter list. Only 10% say they need help, so it concludes that the need is small.',
+     w: 'This is an incomplete frame. Families without internet access, or who have never heard of the food bank, are not on the newsletter list.'},
+    {k: 'frame', t: 'To estimate how many students have a quiet place to study at home, a school district randomly samples students from the list of families signed up for its online parent portal. 90% say yes, so the district concludes that nearly all students have one.',
+     w: 'This is an incomplete frame. Families without internet or a computer are less likely to be on the portal list, and their students are the most likely to lack a quiet study space.'}
   ];
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = SimKit.rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let bags = {}, celebT = null, cur, step, streak = 0, mastered = false, got = new Set(), lastK = null;
-  function needs(){ return KEYS.filter(k => !got.has(k)); }
   function pick(){
-    let k;
-    const miss = needs();
-    if (!mastered) k = miss[SimKit.rint(0, miss.length - 1)];   // a winning streak needs one of each kind
-    else do { k = KEYS[SimKit.rint(0, 4)]; } while (k === lastK);
+    // every round of a streak is a different kind, so a winning streak covers 5 different kinds
+    const pool = KEYS.filter(k => mastered ? k !== lastK : !got.has(k));
+    const k = pool[SimKit.rint(0, pool.length - 1)];
     if (!bags[k] || !bags[k].length) bags[k] = shuffle(S.filter(s => s.k === k));
     return bags[k].pop();
   }
@@ -263,9 +293,6 @@ html.embed .master{position:absolute;align-items:flex-start;padding-top:40px}
   function status(){
     $('streakn').textContent = streak;
     $('dots').innerHTML = Array.from({length: GOAL}, (_, i) => `<i class="${i < Math.min(streak, GOAL) ? 'on' : ''}"></i>`).join('');
-    if (mastered){ $('need').textContent = ''; return; }
-    const miss = needs();
-    $('need').textContent = miss.length ? 'Still needed in this streak: ' + miss.map(k => SHORT[k]).join(', ') : '';
   }
   function celebrate(){
     $('master').classList.add('show'); $('keep').focus({preventScroll: true});
