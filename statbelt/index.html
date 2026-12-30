@@ -29,11 +29,11 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
     var o={},B=BASE[mode];Object.keys(B).forEach(function(k){o[k]=shift(B[k],hue);});
     var bg=o.bg,white=[1,1,1];
     if(mode==='light'){
-      var a=rgb2hsl(o.acc);while(cr(hsl2rgb(a[0],a[1],a[2]),white)<4.6&&a[2]>.1)a[2]-=.01;o.acc=hsl2rgb(a[0],a[1],a[2]);o.accink=white;
-      var m=rgb2hsl(o.mute);while(cr(hsl2rgb(m[0],m[1],m[2]),bg)<4.6&&m[2]>.05)m[2]-=.01;o.mute=hsl2rgb(m[0],m[1],m[2]);
+      var a=rgb2hsl(o.acc);while(Math.min(cr(hsl2rgb(a[0],a[1],a[2]),white),cr(hsl2rgb(a[0],a[1],a[2]),bg),cr(hsl2rgb(a[0],a[1],a[2]),o.head))<4.6&&a[2]>.1)a[2]-=.01;o.acc=hsl2rgb(a[0],a[1],a[2]);o.accink=white;
+      var m=rgb2hsl(o.mute);while(Math.min(cr(hsl2rgb(m[0],m[1],m[2]),bg),cr(hsl2rgb(m[0],m[1],m[2]),o.head))<4.6&&m[2]>.05)m[2]-=.01;o.mute=hsl2rgb(m[0],m[1],m[2]);
     }else{
       var ai=rgb2hsl(o.accink);o.accink=hsl2rgb(ai[0],ai[1],ai[2]);
-      var m2=rgb2hsl(o.mute);while(cr(hsl2rgb(m2[0],m2[1],m2[2]),bg)<4.6&&m2[2]<.95)m2[2]+=.01;o.mute=hsl2rgb(m2[0],m2[1],m2[2]);
+      var m2=rgb2hsl(o.mute);while(Math.min(cr(hsl2rgb(m2[0],m2[1],m2[2]),bg),cr(hsl2rgb(m2[0],m2[1],m2[2]),o.head))<4.6&&m2[2]<.95)m2[2]+=.01;o.mute=hsl2rgb(m2[0],m2[1],m2[2]);
     }
     var out={};Object.keys(o).forEach(function(k){out['--'+k]=r2h(o[k]);});return out;
   }
@@ -211,7 +211,7 @@ table.ct.grpt td:first-child,table.ct.grpt th:first-child{text-align:left!import
 .dd .ddh{display:block;padding:8px 12px 2px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .dd button.sub{padding-left:26px}
 .dd{max-width:92vw}@media(max-width:560px){.mi:nth-last-child(-n+2) .dd{left:auto;right:0}}.dd details>summary{display:block;cursor:pointer;padding:8px 12px;border-radius:4px;font-weight:600;list-style:none}.dd details>summary::-webkit-details-marker{display:none}.dd details>summary::before{content:'\25B8';display:inline-block;width:1.1em;color:var(--mute)}.dd details[open]>summary::before{content:'\25BE'}.dd details>summary:hover{background:var(--hover)}.dd .ddg2>summary{padding-left:26px;font-weight:500}.dd button.sub2{padding-left:50px}.dd .ddg2 button.sub2{padding-left:50px}.dd .soon{display:block;padding:6px 12px 8px 34px;font-size:13px;color:var(--mute)}
-.tsum{margin:10px 0 2px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--hover)}.tsum h4,.tdec h4{margin:0 0 4px;font-size:14px}.tsum div{margin:2px 0}
+.tsum{margin:10px 0 2px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--hover)}.tsum h4,.tdec h4,.tsum h3,.tdec h3{margin:0 0 4px;font-size:14px}.tsum div{margin:2px 0}
 .tdec{margin-top:10px;padding:8px 12px;border:1px solid var(--acc);border-radius:6px}.tdec p{margin:4px 0}.tdec .sym{font-weight:700;font-size:16px}
 .ordlist{margin:0 0 6px;padding:0;list-style:none;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px}.ordlist li{display:flex;align-items:center;gap:6px;padding:3px 8px;border-bottom:1px solid var(--line)}.ordlist li:last-child{border-bottom:0}.ordlist li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ordlist button{padding:1px 8px;font-size:12px}
 .hscroll{overflow-x:auto;max-width:100%}.hscroll table.ct{width:auto}.hscroll th,.hscroll td{white-space:nowrap;text-align:right!important}.hscroll table.ct th,.hscroll table.ct td{padding:5px 7px;font-size:13px}.hscroll th{white-space:normal;line-height:1.2;vertical-align:bottom;min-width:0;max-width:92px}
@@ -243,6 +243,11 @@ details.m>summary{display:none}
 .themelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .themelist label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;background:var(--paper);font-size:14px}
 .themelist label:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tsum h3,.tdec h3{margin:0 0 4px;font-size:14px;font-weight:700}.dright>h3{font-weight:700}
+#qqhelp>summary,details[data-k]>summary{padding:3px 0}
+#opttitle:focus{outline:none}#opttitle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-10000px;top:auto}.skip:focus{position:static;display:inline-block;margin:6px 14px;padding:4px 10px;border-radius:5px;background:var(--acc);color:var(--accink);outline:2px solid var(--ink);outline-offset:2px}#gridend:focus{outline:none}
 .themelist input{margin:0}.themelist .sw{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25);display:inline-block}
 </style>
 <body>
@@ -252,7 +257,7 @@ details.m>summary{display:none}
   <p>Type, copy/paste, or import data by dragging and dropping .csv or .xls files into the table.  Then use the menus below to describe your data, graph it, run statistical tests, or use the built-in calculators.</p>
 </header>
 <nav class="mbar" aria-label="Main menu">
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Data</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Data</button>
     <div class="dd">
       <button data-sec="s-import">Import or export data</button>
       <button data-sec="s-sort">Sort a column</button>
@@ -263,14 +268,14 @@ details.m>summary{display:none}
       <button data-sec="s-pabove">Proportion of values above a value</button>
       <button data-sec="s-smean">Take samples and find sample means</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Descriptive Statistics</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Descriptive Statistics</button>
     <div class="dd">
       <button data-sec="s-stats">Basic Statistics</button>
       <button data-sec="s-ft">Frequency Tables</button>
       <button data-sec="d-corr">Correlation</button>
       <button data-sec="d-reg">Regression</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Graphs</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Graphs</button>
     <div class="dd">
       <button data-sec="gopts" data-gt="hist">Histogram</button>
       <button data-sec="gopts" data-gt="box">Boxplot</button>
@@ -282,7 +287,7 @@ details.m>summary{display:none}
       <button data-sec="g-bar">Bar graph</button>
       <button data-sec="g-pie">Pie chart</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Calculators</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Calculators</button>
     <div class="dd">
       <button data-sec="c-disc">Custom Discrete Probability Calculator</button>
       <button data-sec="c-bin">Binomial Calculator</button>
@@ -292,7 +297,7 @@ details.m>summary{display:none}
       <button data-sec="c-unif">Uniform Distribution Calculator</button>
       <button data-sec="c-comb">Combinatorics</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Inference</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Inference</button>
     <div class="dd" id="testdd">
       <details class="ddg"><summary>Inference for Proportions</summary>
         <details class="ddg2"><summary>One sample</summary>
@@ -339,21 +344,21 @@ details.m>summary{display:none}
       </details>
       <button class="ddtop" data-sec="t-av" data-title="One-way ANOVA: compare several means">One-way ANOVA</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Help</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Help</button>
     <div class="dd">
       <a id="userguide" href="guide.html" target="_blank" rel="noopener noreferrer">User’s Guide (opens in a new tab)</a>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Settings</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Settings</button>
     <div class="dd">
       <button class="ddtop" data-sec="s-theme" data-title="Settings: color scheme">Color scheme</button>
     </div></div>
-  <div class="mi"><button class="mb" aria-haspopup="true" aria-expanded="false">Textbook</button>
+  <div class="mi"><button class="mb" aria-expanded="false">Textbook</button>
     <div class="dd">
       <a id="textbook" href="https://statswithtech.org/" target="_blank" rel="noopener noreferrer">Intro to Statistics with Tech (textbook home page)</a>
     </div></div>
 </nav>
 
-<div class="layout">
+<div class="layout" role="main">
   <section class="panel">
     <h2>Data</h2>
     <div class="bar">
@@ -364,16 +369,17 @@ details.m>summary{display:none}
       <button id="more">Add 10 rows</button>
       <button id="importbtn">Import CSV or Excel file…</button>
     </div>
-    <div class="scroll"><table id="grid"></table></div>
+    <a class="skip" href="#gridend">Skip past the data table</a>
+    <div class="scroll"><table id="grid"></table></div><span id="gridend" tabindex="-1"></span>
     <div id="kbhint" hidden style="padding:6px 14px 0;font-size:13px;color:var(--mute)">Need a minus sign or letters in this column? <button id="kbfull" type="button" style="padding:3px 9px;font-size:13px">Use full keyboard</button></div>
     <div id="msg" role="status"></div>
   </section>
 
-  <aside class="panel menu"><h2 class="oh"><span id="opttitle"></span><button id="optx" class="x" aria-label="Close options">×</button></h2>
+  <aside class="panel menu"><h2 class="oh"><span id="opttitle" tabindex="-1"></span><button id="optx" class="x" aria-label="Close options">×</button></h2>
     <details class="m"><summary>Data</summary>
     <div class="sec" id="s-import">
       <h3>Import a CSV or Excel file</h3>
-      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a CSV or Excel file here or press Enter to browse">Drag and drop a CSV or Excel (.xlsx) file here<br>or<br><button id="browse">Browse files</button></div>
+      <div class="drop" id="drop">Drag and drop a CSV or Excel (.xlsx) file here<br>or<br><button id="browse">Browse files</button></div>
       <input type="file" id="csvfile" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
       <div class="row" style="margin-top:10px"><label class="t" for="csvhdr">Column names</label><select id="csvhdr"><option value="auto">Detect automatically</option><option value="yes">First row is names</option><option value="no">No names row</option></select></div>
       <div class="row" id="shrow" hidden style="margin-top:6px"><label class="t" for="xlsheet">Excel sheet</label><select id="xlsheet"></select></div>
@@ -608,7 +614,7 @@ function setGridWidth(){ grid.style.width=(42+colW.reduce((a,b)=>a+b,0))+'px'; c
   grid.addEventListener('mousedown',e=>{ if(e.target.closest&&e.target.closest('.rsz')){ e.preventDefault(); e.stopPropagation(); } },true);
 })();
 function buildHead(){
-  let h = '<colgroup><col style="width:42px">'+colW.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup><thead><tr><th class="rn"></th>';
+  let h = '<colgroup><col style="width:42px">'+colW.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup><thead><tr><th class="rn"><span class="sr-only">Row number</span></th>';
   for(let c=0;c<COLS;c++) h += `<th style="position:sticky"><input data-h="${c}" value="${names[c]}" aria-label="Column ${c+1} name"><span class="rsz" data-rz="${c}" title="Drag to change the column width. Double-click to reset."></span></th>`;
   grid.innerHTML = h + '</tr></thead><tbody></tbody>';
   setGridWidth();
@@ -1510,14 +1516,40 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
   let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;scan();});}).observe(document.body,{childList:true,subtree:true});
   scan();
 })();
+/* text version of a result window for screen readers (the window itself shows a picture) */
+function a11yT(s){return String(s==null?'':s).replace(/H_A/g,'H\u2090');}
+function popTbl(T,cap){
+  if(!T||!T.head||!T.rows)return '';const c=v=>E(a11yT(v));
+  return `<table>${cap?`<caption>${c(cap)}</caption>`:''}<thead>${T.top?`<tr>${T.top.map(([l,n])=>`<th scope="colgroup" colspan="${n}">${c(l)}</th>`).join('')}</tr>`:''}<tr>${T.head.map(h=>`<th scope="col">${c(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((v,j)=>j?`<td>${c(v)}</td>`:`<th scope="row">${c(v)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function mathTxt(bl){return (bl||[]).map(b=>b.gap?'':b.p!==undefined?b.p:(b.eq||[]).map(t=>typeof t==='string'?t:'('+t.fr[0].map(q=>q[0]).join('')+') divided by ('+t.fr[1].map(q=>q[0]).join('')+')').join(' ')).filter(Boolean);}
+function popText(g){
+  try{
+    const P=x=>`<p>${E(a11yT(x))}</p>`,nf=x=>String(+(+x).toPrecision(10));let h='';
+    (g.pre||[]).forEach(l=>h+=P(l));
+    if(g.table){h+=popTbl(g.table,g.title);if(g.table2)h+=popTbl(g.table2,g.table2.title);}
+    else if(g.lines)h+=`<pre>${E(g.lines.join('\n'))}</pre>`;
+    else if(g.math)mathTxt(g.math).forEach(l=>h+=P(l));
+    const H=g.hist;
+    if(g.alt)h+=popTbl(g.alt,'Data shown in the graph');
+    else if(H&&H.cnt&&isFinite(H.s)&&isFinite(H.w)){const rows=[];for(let i=0;i<H.nb;i++)rows.push([`${nf(H.s+i*H.w)} to ${nf(H.s+(i+1)*H.w)}`,String(H.cnt[i])]);h+=popTbl({head:['Class','Frequency'],rows},'Class frequencies shown in the histogram');}
+    else if(g.hot&&g.hot.length){const L=g.hot.slice(0,300);h+=`<p>Values shown in the graph${g.hot.length>300?' (first 300 of '+g.hot.length+')':''}:</p><ul>${L.map(x=>`<li>${E(a11yT(x.l))}</li>`).join('')}</ul>`;}
+    else if(g.svg){const d=new DOMParser().parseFromString(g.svg,'image/svg+xml'),T=[...d.querySelectorAll('text')].map(t=>t.textContent.trim()).filter(Boolean);if(T.length)h+=`<p>Labels in the graph: ${E(a11yT(T.slice(0,200).join('; ')))}.</p>`;}
+    (g.eq||[]).forEach(l=>h+=P(l));
+    if(g.cap)h+=P(g.cap);
+    return h;
+  }catch(e){return g.cap?`<p>${E(a11yT(g.cap))}</p>`:'';}
+}
 function makePop(g,cv){
-  const p=document.createElement('div');p.className='pop';p.tabIndex=-1;p.setAttribute('role','dialog');p.setAttribute('aria-label',g.title);
+  const p=document.createElement('div');p.className='pop';p.tabIndex=-1;p.setAttribute('role','dialog');p.setAttribute('aria-label',a11yT(g.title));
+  const opener=document.activeElement,ptxt=popText(g);
+  const back=()=>{let t=opener&&opener.isConnected&&opener.offsetParent&&opener!==document.body?opener:null;if(!t){const o=[...document.querySelectorAll('.pop:not(.min)')].filter(q=>q!==p).sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];t=o||(optp.classList.contains('show')?$('opttitle'):null);}if(t)t.focus();};
   const w=Math.min(innerWidth-16,Math.max(680,Math.min(1000,cv.width/2+40))),off=(popN++%8)*28;
   p.style.width=w+'px';p.style.left=Math.max(8,Math.min(60+off,innerWidth-w-8))+'px';p.style.top=(64+off)+'px';p.style.zIndex=++zTop;
   const old=editTarget;
   if(old&&old.isConnected&&g.edit&&old._sec===g.edit.sec){p.style.left=old.style.left;p.style.top=old.style.top;p.style.width=old.style.width;if(old._batch)document.querySelectorAll('.pop').forEach(q=>{if(q!==old&&q._batch===old._batch)q.remove();});old.remove();}
   editTarget=null;
-  p.innerHTML=`<div class="ph"><span>${E(g.title)}</span><button class="mn" aria-label="Minimize window" title="Minimize (restore it from the Windows bar at the bottom)">\u2013</button><button class="x" aria-label="Close graph">\u00d7</button></div><div class="pb"><div class="iw"><img alt="${E(g.title)}"><div class="tip" hidden></div></div></div><div class="pf"><button class="primary" data-a="copy">Copy image</button><button data-a="save">Save PNG</button><button data-a="edit">Edit</button><button data-a="popout" title="Open this in its own browser window that you can drag anywhere, even onto another monitor">Pop out</button><span class="pm" role="status">You can also right-click (or long-press) the image to copy or save it.</span></div>`;
+  p.innerHTML=`<div class="ph"><span>${E(g.title)}</span><button class="mn" aria-label="Minimize window" title="Minimize (restore it from the Windows bar at the bottom)">\u2013</button><button class="x" aria-label="Close window">\u00d7</button></div><div class="pb" tabindex="0" role="region" aria-label="${E(a11yT(g.title))}"><div class="iw"><img alt="${E(a11yT(g.title))}${ptxt?'. A text version follows.':''}"><div class="tip" hidden></div></div>${ptxt?`<div class="sr-only">${ptxt}</div>`:''}</div><div class="pf"><button class="primary" data-a="copy">Copy image</button><button data-a="save">Save PNG</button><button data-a="edit">Edit</button><button data-a="popout" title="Open this in its own browser window that you can drag anywhere, even onto another monitor">Pop out</button><span class="pm" role="status">You can also right-click (or long-press) the image to copy or save it.</span></div>`;
   p.querySelector('img').src=cv.toDataURL('image/png');
   if(g.hist) setupHist(p,g,cv);
   if(g.sc) setupSc(p,g,cv);
@@ -1538,8 +1570,8 @@ function makePop(g,cv){
     };
     iw.addEventListener('pointermove',show);iw.addEventListener('pointerdown',show);iw.addEventListener('pointerleave',()=>{tip.hidden=true;});
   }
-  p.querySelector('.x').onclick=()=>{if(editTarget===p)editTarget=null;p.remove();};
-  p.querySelector('.mn').onclick=()=>popMin(p,true);
+  p.querySelector('.x').onclick=()=>{if(editTarget===p)editTarget=null;p.remove();back();};
+  p.querySelector('.mn').onclick=()=>{popMin(p,true);const i=[...document.querySelectorAll('.pop')].indexOf(p),c=document.querySelector(`#poptray .chip[data-i="${i}"]`);if(c)c.focus();};
   const rs=document.createElement('button');rs.className='rs';rs.textContent='Show';
   rs.title='Show this display using the current options';
   rs.onclick=async()=>{
@@ -1552,7 +1584,7 @@ function makePop(g,cv){
   const eb=p.querySelector('[data-a=edit]');
   if(g.edit){p._sec=g.edit.sec;p._batch=g.batch;eb.onclick=()=>{editTarget=p;miniBatch(p,true);openEdit(g.edit);};}
   else eb.hidden=true;
-  p.addEventListener('keydown',e=>{if(e.key==='Escape')p.remove();});
+  p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();if(editTarget===p)editTarget=null;p.remove();back();}});
   p.addEventListener('pointerdown',()=>{p.style.zIndex=++zTop;});
   let dx=0,dy=0;
   hd.addEventListener('pointerdown',e=>{
@@ -1585,7 +1617,7 @@ function popOut(g,cv){
   if(!w)return false;
   const t=E(g.title.replace(/H_A/g,'H\u2090')),fn=g.title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.png',src=cv.toDataURL('image/png');
   w.document.open();
-  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#241a3a}img{display:block;width:100%;height:auto}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #d3c9e6;background:#f5f1fc}button,a.b{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #b9acd6;border-radius:6px;background:#fff;color:#241a3a;cursor:pointer;text-decoration:none}button.p{background:#6b46c1;color:#fff;border-color:#6b46c1}#m{font-size:12px;color:#6b5f86}</style></head><body><img id="im" alt="${t}"><div class="bar"><button class="p" id="cp">Copy image</button><a class="b" id="sv" download="${E(fn)}">Save PNG</a><span id="m" role="status">You can drag this window anywhere, even onto another monitor.</span></div></body></html>`);
+  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#241a3a}img{display:block;width:100%;height:auto}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #d3c9e6;background:#f5f1fc}button,a.b{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #b9acd6;border-radius:6px;background:#fff;color:#241a3a;cursor:pointer;text-decoration:none}button.p{background:#6b46c1;color:#fff;border-color:#6b46c1}#m{font-size:12px;color:#6b5f86}</style></head><body><img id="im" alt="${t}${popText(g)?'. A text version follows.':''}"><div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">${popText(g)}</div><div class="bar"><button class="p" id="cp">Copy image</button><a class="b" id="sv" download="${E(fn)}">Save PNG</a><span id="m" role="status">You can drag this window anywhere, even onto another monitor.</span></div></body></html>`);
   w.document.close();
   const d=w.document,im=d.getElementById('im'),m=d.getElementById('m');
   im.src=src;d.getElementById('sv').href=src;
@@ -1773,6 +1805,17 @@ $('mkgraph').onclick=async()=>{
   catch(e){ge.textContent='The graph could not be drawn. Please try again.';}
 };
 
+/* graph previews: replace the generic "Graph" name with the screen's title, and point to the caption below it */
+(function(){
+  const lab=()=>{document.querySelectorAll('aside.menu svg[role="img"][aria-label="Graph"]').forEach(v=>{
+    const sec=v.closest('.sec'),dr=v.closest('.dright'),hh=dr&&dr.querySelector('h3'),mb=sec&&document.querySelector(`.dd [data-sec="${sec.id}"]`);
+    let t=(hh&&hh.textContent.trim())||(sec&&sec.id==='gopts'&&$('gtype').selectedOptions[0]?$('gtype').selectedOptions[0].text:'')||(mb&&(mb.dataset.title||mb.textContent))||'';
+    t=t.trim();if(!/graph|plot|chart|histogram|curve|distribution/i.test(t))t=(t?t+': ':'')+'graph';
+    v.setAttribute('aria-label',t);
+    if(sec){const c=[...sec.querySelectorAll('[id$="cap"]')].find(x=>x.textContent.trim()&&(v.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING));if(c)v.setAttribute('aria-describedby',c.id);}
+  });};
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;lab();});}).observe(document.querySelector('aside.menu'),{childList:true,subtree:true});
+})();
 /* ---------- top menu bar ---------- */
 const optp=document.querySelector('aside.menu');
 document.querySelectorAll('details.m').forEach(d=>d.open=true);
@@ -1787,7 +1830,20 @@ document.querySelectorAll('.mb').forEach(b=>b.addEventListener('click',e=>{
 document.addEventListener('click',closeDD);
 $('testdd').addEventListener('click',e=>{if(e.target.closest('summary'))e.stopPropagation();});
 document.querySelectorAll('.dd details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('.dd details[open]').forEach(o=>{if(o!==d&&!o.contains(d))o.open=false;});}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.mi.open');closeDD();if(o&&o.contains(document.activeElement))o.querySelector('.mb').focus();}});
+/* keyboard: the open drop-down closes when focus leaves it; arrow keys move through its items */
+document.querySelectorAll('.mi').forEach(mi=>{
+  mi.addEventListener('focusout',e=>{if(mi.classList.contains('open')&&e.relatedTarget&&!mi.contains(e.relatedTarget)){mi.classList.remove('open');mi.querySelector('.mb').setAttribute('aria-expanded','false');}});
+  mi.addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    const mb=mi.querySelector('.mb');
+    if(!mi.classList.contains('open')){if(e.target===mb&&e.key==='ArrowDown'){e.preventDefault();mb.click();const f=mi.querySelector('.dd button,.dd summary,.dd a');if(f)f.focus();}return;}
+    const it=[...mi.querySelectorAll('.dd button,.dd summary,.dd a')].filter(x=>x.offsetParent);if(!it.length)return;
+    e.preventDefault();let i=it.indexOf(document.activeElement);
+    i=e.key==='Home'?0:e.key==='End'?it.length-1:e.key==='ArrowDown'?(i+1)%it.length:(i<=0?it.length-1:i-1);it[i].focus();
+  });
+});
+var optOpener=null;
 document.querySelectorAll('.dd button').forEach(b=>b.addEventListener('click',()=>{
   closeDD();
   optp.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
@@ -1796,8 +1852,9 @@ document.querySelectorAll('.dd button').forEach(b=>b.addEventListener('click',()
   $('opttitle').textContent=b.dataset.title||b.textContent;
   optp.classList.add('show');
   optp.scrollIntoView({block:'nearest'});
+  optOpener=b.closest('.mi').querySelector('.mb');$('opttitle').focus({preventScroll:true});
 }));
-$('optx').onclick=()=>optp.classList.remove('show');
+$('optx').onclick=()=>{optp.classList.remove('show');if(optOpener)optOpener.focus();};
 
 /* ---------- descriptive statistics pop-up (statistics across the top) ---------- */
 const SHORT={'Count (n)':'n','Q1 (first quartile)':'Q1','Q2 (second quartile)':'Q2','Q3 (third quartile)':'Q3','Interquartile range (IQR)':'IQR','Minimum':'Min','Maximum':'Max','Sample variance (s²)':'Sample var. s²','Sample standard deviation (s)':'Sample SD s','Population variance (σ²)':'Pop. var. σ²','Population standard deviation (σ)':'Pop. SD σ'};
@@ -2161,14 +2218,14 @@ function popMin(p,on){p.classList.toggle('min',on);if(!on){p.style.zIndex=++zTop
 function trayUpdate(){
   let tr=document.getElementById('poptray');
   if(!tr){
-    tr=document.createElement('div');tr.id='poptray';tr.hidden=true;tr.setAttribute('role','toolbar');tr.setAttribute('aria-label','Open result windows');
+    tr=document.createElement('div');tr.id='poptray';tr.hidden=true;tr.setAttribute('role','region');tr.setAttribute('aria-label','Open result windows');
     tr.innerHTML='<span class="tl">Windows</span><div class="tc"></div><button class="tb" data-a="tile" title="Arrange the open windows side by side">Tile</button><button class="tb" data-a="minall">Minimize all</button><button class="tb" data-a="showall">Show all</button>';
     document.body.appendChild(tr);
     tr.addEventListener('click',e=>{
       const c=e.target.closest('.chip'),b=e.target.closest('.tb'),all=[...document.querySelectorAll('.pop')];
       if(c){const p=all[+c.dataset.i];if(!p)return;
         const top=Math.max(...all.filter(q=>!q.classList.contains('min')).map(q=>+q.style.zIndex||0),0);
-        if(p.classList.contains('min'))popMin(p,false);
+        if(p.classList.contains('min')){popMin(p,false);p.focus();}
         else if((+p.style.zIndex||0)>=top&&all.filter(q=>!q.classList.contains('min')).length>=1)popMin(p,true);
         else{p.style.zIndex=++zTop;trayUpdate();}
         return;}
@@ -2712,7 +2769,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const sec=addSec('c-'+key,hasFig
       ?'<div class="dsplit"><div class="dleft">'+(sp3?ctl2:ctl)
         +(isN?`<div class="cl"><label for="norm-ax">x-axis labels</label><select id="norm-ax"><option value="num">Regular numbers</option><option value="sd" selected>Mean ± standard deviations</option></select></div>`:'')
-        +decSel(id('dec'))+wordsBtn(id('words'))+(isN?`<div class="checks" style="margin-top:6px"><label><input type="checkbox" id="norm-z">Show z-score calculations</label></div>`:'')+`</div><div class="dright"><h4 style="margin:0 0 2px;font-size:14px">${isN?'Normal probability curve':isU?'Uniform distribution':isT?'t distribution curve':'Chi-square distribution curve'}</h4><div id="${id('fig')}"></div><div id="${id('cap')}" class="fcap"></div><div class="row" style="margin:6px 0"><button id="${id('fwin')}" hidden>Open graph in a new window</button></div><div id="${id('out')}" aria-live="polite"></div><p class="small" id="${id('note')}"></p><div class="row" style="margin-top:8px"><button id="${id('win')}">Open results in a new window</button></div><p class="small" id="${id('st')}" role="status"></p></div></div>`
+        +decSel(id('dec'))+wordsBtn(id('words'))+(isN?`<div class="checks" style="margin-top:6px"><label><input type="checkbox" id="norm-z">Show z-score calculations</label></div>`:'')+`</div><div class="dright"><h3 style="margin:0 0 2px;font-size:14px">${isN?'Normal probability curve':isU?'Uniform distribution':isT?'t distribution curve':'Chi-square distribution curve'}</h3><div id="${id('fig')}"></div><div id="${id('cap')}" class="fcap"></div><div class="row" style="margin:6px 0"><button id="${id('fwin')}" hidden>Open graph in a new window</button></div><div id="${id('out')}" aria-live="polite"></div><p class="small" id="${id('note')}"></p><div class="row" style="margin-top:8px"><button id="${id('win')}">Open results in a new window</button></div><p class="small" id="${id('st')}" role="status"></p></div></div>`
       :ctl+tail(key));
     exprify([...D.params.map(q=>id(q.id)),id('x'),id('b'),id('p')]);
     let nFig=null;
@@ -2826,7 +2883,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     +`<div class="cl" id="bin-sh-row" hidden><label for="bin-sh">Shade on the graph</label><select id="bin-sh">${SHADE}</select></div>`
     +decSel('bin-dec')
     +`<div class="checks" style="margin-top:6px"><label><input type="checkbox" id="bin-lab" checked>Show the probabilities above the bars</label></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="bin-tab">Show the full distribution table (n up to 100)</label></div>`+wordsBtn('bin-words')
-    +`</div><div class="dright"><h4 style="margin:0 0 2px;font-size:14px">Binomial probability histogram</h4><div id="bin-fig"></div><div class="row" style="margin-top:6px"><button id="bin-fwin" hidden>Open histogram in a new window</button></div>`
+    +`</div><div class="dright"><h3 style="margin:0 0 2px;font-size:14px">Binomial probability histogram</h3><div id="bin-fig"></div><div class="row" style="margin-top:6px"><button id="bin-fwin" hidden>Open histogram in a new window</button></div>`
     +`<div id="bin-out" aria-live="polite" style="margin-top:8px"></div><div id="bin-dist"></div><p class="small" id="bin-note"></p>`
     +`<div class="row" style="margin-top:8px"><button id="bin-win">Open results in a new window</button><button id="bin-dwin" hidden>Open distribution table in a new window</button></div><p class="small" id="bin-st" role="status"></p></div></div>`);
   $('bin-x').value=4;$('bin-b').value=7;
@@ -2975,12 +3032,12 @@ function discCustomCalc(pairs,mode,a,b,d){
     +'<p class="small" style="margin:0 0 8px">The values of X and their probabilities come from the main data spreadsheet. Choose the column holding the X values and the column holding the probabilities.</p>'
     +'<div id="disc-sheet"><div class="cl"><label for="disc-xc">X values in</label><select id="disc-xc"></select></div>'
     +'<div class="cl"><label for="disc-pc">Probabilities in</label><select id="disc-pc"></select></div>'
-    +'<div class="dscroll"><table class="dtab"><thead><tr><th>x</th><th>P(x)</th></tr></thead><tbody id="disc-sbody"></tbody></table></div>'
+    +'<div class="dscroll" tabindex="0" role="region" aria-label="Probability table"><table class="dtab"><thead><tr><th>x</th><th>P(x)</th></tr></thead><tbody id="disc-sbody"></tbody></table></div>'
     +'<div class="row" style="margin-top:6px"><button id="disc-refresh">Refresh from spreadsheet</button></div></div>'
     +query('disc')
     +'<div class="cl" id="disc-sh-row" hidden><label for="disc-sh">Shade on the graph</label><select id="disc-sh"><option value="eq">P(X = x)</option><option value="le" selected>P(X ≤ x)</option><option value="lt">P(X < x)</option><option value="ge">P(X ≥ x)</option><option value="gt">P(X > x)</option></select></div>'
     +decSel('disc-dec')+wordsBtn('disc-words')
-    +'</div><div class="dright"><h4 style="margin:0 0 2px;font-size:14px">Probability histogram</h4><div id="disc-fig"></div><div class="row" style="margin-top:6px"><button id="disc-fwin" hidden>Open histogram in a new window</button></div>'
+    +'</div><div class="dright"><h3 style="margin:0 0 2px;font-size:14px">Probability histogram</h3><div id="disc-fig"></div><div class="row" style="margin-top:6px"><button id="disc-fwin" hidden>Open histogram in a new window</button></div>'
     +'<div id="disc-out" aria-live="polite" style="margin-top:8px"></div><p class="small" id="disc-note"></p>'
     +'<div class="row" style="margin-top:8px"><button id="disc-win">Open results in a new window</button></div><p class="small" id="disc-st" role="status"></p></div></div>');
   EXS.pb0='fill:#6b46c1;fill-opacity:.3;stroke:#6b46c1;stroke-width:2';EXS.pb1='fill:#6b46c1;stroke:#fff;stroke-width:1';
@@ -3162,7 +3219,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const interps=out.map(([g,r])=>{const c=ciSplit(r.note);if(c.caut&&!cauts.includes(c.caut))cauts.push(c.caut);if(r.warn)warns.push(g.cat+': '+r.warn);return g.cat+': '+c.interp;});
     return {grouped:true,head:['Category'].concat(labs),rows:out.map(([g,r])=>[g.cat].concat(r.rows.map(x=>x[1]))),plots:out.map(([g,r])=>Object.assign({cat:g.cat},r.plot)),interps,caut:cauts.join(' '),warn:warns.join(' '),note:interps.join(' ')+(cauts.length?' '+cauts.join(' '):'')};
   }
-  const grpTable=(title,r)=>`<div class="hscroll"><table class="ct grpt"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${r.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((v,i)=>`<td${i===0?' style="text-align:left;font-weight:600"':''}>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
+  const grpTable=(title,r)=>`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct grpt"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${r.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((v,i)=>`<td${i===0?' style="text-align:left;font-weight:600"':''}>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
   /* stacked confidence interval plot: one interval per category on a shared axis */
   function ciStackSvg(P,d){
     const L=150,R=GW-24,RH=64,top=30,n=P.length,ya=top+n*RH+6,H=ya+52;
@@ -3235,7 +3292,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   const SIDES={left:['p &lt; p₀','p < ','Left-tailed test'],right:['p &gt; p₀','p > ','Right-tailed test'],two:['p ≠ p₀','p ≠ ','Two-tailed test']};
   /* hypothesis tests: inputs and test summary on the left, the curve on the right (stacks on narrow screens) */
   const twoCol=el=>{const ds=el.querySelector('.dsplit'),lf=ds&&ds.querySelector('.dleft');if(!lf)return;ds.classList.add('tgrid');const first=lf.firstChild;while(el.firstChild&&el.firstChild!==ds)lf.insertBefore(el.firstChild,first);};
-  const testTail=k=>decSel(k+'-dec')+`<div class="dsplit"><div class="dleft"><div id="${k}-tsum"></div></div><div class="dright"><h4 style="margin:0 0 2px;font-size:14px">Normal curve for the test</h4><div id="${k}-fig"></div><div id="${k}-gctl" hidden><p class="small pvcap" id="${k}-cap"></p><div class="checks rrchk"><label><input type="checkbox" id="${k}-rr">Show rejection region</label></div><div class="row" style="margin:6px 0 0"><button id="${k}-fwin">Open graph in a new window</button></div></div></div></div>`
+  const testTail=k=>decSel(k+'-dec')+`<div class="dsplit"><div class="dleft"><div id="${k}-tsum"></div></div><div class="dright"><h3 style="margin:0 0 2px;font-size:14px">Normal curve for the test</h3><div id="${k}-fig"></div><div id="${k}-gctl" hidden><p class="small pvcap" id="${k}-cap"></p><div class="checks rrchk"><label><input type="checkbox" id="${k}-rr">Show rejection region</label></div><div class="row" style="margin:6px 0 0"><button id="${k}-fwin">Open graph in a new window</button></div></div></div></div>`
     +`<div id="${k}-out" aria-live="polite"></div><div class="checks" style="margin-top:6px"><label><input type="checkbox" id="${k}-show">Show Decision</label></div><div id="${k}-decbox" aria-live="polite"></div><div class="checks" id="${k}-ciw" hidden><label><input type="checkbox" id="${k}-showci">Show Confidence Interval</label></div><div id="${k}-cibox" aria-live="polite"></div><p class="small" id="${k}-note"></p>`
     +`<div class="row" style="margin-top:8px"><button id="${k}-win">Open results in a new window</button></div><p class="small" id="${k}-st" role="status"></p><div class="row" style="margin-top:6px"><button id="${k}-toci">Open this data in the confidence interval menu for more options</button></div>`;
   EXS.nc='fill:none;stroke:#241a3a;stroke-width:2';EXS.ns='fill:#6b46c1;fill-opacity:.55;stroke:none';EXS.nz='stroke:#b03a2e;stroke-width:2;fill:none';EXS.nzt='fill:#b03a2e;font-size:15px;font-weight:700;font-family:Arial,Helvetica,sans-serif';EXS.sha='fill:#241a3a;font-size:15px;font-weight:600;font-family:Arial,Helvetica,sans-serif';
@@ -3344,7 +3401,7 @@ function discCustomCalc(pairs,mode,a,b,d){
   function ciUI(k,title){
     const upd=(res,d)=>{const on=$(k+'-plot').checked,pf=$(k+'-pf'),bw=$(k+'-pwin');
       {const ok=res&&!res.err,c=ok&&res.grouped?{interp:'',caut:res.caut}:ciSplit(ok?res.note:''),ib=$(k+'-ibox'),show=$(k+'-interp').checked;$(k+'-note').textContent=c.caut;
-       ib.innerHTML=!show?'':ok&&res.grouped?`<div class="tdec"><h4>Interpretation</h4>${res.interps.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:c.interp?`<div class="tdec"><h4>Interpretation</h4><p>${E(c.interp)}</p></div>`:'';}
+       ib.innerHTML=!show?'':ok&&res.grouped?`<div class="tdec"><h3>Interpretation</h3>${res.interps.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:c.interp?`<div class="tdec"><h3>Interpretation</h3><p>${E(c.interp)}</p></div>`:'';}
       if(on&&res&&!res.err&&res.grouped){const S=ciStackSvg(res.plots,d);pf.innerHTML=`<div>${S.svg}</div><p class="small" style="margin:2px 0 0">${E(grpCap(res))}</p>`;bw.hidden=false;return;}
       if(!on||!res||res.err||!res.plot){pf.innerHTML='';bw.hidden=true;return;}
       pf.innerHTML=`<div>${ciSvg(res.plot,d)}</div><p class="small" style="margin:2px 0 0">${E(ciCap(res.plot,d))}</p>`;bw.hidden=false;};
@@ -3375,16 +3432,16 @@ function discCustomCalc(pairs,mode,a,b,d){
         if(res.err){sm.innerHTML='';fg.innerHTML='';db.innerHTML='';$(k+'-gctl').hidden=true;render($(k+'-out'),res,title);figs[k]=null;}
         else{
           const t=tbl(res);figs[k]=res;
-          sm.innerHTML=`<div class="tsum"><h4>Test summary</h4>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
+          sm.innerHTML=`<div class="tsum"><h3>Test summary</h3>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
           fg.innerHTML=`<div>${normSvg(res,d,rrOn(k,res))}</div>`;$(k+'-cap').innerHTML=pvCap(k,res);
           $(k+'-gctl').hidden=false;
-          $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
-          db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
+          $(k+'-out').innerHTML=`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
+          db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h3>Decision</h3><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
         }
       }else if(res.grouped){$(k+'-out').innerHTML=grpTable(res.ttl||title,res);
       }else if(H&&!res.err){
         const t=tbl(res);
-        $(k+'-out').innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(res.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
+        $(k+'-out').innerHTML=`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(res.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
       }else render($(k+'-out'),res,title);
       $(k+'-note').textContent=res.err?'':(res.note||'');
       if(upd)upd(res,d);
@@ -3635,7 +3692,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const upd=o.test?null:ciUI(k,title);
     const figs={},tbl=r=>r.grouped?{head:r.head,rows:r.rows,wrap:true}:({head:r.rows.map(x=>x[0]),rows:[r.rows.map(x=>x[1])],wrap:true});
     const decLines=r=>r.decision?['Decision: '+r.decision.title,'Reasoning: '+r.decision.reason,'Interpretation: '+r.decision.interp]:[];
-    const hTable=(t,r)=>`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
+    const hTable=(t,r)=>`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||title)}</caption><thead><tr>${t.head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody><tr>${t.rows[0].map(v=>`<td>${E(v)}</td>`).join('')}</tr></tbody></table></div>`+(r.warn?`<p class="cerr" role="alert">${E(r.warn)}</p>`:'');
     const run=()=>{
       if(o.pre)o.pre();
       const d=+$(k+'-dec').value,ds=srcs.map(mdata),bad=ds.find(c=>c.err);let res=bad?bad:ds[0].groups?grpRun(ds[0].groups,g=>runner([g],d)):runner(ds,d);if(upd)res=ciShape(k,res,title);
@@ -3645,11 +3702,11 @@ function discCustomCalc(pairs,mode,a,b,d){
         if(res.err){sm.innerHTML='';fg.innerHTML='';db.innerHTML='';$(k+'-gctl').hidden=true;render($(k+'-out'),res,title);figs[k]=null;}
         else{
           const t=tbl(res);figs[k]=res;
-          sm.innerHTML=`<div class="tsum"><h4>Test summary</h4>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
-          el.querySelector('.dright h4').textContent=res.cname||(res.df?'t curve for the test':'Normal curve for the test');
+          sm.innerHTML=`<div class="tsum"><h3>Test summary</h3>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
+          el.querySelector('.dright h3').textContent=res.cname||(res.df?'t curve for the test':'Normal curve for the test');
           fg.innerHTML=`<div>${(res.fig||statSvg)(res,d,rrOn(k,res))}</div>`;$(k+'-cap').innerHTML=pvCap(k,res);
           $(k+'-gctl').hidden=false;$(k+'-out').innerHTML=hTable(t,res);
-          db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
+          db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h3>Decision</h3><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
         }
       }else if(res.grouped){$(k+'-out').innerHTML=grpTable(res.ttl||title,res);}
       else if(!res.err){$(k+'-out').innerHTML=hTable(tbl(res),res);}
@@ -3965,12 +4022,12 @@ function discCustomCalc(pairs,mode,a,b,d){
       const sm=$(k+'-tsum'),fg=$(k+'-fig'),db=$(k+'-decbox');
       if(res.err){sm.innerHTML='';fg.innerHTML='';db.innerHTML='';$(k+'-gctl').hidden=true;render($(k+'-out'),res,title);figs[k]=null;$(k+'-note').textContent='';return;}
       figs[k]=res;
-      sm.innerHTML=`<div class="tsum"><h4>Test summary</h4>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
-      el.querySelector('.dright h4').textContent=res.cname;
+      sm.innerHTML=`<div class="tsum"><h3>Test summary</h3>${res.summary.map(([l,v])=>`<div><b>${E(l).replace(/H_A/g,'H<sub>A</sub>')}:</b> ${E(v)}</div>`).join('')}</div>`;
+      el.querySelector('.dright h3').textContent=res.cname;
       fg.innerHTML=`<div>${skewSvg(res,d,rrOn(k,res))}</div>`;$(k+'-cap').innerHTML=pvCap(k,res);
       $(k+'-gctl').hidden=false;
       $(k+'-out').innerHTML=res.html+(res.warn?`<p class="cerr" role="alert">${E(res.warn)}</p>`:'');
-      db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h4>Decision</h4><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
+      db.innerHTML=$(k+'-show').checked&&res.decision?`<div class="tdec"><h3>Decision</h3><p class="sym">${E(res.decision.title)}</p><p><b>Reasoning:</b> ${E(res.decision.reason)}</p><p><b>Interpretation:</b> ${E(res.decision.interp)}</p></div>`:'';
       $(k+'-note').textContent=res.note||'';
     };
     el.addEventListener('input',run);el.addEventListener('change',run);
@@ -4280,7 +4337,7 @@ function discCustomCalc(pairs,mode,a,b,d){
         fill(m);const r=last[m.to];
         if(!r||r.err){box.innerHTML=`<p class="cerr">${E(r&&r.err||'The confidence interval could not be found.')}</p>`;return;}
         const head=r.grouped?r.head:r.rows.map(x=>x[0]),rows=r.grouped?r.rows:[r.rows.map(x=>x[1])];
-        box.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||'Confidence Interval')}</caption><thead><tr>${head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        box.innerHTML=`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">${E(r.ttl||'Confidence Interval')}</caption><thead><tr>${head.map(h=>`<th>${E(hj(h))}</th>`).join('')}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       };
       tsec.addEventListener('input',showCI);tsec.addEventListener('change',showCI);
       document.querySelectorAll(`[data-sec="${tsec.id}"]`).forEach(b=>b.addEventListener('click',()=>setTimeout(showCI,0)));
@@ -4475,7 +4532,8 @@ function discCustomCalc(pairs,mode,a,b,d){
   $('mkbar').onclick=async()=>{
     const st=$('brst'),S=barSpec();
     if(S.err){st.textContent=S.err;return;}
-    const g={title:barTitle(S),cap:barCap(S),svg:barSvg(S),edit:snapBar()},prev=GS;g.hot=S.hot;GS=SCHEMES.purple;
+    const g={title:barTitle(S),cap:barCap(S),svg:barSvg(S),edit:snapBar()},prev=GS;g.hot=S.hot;
+    try{g.alt={head:[names[S.c]||'Category',...S.series.map(x=>x||S.yTitle)],rows:S.cats.map(k=>[String(k),...S.series.map(x=>S.fmt(S.val(k,x)))])};}catch(e){}GS=SCHEMES.purple;
     try{const cv=await pngCanvas(g);GS=prev;makePop(g,cv);st.textContent='Opened. Make another graph to compare, or drag windows apart.';}
     catch(e){GS=prev;st.textContent='The graph could not be drawn. Please try again.';}
   };
@@ -4563,7 +4621,8 @@ function discCustomCalc(pairs,mode,a,b,d){
   $('mkpie').onclick=async()=>{
     const st=$('pist'),S=pieSpec();
     if(S.err){st.textContent=S.err;return;}
-    const g={title:'Pie chart of '+names[S.c],cap:S.sumMode?`Total frequency = ${+S.T.n.toPrecision(10)}.`:`n = ${S.T.n} observations.`,svg:pieSvg(S),edit:snapPie()},prev=GS;GS=SCHEMES.purple;
+    const g={title:'Pie chart of '+names[S.c],cap:S.sumMode?`Total frequency = ${+S.T.n.toPrecision(10)}.`:`n = ${S.T.n} observations.`,svg:pieSvg(S),edit:snapPie()},prev=GS;
+    try{g.alt={head:[names[S.c]||'Category','Frequency','Percent'],rows:S.cats.map(k=>{const n=S.T.tot.get(k)||0;return [String(k),String(+(+n).toPrecision(10)),(n/S.T.n*100).toFixed(1)+'%'];})};}catch(e){}GS=SCHEMES.purple;
     try{const cv=await pngCanvas(g);GS=prev;makePop(g,cv);st.textContent='Opened. Make another chart to compare, or drag windows apart.';}
     catch(e){GS=prev;st.textContent='The chart could not be drawn. Please try again.';}
   };
@@ -4723,7 +4782,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const c=+cs,v=Number(vs),op=OPS[$('pa-op').value],x=colVals(c),n=x.length;
     if(!n){o.innerHTML='<p class="cerr">This column has no numbers.</p>';return;}
     const k=x.filter(t=>op[2](t,v)).length,pr=k/n;
-    o.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Proportion of ${E(names[c])} ${op[1]} ${E(vs)}</caption><thead><tr><th>Count ${op[1]} ${E(vs)}</th><th>n</th><th>Proportion</th><th>Percent</th></tr></thead><tbody><tr><td>${k}</td><td>${n}</td><td>${nf(pr)}</td><td>${+(pr*100).toFixed(2)}%</td></tr></tbody></table></div><p class="small">${k} of the ${n} values in ${E(names[c])} are ${op[0]} ${E(vs)}, a proportion of ${nf(pr)}.</p>`;
+    o.innerHTML=`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Proportion of ${E(names[c])} ${op[1]} ${E(vs)}</caption><thead><tr><th>Count ${op[1]} ${E(vs)}</th><th>n</th><th>Proportion</th><th>Percent</th></tr></thead><tbody><tr><td>${k}</td><td>${n}</td><td>${nf(pr)}</td><td>${+(pr*100).toFixed(2)}%</td></tr></tbody></table></div><p class="small">${k} of the ${n} values in ${E(names[c])} are ${op[0]} ${E(vs)}, a proportion of ${nf(pr)}.</p>`;
   }
   const paSync=()=>{fillQ('pa-col');runPA();};
   $('s-pabove').addEventListener('input',runPA);$('s-pabove').addEventListener('change',runPA);
@@ -4767,7 +4826,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const mu=x.reduce((a,b)=>a+b,0)/N,sig=Math.sqrt(x.reduce((a,b)=>a+(b-mu)**2,0)/N);
     const mm=means.reduce((a,b)=>a+b,0)/K,sm=K>1?Math.sqrt(means.reduce((a,b)=>a+(b-mm)**2,0)/(K-1)):NaN;
     st.textContent=`Took ${K} sample${K===1?'':'s'} of size ${n} ${rep?'with':'without'} replacement from ${names[c]} and saved the means in ${names[col]} (column ${L(col)}).`;
-    o.innerHTML=`<div class="hscroll"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Sample means (n = ${n}, ${K} samples)</caption><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row" style="text-align:left">${E(names[c])} (N = ${N})</th><td>μ = ${nf(mu)}</td><td>σ = ${nf(sig)}</td></tr><tr><th scope="row" style="text-align:left">Sample means</th><td>${nf(mm)}</td><td>${isFinite(sm)?nf(sm):'N/A'}</td></tr></tbody></table></div><p class="small">For comparison, σ/√n = ${nf(sig/Math.sqrt(n))}. Make a histogram of ${E(names[col])} to see the sampling distribution of the sample mean.</p>`;
+    o.innerHTML=`<div class="hscroll" tabindex="0" role="region" aria-label="Results table"><table class="ct"><caption style="text-align:left;font-weight:600;padding:6px 0 0">Sample means (n = ${n}, ${K} samples)</caption><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row" style="text-align:left">${E(names[c])} (N = ${N})</th><td>μ = ${nf(mu)}</td><td>σ = ${nf(sig)}</td></tr><tr><th scope="row" style="text-align:left">Sample means</th><td>${nf(mm)}</td><td>${isFinite(sm)?nf(sm):'N/A'}</td></tr></tbody></table></div><p class="small">For comparison, σ/√n = ${nf(sig/Math.sqrt(n))}. Make a histogram of ${E(names[col])} to see the sampling distribution of the sample mean.</p>`;
     msg.textContent=`Saved ${K} sample means in column ${L(col)}.`;
   };
 })();
@@ -4993,7 +5052,7 @@ function discCustomCalc(pairs,mode,a,b,d){
     const res=sc&&$('rg-rs').checked;
     if(res){
       const R=lastR,sum=R.reduce((s,q)=>s+q.e,0);
-      h+=`<p style="margin:12px 0 2px"><b>Residuals</b> (residual = y − ŷ)</p><div class="hscroll" style="max-height:260px;overflow-y:auto"><table class="ct"><thead><tr><th>Row</th><th>x</th><th>y</th><th>ŷ</th><th>Residual</th></tr></thead><tbody>${R.map(q=>`<tr><td>${q.i+1}</td><td>${fmt(q.x)}</td><td>${fmt(q.y)}</td><td>${q.f.toFixed(d)}</td><td>${q.e.toFixed(d)}</td></tr>`).join('')}</tbody></table></div>
+      h+=`<p style="margin:12px 0 2px"><b>Residuals</b> (residual = y − ŷ)</p><div class="hscroll" tabindex="0" role="region" aria-label="Residuals table" style="max-height:260px;overflow-y:auto"><table class="ct"><thead><tr><th>Row</th><th>x</th><th>y</th><th>ŷ</th><th>Residual</th></tr></thead><tbody>${R.map(q=>`<tr><td>${q.i+1}</td><td>${fmt(q.x)}</td><td>${fmt(q.y)}</td><td>${q.f.toFixed(d)}</td><td>${q.e.toFixed(d)}</td></tr>`).join('')}</tbody></table></div>
         <p class="small">Sum of residuals = ${(Math.abs(sum)<1e-9?0:sum).toFixed(d)} (always 0 for least squares, apart from rounding).</p>`;
     }
     o.innerHTML=h;$('rg-pout').innerHTML=ph;
